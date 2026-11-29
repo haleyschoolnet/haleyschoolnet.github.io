@@ -1,5 +1,37 @@
 [
     {
+        "name": "Sperm Count Masters: Egg Siege",
+        "logo": "trollgames/sperm-count/logo.png",
+        "iframe": "trollgames/sperm-count/index.html",
+        "category": "trollgames",
+        "badge": "NEW",
+        "tags": [
+            "trollgames",
+            "troll",
+            "sperm",
+            "runner",
+            "arcade",
+            "action-and-combat"
+        ],
+        "section": "dense"
+    },
+    {
+        "name": "Sperm Fisher: Deep Dive",
+        "logo": "trollgames/sperm-fishing/logo.png",
+        "iframe": "trollgames/sperm-fishing/index.html",
+        "category": "trollgames",
+        "badge": "NEW",
+        "tags": [
+            "trollgames",
+            "troll",
+            "sperm",
+            "fishing",
+            "simulation-and-clicker",
+            "arcade"
+        ],
+        "section": "dense"
+    },
+    {
         "name": "Egg.io: Sperm Battle Royale",
         "logo": "trollgames/sperm-hole/logo.png",
         "iframe": "trollgames/sperm-hole/index.html",
