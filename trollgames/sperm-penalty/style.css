@@ -1,0 +1,256 @@
+:root {
+    --bg: #0f071a;
+    --panel: rgba(20, 10, 34, 0.88);
+    --border: rgba(255, 255, 255, 0.14);
+    --cyan: #22d3ee;
+    --pink: #f43f5e;
+    --gold: #fbbf24;
+    --green: #22c55e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg);
+    font-family: 'Outfit', system-ui, sans-serif;
+    color: #f8fafc;
+}
+
+#game-wrap {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+/* Scoreboard */
+.scoreboard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 18px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+}
+
+.team-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 14px;
+}
+
+.team-name {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+}
+
+.team-box.player .team-name { color: var(--cyan); }
+.team-box.enemy .team-name { color: var(--pink); }
+
+.big-score {
+    font-size: 24px;
+    font-weight: 900;
+    min-width: 22px;
+    text-align: center;
+}
+
+.dots {
+    display: flex;
+    gap: 5px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.dot.goal { background: var(--green); border-color: #86efac; }
+.dot.miss { background: var(--pink); border-color: #fda4af; }
+
+.mid-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.cup-stage {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 1px;
+}
+
+.turn-badge {
+    font-size: 12px;
+    font-weight: 900;
+    padding: 3px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.6px;
+}
+
+.turn-badge.attack {
+    background: rgba(34, 211, 238, 0.18);
+    color: var(--cyan);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+}
+
+.turn-badge.defend {
+    background: rgba(244, 63, 94, 0.18);
+    color: var(--pink);
+    border: 1px solid rgba(244, 63, 94, 0.45);
+}
+
+.tools {
+    display: flex;
+    gap: 6px;
+}
+
+.tool-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Stage */
+.stage-area {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.banner-toast {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 7, 26, 0.9);
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    font-size: 24px;
+    font-weight: 900;
+    padding: 8px 28px;
+    border-radius: 999px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+    white-space: nowrap;
+    transition: opacity 0.25s;
+}
+
+.banner-toast.hidden {
+    opacity: 0;
+}
+
+.hint-bar {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 7, 26, 0.84);
+    border: 1px solid var(--border);
+    padding: 7px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: #cbd5e1;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 4, 16, 0.8);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 16px;
+}
+
+.modal.hidden { display: none; }
+
+.modal-card {
+    background: #1a0d2a;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 30px 26px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.modal-card h1 {
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.modal-card p {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.end-scoreline {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #22d3ee, #06b6d4);
+    color: #0b1020;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+@media (max-width: 680px) {
+    .scoreboard { padding: 8px 10px; gap: 6px; }
+    .team-box { padding: 6px 8px; gap: 6px; }
+    .team-name { display: none; }
+    .dot { width: 9px; height: 9px; }
+}

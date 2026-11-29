@@ -1,5 +1,21 @@
 [
     {
+        "name": "Sperm Penalty: World Cup",
+        "logo": "trollgames/sperm-penalty/logo.png",
+        "iframe": "trollgames/sperm-penalty/index.html",
+        "category": "trollgames",
+        "badge": "NEW",
+        "tags": [
+            "trollgames",
+            "troll",
+            "sperm",
+            "sports",
+            "soccer",
+            "penalty"
+        ],
+        "section": "dense"
+    },
+    {
         "name": "Sperm vs Egg: Ultimate War",
         "logo": "trollgames/sperm-egg-war/logo.png",
         "iframe": "trollgames/sperm-egg-war/index.html",
