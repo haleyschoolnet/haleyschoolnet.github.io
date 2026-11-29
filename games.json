@@ -1,5 +1,23 @@
 [
     {
+        "name": "Egg.io: Sperm Battle Royale",
+        "logo": "trollgames/sperm-hole/logo.png",
+        "iframe": "trollgames/sperm-hole/index.html",
+        "category": "trollgames",
+        "badge": "NEW",
+        "tags": [
+            "trollgames",
+            "troll",
+            "sperm",
+            "io",
+            "arcade",
+            "multiplayer",
+            "2player",
+            "action-and-combat"
+        ],
+        "section": "dense"
+    },
+    {
         "name": "Sperm Penalty: World Cup",
         "logo": "trollgames/sperm-penalty/logo.png",
         "iframe": "trollgames/sperm-penalty/index.html",
