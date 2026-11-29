@@ -2,38 +2,84 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Sperm Ninja: Seed Slicer 🚩</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Sperm Ninja: Seed Slicer</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
     <div id="game-container">
         <canvas id="gameCanvas"></canvas>
-        
+        <div id="damage-flash"></div>
+
         <div id="ui">
-            <div class="score-container">
-                <span id="score">000</span>
+            <div class="hud-left">
+                <div class="score-container">
+                    <span class="score-label">PROFIT</span>
+                    <span id="score">$0</span>
+                </div>
+                <div class="best-container">
+                    BEST: <span id="best-score">$0</span>
+                </div>
             </div>
-            <div class="lives-container" id="lives">
-                ❤️❤️❤️
+
+            <div class="hud-right">
+                <div class="lives-container" id="lives" aria-label="Lives"></div>
+                <button id="mute-btn" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+                    <svg id="icon-sound-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <svg id="icon-sound-off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
             </div>
         </div>
 
         <div id="start-screen" class="overlay">
-            <img src="logo.png" alt="Logo" class="main-logo">
-            <h1>SPERM NINJA</h1>
-            <p>Slice the Seeds! Avoid Durex Boxes!</p>
-            <button id="start-btn">READY TO SLICE</button>
+            <div class="panel">
+                <img src="logo.png" alt="Sperm Ninja Logo" class="main-logo">
+                <h1>SPERM NINJA</h1>
+                <p class="subtitle">Slice the Seeds! Grab Bananas! Avoid Durex Boxes!</p>
+                <div class="legend">
+                    <div class="legend-item"><span class="dot white"></span>Seed +$200</div>
+                    <div class="legend-item"><span class="dot gold"></span>Banana +$1000</div>
+                    <div class="legend-item"><span class="dot red"></span>Durex -$500 / -1 Life</div>
+                </div>
+                <button id="start-btn" class="primary-btn" type="button">READY TO SLICE</button>
+            </div>
         </div>
 
         <div id="game-over" class="overlay" style="display:none">
-            <h1>TERMINATED</h1>
-            <p>The campaign was stopped!</p>
-            <h2 id="final-score">SCORE: 0</h2>
-            <button onclick="location.reload()">REPLAY</button>
+            <div class="panel">
+                <h1 class="danger-title">TERMINATED</h1>
+                <p class="subtitle">The campaign was stopped!</p>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-label">TOTAL PROFIT</span>
+                        <span id="final-score" class="stat-value">$0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">BEST PROFIT</span>
+                        <span id="final-best" class="stat-value">$0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">SEEDS SLICED</span>
+                        <span id="final-slices" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">MAX COMBO</span>
+                        <span id="final-combo" class="stat-value">0x</span>
+                    </div>
+                </div>
+                <button id="replay-btn" class="primary-btn" type="button">REPLAY</button>
+            </div>
         </div>
-        
+
         <div id="combo-text"></div>
     </div>
     <script src="script.js"></script>

@@ -1,9 +1,41 @@
 [
     {
+        "name": "Sperm vs Egg: Ultimate War",
+        "logo": "trollgames/sperm-egg-war/logo.png",
+        "iframe": "trollgames/sperm-egg-war/index.html",
+        "category": "trollgames",
+        "badge": "NEW",
+        "tags": [
+            "trollgames",
+            "troll",
+            "sperm",
+            "strategy",
+            "war",
+            "action-and-combat"
+        ],
+        "section": "dense"
+    },
+    {
+        "name": "Sperm Cells: World War",
+        "logo": "trollgames/chibi-world-war/logo.png",
+        "iframe": "trollgames/chibi-world-war/index.html",
+        "category": "trollgames",
+        "badge": "NEW",
+        "tags": [
+            "trollgames",
+            "troll",
+            "sperm",
+            "strategy",
+            "action-and-combat",
+            "war"
+        ],
+        "section": "dense"
+    },
+    {
         "name": "Sperm Dino: Run & Jump 🚩",
         "logo": "trollgames/sperm-dino/logo.png",
         "iframe": "trollgames/sperm-dino/index.html",
-        "category": "trending",
+        "category": "trollgames",
         "badge": "NEW",
         "tags": [
             "troll",
@@ -20,7 +52,7 @@
         "name": "Sperm Bird: The Great Escape 🚩",
         "logo": "trollgames/sperm-bird/logo.png",
         "iframe": "trollgames/sperm-bird/index.html",
-        "category": "trending",
+        "category": "trollgames",
         "badge": "NEW",
         "tags": [
             "troll",
@@ -36,7 +68,7 @@
         "name": "Sperm Surfer: Canal Run 🚩",
         "logo": "trollgames/sperm-surfer/logo.png",
         "iframe": "trollgames/sperm-surfer/index.html",
-        "category": "trending",
+        "category": "trollgames",
         "badge": "NEW",
         "tags": [
             "troll",
@@ -52,7 +84,7 @@
         "name": "Sperm Ninja: Seed Slicer 🚩",
         "logo": "trollgames/sperm-ninja/logo.png",
         "iframe": "trollgames/sperm-ninja/index.html",
-        "category": "trending",
+        "category": "trollgames",
         "badge": "Troll",
         "tags": [
             "troll",
@@ -67,7 +99,7 @@
         "name": "Sperm Survivor: The Mad Seed 🚩",
         "logo": "trollgames/sperm-survivor/logo.png",
         "iframe": "trollgames/sperm-survivor/index.html",
-        "category": "trending",
+        "category": "trollgames",
         "badge": "Troll",
         "tags": [
             "troll",
@@ -82,7 +114,7 @@
         "name": "Archers: Sperm vs Durex 🚩",
         "logo": "trollgames/archers-random/logo.png",
         "iframe": "trollgames/archers-random/index.html",
-        "category": "trending",
+        "category": "trollgames",
         "badge": "Troll",
         "tags": [
             "troll",

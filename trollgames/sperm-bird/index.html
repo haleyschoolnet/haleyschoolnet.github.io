@@ -3,22 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Sperm Bird: The Great Escape 🍆</title>
+    <title>Sperm Bird: The Great Escape</title>
+    <link rel="icon" type="image/png" href="logo.png">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
     <div id="game-container">
         <div id="background-layer"></div>
         <canvas id="gameCanvas"></canvas>
-        
+
         <div id="ui">
             <div class="score-container">
-                <span id="score-label">BABIES:</span>
+                <span id="score-label">SCORE</span>
                 <span id="score">0</span>
             </div>
-            <div id="high-score-container">
-                MOST: <span id="high-score">0</span>
+            <div class="ui-right">
+                <div id="high-score-container">
+                    BEST: <span id="high-score">0</span>
+                </div>
+                <button id="mute-btn" class="icon-btn" title="Toggle Sound">🔊</button>
             </div>
         </div>
 
@@ -26,21 +30,21 @@
             <div class="glow"></div>
             <img src="assets/logo_v3.png" alt="Sperm Bird Logo" class="floating-hero">
             <h1>SPERM BIRD</h1>
-            <p>Avoid the Durex Walls! Escape at all costs!</p>
+            <p>Dodge the Durex Walls &amp; grab bonus pills!</p>
             <div class="controls-hint">
-                <span>TAP / SPACE TO JUMP</span>
+                <span>TAP / CLICK / SPACE TO JUMP</span>
             </div>
-            <button id="start-btn">BEGIN MISSION</button>
+            <button id="start-btn" class="primary-btn">BEGIN MISSION</button>
         </div>
 
         <div id="game-over" class="overlay" style="display:none">
             <h1>MISSION FAILED</h1>
-            <p>You've been blocked!</p>
+            <p id="death-msg">You've been blocked!</p>
             <div class="final-stats">
-                <h2>BABIES: <span id="final-score">0</span></h2>
-                <h3>MOST: <span id="final-high-score">0</span></h3>
+                <h2>SCORE: <span id="final-score">0</span></h2>
+                <h3>BEST: <span id="final-high-score">0</span></h3>
             </div>
-            <button id="restart-btn">RETRY CAMPAIGN</button>
+            <button id="restart-btn" class="primary-btn">RETRY CAMPAIGN</button>
         </div>
     </div>
     <script src="script.js"></script>

@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Sperm Surfer: Canal Run 🚩</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Sperm Surfer: Canal Run</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
@@ -11,14 +11,26 @@
 <body>
     <div id="game-container">
         <canvas id="gameCanvas"></canvas>
-        
+
         <!-- UI Overlay -->
         <div id="ui-overlay">
-            <div class="score-container">
-                <span class="score-label">DNA COINS</span>
-                <span id="score-val">0</span>
+            <div class="hud-left">
+                <div class="hud-pill score-container">
+                    <span class="score-label"><i class="fa-solid fa-dna"></i> DNA COINS</span>
+                    <span id="score-val">0</span>
+                </div>
+                <div class="hud-pill distance-container">
+                    <span class="score-label"><i class="fa-solid fa-gauge-high"></i> DISTANCE</span>
+                    <span id="distance-val">0m</span>
+                </div>
             </div>
-            <div id="high-score">Record: 0</div>
+
+            <div class="hud-right">
+                <div id="high-score" class="hud-pill">Record: 0</div>
+                <button id="mute-btn" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound (M)">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
         </div>
 
         <!-- Start Menu -->
@@ -28,11 +40,10 @@
                 <h1>Sperm Surfer</h1>
                 <p>Survive the biological obstacles!</p>
                 <div class="controls-hint">
-                    <span><i class="fa-solid fa-arrow-left"></i> Left / Right <i class="fa-solid fa-arrow-right"></i></span>
-                    <br>
-                    <span><i class="fa-solid fa-arrow-up"></i> Jump / Slide <i class="fa-solid fa-arrow-down"></i></span>
+                    <div><i class="fa-solid fa-arrow-left"></i> <span>Switch Lanes</span> <i class="fa-solid fa-arrow-right"></i></div>
+                    <div><i class="fa-solid fa-arrow-up"></i> <span>Jump Condoms &bull; Slide Pills</span> <i class="fa-solid fa-arrow-down"></i></div>
                 </div>
-                <button id="start-btn">RUSH NOW</button>
+                <button id="start-btn" class="primary-btn" type="button">RUSH NOW</button>
             </div>
         </div>
 
@@ -41,8 +52,9 @@
             <div class="menu-card pulse">
                 <h2>GAME OVER!</h2>
                 <div class="final-score">You collected <span id="final-score-val">0</span> DNA strands</div>
-                <p>The mission failed... Try again!</p>
-                <button id="restart-btn">RESPAWN</button>
+                <div class="final-distance">Distance: <span id="final-distance-val">0m</span></div>
+                <p id="game-over-msg">The mission failed... Try again!</p>
+                <button id="restart-btn" class="primary-btn" type="button">RESPAWN</button>
             </div>
         </div>
     </div>

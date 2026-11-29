@@ -3,43 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Sperm Survivor: The Mad Seed 🚩</title>
+    <title>Sperm Survivor: The Mad Seed</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="game-container">
         <canvas id="gameCanvas"></canvas>
-        
+
         <div id="ui">
             <div class="top-bar">
-                <div class="level-box">LEVEL: <span id="level">1</span></div>
-                <div class="score-box">KILLS: <span id="score">0</span></div>
-                <div class="health-container">
-                    <div id="health-bar"></div>
+                <div class="hud-left">
+                    <div class="level-badge">LVL <span id="level">1</span></div>
+                    <div class="xp-container" title="Level Progress">
+                        <div id="xp-bar"></div>
+                    </div>
+                </div>
+
+                <div class="hud-center">
+                    <div class="stat-pill">
+                        <span class="stat-label">KILLS</span>
+                        <span id="kills">0</span>
+                    </div>
+                    <div class="stat-pill score-pill">
+                        <span class="stat-label">SCORE</span>
+                        <span id="score">0</span>
+                    </div>
+                </div>
+
+                <div class="hud-right">
+                    <div class="health-wrap">
+                        <div class="health-container">
+                            <div id="health-bar"></div>
+                            <span id="health-text">100</span>
+                        </div>
+                    </div>
+                    <button id="mute-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+                        <svg id="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                        </svg>
+                        <svg id="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <line x1="23" y1="9" x2="17" y2="15"></line>
+                            <line x1="17" y1="9" x2="23" y2="15"></line>
+                        </svg>
+                    </button>
                 </div>
             </div>
-            
-            <div id="boss-ui" style="display:none; text-align:center; padding: 10px;">
-                <div style="font-weight:900; color:#ff5252; margin-bottom:5px;">BOSS HEALTH</div>
-                <div class="boss-health-container" style="width:80%; height:12px; background:rgba(0,0,0,0.5); border-radius:10px; margin:0 auto; overflow:hidden; border:1px solid #ff5252;">
-                    <div id="boss-health-bar" style="width:100%; height:100%; background:#ff5252;"></div>
+
+            <div id="boss-ui" style="display:none;">
+                <div class="boss-label">MEGA ZOMBIE BOSS <span id="boss-hp-text"></span></div>
+                <div class="boss-health-container">
+                    <div id="boss-health-bar"></div>
                 </div>
             </div>
-            
-            <div id="powerup-status"></div>
+
+            <div id="powerup-banner"></div>
+            <div id="powerup-timer-wrap" style="display:none;">
+                <span id="powerup-name"></span>
+                <div class="powerup-bar-bg">
+                    <div id="powerup-bar"></div>
+                </div>
+            </div>
         </div>
 
         <div id="start-screen" class="overlay">
-            <img src="logo.png" alt="Logo" class="main-logo">
+            <img src="logo.png" alt="Sperm Survivor Logo" class="main-logo">
             <h1>SPERM SURVIVOR</h1>
-            <p>Move mouse to swim left/right!<br>Shoot seeds to make zombies <b>"pregnant"</b> until they pop!</p>
-            <button id="start-btn">START SURVIVAL</button>
+            <p class="subtitle">Move mouse, touch, or A/D keys to swim!<br>Shoot seeds to swell zombies until they <b>POP</b>!</p>
+            <button id="start-btn" type="button">START SURVIVAL</button>
         </div>
 
-        <div id="game-over" class="overlay" style="display:none">
-            <h1>WASTED</h1>
-            <p id="final-stats"></p>
-            <button onclick="location.reload()">TRY AGAIN (FREE)</button>
+        <div id="game-over" class="overlay" style="display:none;">
+            <h1 class="wasted-title">WASTED</h1>
+            <div id="final-stats"></div>
+            <button id="restart-btn" class="restart-btn" type="button">TRY AGAIN (FREE)</button>
         </div>
     </div>
     <script src="script.js"></script>

@@ -1,20 +1,35 @@
-body {
+:root {
+    --bg-top: #0b1021;
+    --bg-bottom: #1b2845;
+    --glass: rgba(15, 23, 42, 0.78);
+    --border: rgba(255, 255, 255, 0.14);
+    --gold: #fbbf24;
+    --cyan: #22d3ee;
+    --pink: #f472b6;
+    --danger: #ef4444;
+    --success: #22c55e;
+}
+
+* {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    background: #0d1117;
-    font-family: 'Segoe UI', sans-serif;
-    color: white;
-    overflow: hidden;
     user-select: none;
-    height: 100vh;
-    font-size: 16px;
+    -webkit-user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-top);
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    color: #f8fafc;
 }
 
 #game-ui {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
+    inset: 0 0 auto 0;
     z-index: 10;
     pointer-events: none;
 }
@@ -23,137 +38,241 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 30px;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    gap: 16px;
+    padding: 14px 24px;
+    background: linear-gradient(to bottom, rgba(6, 10, 22, 0.85), rgba(6, 10, 22, 0));
 }
 
 .player-hud {
-    width: 280px;
-    background: rgba(255, 255, 255, 0.05);
-    padding: 10px 15px;
-    border-radius: 12px;
-    backdrop-filter: blur(5px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    flex: 1;
+    max-width: 300px;
+    background: var(--glass);
+    padding: 10px 14px;
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .player-hud.enemy {
-    text-align: right;
-    border-color: rgba(231, 76, 60, 0.3);
+    border-color: rgba(244, 114, 182, 0.35);
 }
 
-.name {
-    font-size: 0.9rem;
-    font-weight: 900;
-    margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: #aaa;
+.hud-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    color: #cbd5e1;
+}
+
+.hp-val {
+    color: var(--cyan);
+}
+
+.player-hud.enemy .hp-val {
+    color: var(--pink);
 }
 
 .health-container {
-    height: 12px;
-    background: #111;
-    border: 2px solid #333;
-    border-radius: 6px;
+    height: 11px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
     overflow: hidden;
 }
 
 .health-bar {
     height: 100%;
-    background: linear-gradient(to right, #e74c3c, #ff7675);
-    transition: width 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: linear-gradient(90deg, #10b981, #22d3ee);
+    border-radius: 999px;
+    transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-#player-health {
-    background: linear-gradient(to right, #2ecc71, #55efc4);
+.health-bar.enemy-bar {
+    background: linear-gradient(90deg, #ec4899, #ef4444);
 }
 
-.vs {
-    font-size: 5rem;
-    font-weight: 950;
-    color: #ffd700;
-    text-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 4px 4px 0px #000;
-    font-family: 'Impact', sans-serif;
-    font-style: italic;
-    transform: skewX(-10deg);
-    margin-top: 50px;
+.center-hud {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
 }
 
-#message-toast {
-    position: absolute;
-    top: 140px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(255, 215, 0, 0.1);
-    backdrop-filter: blur(10px);
-    padding: 10px 30px;
-    border-radius: 50px;
+.vs-badge {
+    font-size: 26px;
     font-weight: 900;
-    color: #ffd700;
-    border: 2px solid #ffd700;
-    box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    pointer-events: none;
-    z-index: 20;
-    white-space: nowrap;
-    animation: toastPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-style: italic;
+    color: var(--gold);
+    text-shadow: 0 2px 12px rgba(251, 191, 36, 0.45), 0 2px 0 #000;
+    letter-spacing: 2px;
 }
 
-@keyframes toastPop {
-    from { transform: translateX(-50%) scale(0.5); opacity: 0; }
-    to { transform: translateX(-50%) scale(1); opacity: 1; }
+.score-pill {
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 12px;
+    border-radius: 999px;
 }
 
-.controls-hint {
+.top-tools {
     position: absolute;
-    bottom: 20px;
+    top: 84px;
+    right: 24px;
+    display: flex;
+    gap: 8px;
+    pointer-events: auto;
+}
+
+.tool-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--glass);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: transform 0.12s, background 0.15s;
+}
+
+.tool-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    transform: translateY(-1px);
+}
+
+.toast {
+    position: absolute;
+    top: 92px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(255, 255, 255, 0.1);
-    padding: 5px 20px;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #888;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    padding: 7px 20px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    white-space: nowrap;
+    transition: opacity 0.25s;
+}
+
+.toast.hidden {
+    opacity: 0;
 }
 
 #gameCanvas {
     display: block;
-    background: linear-gradient(to bottom, #1a1e26, #2c3e50);
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    touch-action: none;
 }
 
-#game-over {
+.controls-hint {
     position: absolute;
-    top: 50%;
+    bottom: 16px;
     left: 50%;
-    transform: translate(-50%, -50%);
-    background: rgba(0,0,0,0.9);
-    padding: 50px;
-    border-radius: 20px;
-    border: 5px dashed red;
-    text-align: center;
+    transform: translateX(-50%);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    padding: 7px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: #cbd5e1;
+    pointer-events: none;
+    transition: opacity 0.4s;
+}
+
+.controls-hint.hidden {
+    opacity: 0;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 18, 0.78);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     z-index: 100;
+    padding: 16px;
 }
 
-#game-over h1 {
-    font-size: 4rem;
-    margin-bottom: 20px;
+.modal.hidden {
+    display: none;
 }
 
-#game-over button {
-    padding: 15px 40px;
-    background: gold;
-    border: none;
-    border-radius: 50px;
+.modal-card {
+    background: #131b2e;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 32px 28px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.winner-emoji {
+    font-size: 56px;
+    margin-bottom: 8px;
+}
+
+.modal-card h1 {
+    font-size: 28px;
     font-weight: 900;
-    font-size: 1.2rem;
-    cursor: pointer;
-    transition: 0.2s;
+    margin-bottom: 10px;
 }
 
-#game-over button:hover {
-    transform: scale(1.1);
+.modal-card p {
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+
+.play-again-btn {
+    width: 100%;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #0b1021;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+    transition: transform 0.12s, filter 0.15s;
+}
+
+.play-again-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+@media (max-width: 640px) {
+    .header { padding: 10px 12px; gap: 8px; }
+    .vs-badge { font-size: 20px; }
+    .player-hud { padding: 8px 10px; }
+    .top-tools { top: 76px; right: 12px; }
 }

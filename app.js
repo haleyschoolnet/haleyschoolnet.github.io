@@ -3,6 +3,7 @@
 document.addEventListener("DOMContentLoaded", async () => {
     // 1. UI Elements
     const containers = {
+        "trollgames": document.getElementById("trollgames-grid-container"),
         "trending": document.getElementById("dense-grid-container"),
         "two-player": document.getElementById("two-player-grid-container"),
         "sports": document.getElementById("sports-grid-container"),
@@ -293,7 +294,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             if(containers[key] && !["blog", "article"].includes(key)) containers[key].innerHTML = ""; 
         });
         
-        const htmlBuffer = { "trending": [], "two-player": [], "sports": [] };
+        const htmlBuffer = { "trollgames": [], "trending": [], "two-player": [], "sports": [] };
         
         data.forEach(game => {
             if (game.__NOTE__) return;

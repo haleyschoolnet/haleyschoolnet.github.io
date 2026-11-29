@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sperm vs Egg: Ultimate War</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-wrap">
+        <!-- Top HUD -->
+        <header class="hud">
+            <div class="base-hud left">
+                <div class="hud-label">SPERM HQ <span id="player-hp-txt">500</span></div>
+                <div class="hp-track"><div id="player-hp-bar" class="hp-fill player"></div></div>
+            </div>
+
+            <div class="center-hud">
+                <div class="stage-pill">STAGE <span id="stage-num">1</span> / 5</div>
+                <div class="energy-pill">DNA: <span id="energy-val">50</span> / <span id="energy-max">100</span></div>
+            </div>
+
+            <div class="base-hud right">
+                <div class="hud-label"><span id="enemy-hp-txt">500</span> EGG FORTRESS</div>
+                <div class="hp-track"><div id="enemy-hp-bar" class="hp-fill enemy"></div></div>
+            </div>
+
+            <div class="hud-tools">
+                <button id="btn-mute" class="tool-btn" title="Mute / Unmute">
+                    <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    <svg id="icon-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                </button>
+                <button id="btn-restart" class="tool-btn" title="Restart Stage">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Battlefield Canvas -->
+        <main class="stage-area">
+            <canvas id="gameCanvas"></canvas>
+        </main>
+
+        <!-- Bottom Unit Bar -->
+        <footer class="unit-bar">
+            <button class="unit-btn" data-unit="scout">
+                <span class="u-key">1</span>
+                <span class="u-name">Scout</span>
+                <span class="u-cost">15 DNA</span>
+            </button>
+            <button class="unit-btn" data-unit="turbo">
+                <span class="u-key">2</span>
+                <span class="u-name">Turbo</span>
+                <span class="u-cost">30 DNA</span>
+            </button>
+            <button class="unit-btn" data-unit="tank">
+                <span class="u-key">3</span>
+                <span class="u-name">Giga Tank</span>
+                <span class="u-cost">55 DNA</span>
+            </button>
+            <button class="unit-btn" data-unit="bomber">
+                <span class="u-key">4</span>
+                <span class="u-name">Mega Seed</span>
+                <span class="u-cost">80 DNA</span>
+            </button>
+            <button id="btn-upgrade-dna" class="unit-btn special-upg">
+                <span class="u-key">Q</span>
+                <span class="u-name">DNA +Lv<span id="dna-lv">1</span></span>
+                <span class="u-cost" id="dna-cost">40 DNA</span>
+            </button>
+            <button id="btn-ult" class="unit-btn ult-btn">
+                <span class="u-key">SPACE</span>
+                <span class="u-name">SWARM RUSH</span>
+                <span class="u-cost" id="ult-status">READY!</span>
+            </button>
+        </footer>
+
+        <!-- End Modal -->
+        <div id="end-modal" class="modal hidden">
+            <div class="modal-card">
+                <h1 id="end-title">EGG CRACKED!</h1>
+                <p id="end-sub">Victory! Your swarm broke through the fortress!</p>
+                <div class="end-stats" id="end-stats"></div>
+                <button id="btn-end-action" class="primary-btn">NEXT STAGE</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
