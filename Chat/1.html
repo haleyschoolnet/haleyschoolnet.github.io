@@ -672,6 +672,15 @@
       }
 
       // Hiển thị danh sách phòng
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
       function displayRooms(rooms) {
         roomsGrid.innerHTML = "";
         // Sort rooms by pin status
@@ -691,24 +700,22 @@
                         ? '<span class="private-icon">🔒</span>'
                         : ""
                     }
-                    <h3>${room.name}</h3>
-                    <p>${room.description || "No description"}</p>
+                    <h3>${escapeHtml(room.name)}</h3>
+                    <p>${escapeHtml(room.description || "No description")}</p>
                     <div class="room-stats">
-                        <span>💬 ${room.messageCount || 0} messages</span>
+                        <span>💬 ${Number(room.messageCount) || 0} messages</span>
                     </div>
                     <div class="room-actions">
-                        <button class="pin-btn ${
-                          room.isPinned ? "pinned" : ""
-                        }" onclick="showPinModal('${roomId}', ${
-            room.isPinned || false
-          })">
+                        <button class="pin-btn ${room.isPinned ? "pinned" : ""}">
                             ${room.isPinned ? "Unpin" : "Pin"}
                         </button>
-                        <button class="delete-btn" onclick="showDeleteModal('${roomId}', '${
-            room.name
-          }')">Delete room</button>
+                        <button class="delete-btn">Delete room</button>
                     </div>
                 `;
+          roomCard.querySelector(".pin-btn").onclick = () =>
+            showPinModal(roomId, room.isPinned || false);
+          roomCard.querySelector(".delete-btn").onclick = () =>
+            showDeleteModal(roomId, room.name);
           roomCard.onclick = (e) => {
             if (
               !e.target.classList.contains("delete-btn") &&

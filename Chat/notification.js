@@ -637,6 +637,8 @@ function initNotification() {
   }
 }
 
+let chatIframeLoaded = false;
+
 // Toggle Chat popup
 function toggleChat() {
   const popup = document.getElementById("popupNotification");
@@ -646,6 +648,14 @@ function toggleChat() {
     popup.classList.remove("show");
     setTimeout(() => { popup.style.display = "none"; }, 300);
   } else {
+    if (!chatIframeLoaded) {
+      const chatContainer = document.getElementById("chat-container");
+      if (chatContainer) {
+        chatContainer.innerHTML =
+          '<iframe src="/Chat/2.html?room=haley-global-chat" title="Chat Room" frameborder="0" style="width: 100%; height: 580px; border: none;"></iframe>';
+        chatIframeLoaded = true;
+      }
+    }
     popup.style.display = "block";
     setTimeout(() => { popup.classList.add("show"); }, 10);
   }
@@ -745,13 +755,4 @@ document.addEventListener("DOMContentLoaded", function () {
   initNotification();
   attachCloakHandler();
   attachCustomCloakHandler();
-
-  // Lazy load chat iframe after 5 seconds to improve initial page load performance
-  setTimeout(function () {
-    const chatContainer = document.getElementById("chat-container");
-    if (chatContainer) {
-      chatContainer.innerHTML =
-        '<iframe src="/Chat/2.html?room=haley-global-chat" title="Chat Room" frameborder="0" style="width: 100%; height: 580px; border: none;"></iframe>';
-    }
-  }, 5000);
 });

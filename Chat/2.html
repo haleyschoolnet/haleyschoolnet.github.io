@@ -1006,12 +1006,22 @@
         push,
         onChildAdded,
         onValue,
+        onDisconnect,
         set,
         increment,
         get,
         query,
         limitToLast,
       } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
 
       // Check if database is initialized
       if (!database) {
@@ -1221,11 +1231,10 @@
             '<div style="padding: 20px; text-align: center; color: #ff6b6b;"><p>⚠️ Error: Database not initialized. Please refresh the page.</p></div>';
           return;
         }
-        onValue(ref(database, `rooms/${roomId}`), (snapshot) => {
-          const room = snapshot.val();
-          if (room) {
-            currentRoom = room;
-            roomNameElement.textContent = room.name;
+        onValue(ref(database, `rooms/${roomId}/name`), (snapshot) => {
+          const roomName = snapshot.val();
+          if (roomName) {
+            roomNameElement.textContent = roomName;
           } else {
             console.log("Room initialized as global chat or not found yet");
             roomNameElement.textContent = "Haley Global Chat";
@@ -1245,7 +1254,7 @@
               const flagImg = flag
                 ? `<img src=\"https://minnit.chat/images/flags/${flag}.svg\" alt=\"flag\" style=\"width:16px; height:12px\"/>`
                 : "";
-              const name = (u.displayName || u.username || "Guest").toString();
+              const name = escapeHtml(u.displayName || u.username || "Guest");
               const typing = u.isTyping
                 ? `<span class=\"typing\"><span class=\"dot\"></span><span class=\"dot\"></span><span class=\"dot\"></span></span>`
                 : "";
@@ -1346,7 +1355,11 @@
           if (data.replyTo) {
             const replyWrap = document.createElement("div");
             replyWrap.className = "reply-content";
-            replyWrap.innerHTML = `<div class="reply-username">${data.replyTo.username}</div>${data.replyTo.text}`;
+            const replyUser = document.createElement("div");
+            replyUser.className = "reply-username";
+            replyUser.textContent = data.replyTo.username || "Guest";
+            replyWrap.appendChild(replyUser);
+            replyWrap.appendChild(document.createTextNode(data.replyTo.text || ""));
             messageDiv.appendChild(replyWrap);
           }
 
@@ -1856,13 +1869,16 @@
             lastSeen: Date.now(),
             isTyping: false,
           };
+          onDisconnect(myRef).remove();
           set(myRef, profile);
           const msgInputEl = document.getElementById("messageInput");
           let typingTimer = null;
           msgInputEl.addEventListener("input", () => {
             clearTimeout(typingTimer);
-            profile = { ...profile, isTyping: true, lastSeen: Date.now() };
-            set(myRef, profile);
+            if (!profile.isTyping) {
+              profile = { ...profile, isTyping: true, lastSeen: Date.now() };
+              set(myRef, profile);
+            }
             typingTimer = setTimeout(() => {
               profile = { ...profile, isTyping: false, lastSeen: Date.now() };
               set(myRef, profile);

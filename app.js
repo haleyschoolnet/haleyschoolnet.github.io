@@ -3,7 +3,6 @@
 document.addEventListener("DOMContentLoaded", async () => {
     // 1. UI Elements
     const containers = {
-        "featured": document.getElementById("featured-grid-container"),
         "trending": document.getElementById("dense-grid-container"),
         "two-player": document.getElementById("two-player-grid-container"),
         "sports": document.getElementById("sports-grid-container"),
@@ -294,12 +293,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             if(containers[key] && !["blog", "article"].includes(key)) containers[key].innerHTML = ""; 
         });
         
-        const htmlBuffer = { "featured": [], "trending": [], "two-player": [], "sports": [] };
+        const htmlBuffer = { "trending": [], "two-player": [], "sports": [] };
         
         data.forEach(game => {
             if (game.__NOTE__) return;
             let cat = isFilter ? "trending" : (game.category || 'trending');
-            if (cat === "featured" && !containers["featured"]) cat = "trending";
             
             const html = createGameCard(game);
             if (htmlBuffer[cat]) htmlBuffer[cat].push(html);
@@ -446,7 +444,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (trendingSection) {
             trendingSection.style.display = "block";
             const titleEl = document.getElementById("section-title-trending");
-            if (titleEl) titleEl.innerHTML = `<i class="fa-solid fa-search" style="color:var(--primary)"></i> Result for: "${query.toUpperCase()}" (${filtered.length} games)`;
+            if (titleEl) {
+                titleEl.innerHTML = `<i class="fa-solid fa-search" style="color:var(--primary)"></i> `;
+                titleEl.appendChild(document.createTextNode(`Result for: "${query.toUpperCase()}" (${filtered.length} games)`));
+            }
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -498,14 +499,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // 5. Init
     try {
-        const res = await fetch('games.json');
-        const rawData = await res.json();
-        gameDatabase = rawData.map((g, i) => ({ ...g, globalId: i }));
-        renderGames(gameDatabase);
-        generateTags(gameDatabase);
-        // Start simulations
-        startNotificationSimulation();
-
         // 1. Fetch Games Database
         try {
             const res = await fetch('games.json');
@@ -516,6 +509,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             generateTags(gameDatabase);
             randomizeAvatar(gameDatabase);
             updateNotifications(gameDatabase);
+            startNotificationSimulation();
         } catch (err) {
             console.error("Game data load failed:", err);
             // Even if games fail, we still need to hide loading screen
@@ -594,7 +588,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         // Random Button Specific
-        const randBtn = e.target.closest("#random-game-btn");
+        const randBtn = e.target.closest("#random-game-btn, #random-play-footer");
         if (randBtn) {
             e.preventDefault();
             const pool = gameDatabase.filter(g => !g.__NOTE__);
