@@ -4,2117 +4,989 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chat Room</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-      :root {
-        --bg-color: #0b0e14;
-        --header-bg: #151921;
-        --container-bg: #1e242e;
-        --text-main: #e4e6eb;
-        --text-muted: #b0b3b8;
-        --input-bg: #0b0e14;
-        --border-color: rgba(255, 255, 255, 0.05);
-        --accent: #4a6ee0;
-        --received-msg: #2f333a;
-      }
-
-      [data-theme="light"] {
-        --bg-color: #f1f5f9;
-        --header-bg: #ffffff;
-        --container-bg: #ffffff;
-        --text-main: #0f172a;
-        --text-muted: #475569;
-        --input-bg: #f8fafc;
-        --border-color: #e2e8f0;
-        --accent: #4a6ee0;
-        --received-msg: #f1f5f9;
-      }
-
-      body {
-        font-family: 'Outfit', "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        margin: 0;
-        padding: 0;
-        background: transparent;
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--text-main);
-      }
-
-      .chat-messages {
-        flex-grow: 1;
-        padding: 20px;
-        overflow-y: auto;
-        background-color: var(--bg-color);
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-    </style>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
     <script>
-      // Theme synchronization script
-      function syncTheme() {
-        const theme = localStorage.getItem('theme') || 'dark';
-        document.documentElement.setAttribute('data-theme', theme);
-      }
-      
-      // Initialize theme
-      syncTheme();
-      
-      // Listen for changes from other tabs/frames
-      window.addEventListener('storage', (e) => {
-        if (e.key === 'theme') {
-          syncTheme();
+      // Theme: đọc 1 lần, sau đó nghe sự kiện storage (trang cha đổi theme sẽ báo sang iframe)
+      (function () {
+        function apply() {
+          document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "dark");
         }
-      });
-      
-      // Also check periodically just in case (since some browsers don't fire storage event on the same page/origin iframes)
-      setInterval(syncTheme, 1000);
+        apply();
+        window.addEventListener("storage", function (e) {
+          if (e.key === "theme") apply();
+        });
+      })();
     </script>
     <style>
-
-      .chat-container {
-        max-width: 1000px;
-        width: 100%;
-        background-color: var(--container-bg);
-        border-radius: 0;
-        box-shadow: none;
+      :root {
+        --bg: #0b0e14;
+        --header-bg: #151921;
+        --panel: #1e242e;
+        --text: #e4e6eb;
+        --muted: #b0b3b8;
+        --input-bg: #0b0e14;
+        --border: rgba(255, 255, 255, 0.08);
+        --hover: rgba(255, 255, 255, 0.06);
+        --accent: #4a6ee0;
+        --accent-hover: #365ac1;
+        --received: #2f333a;
+        --danger: #ff4757;
+      }
+      [data-theme="light"] {
+        --bg: #f1f5f9;
+        --header-bg: #ffffff;
+        --panel: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --input-bg: #f8fafc;
+        --border: #e2e8f0;
+        --hover: #f1f5f9;
+        --received: #e2e8f0;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; }
+      body {
+        font-family: "Outfit", "Segoe UI", Tahoma, sans-serif;
+        background: transparent;
+        color: var(--text);
         display: flex;
-        flex-direction: column;
-        height: 580px;
-        overflow: hidden;
+        justify-content: center;
       }
-
-      .chat-header {
-        padding: 12px 20px;
-        background: var(--header-bg);
-        color: var(--text-main);
-        border-bottom: 1px solid var(--border-color);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .chat-header h2 {
-        margin: 0;
-        font-size: 22px;
-        font-weight: 600;
-      }
-
-      .room-info {
-        padding: 10px 20px;
-        background-color: var(--bg-color);
-        border-bottom: 1px solid var(--border-color);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .room-info h3 {
-        margin: 0;
-        color: var(--accent);
-        font-size: 16px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-      }
-
-      .room-info .back-btn {
-        background: none;
+      button {
+        font: inherit;
         border: none;
-        color: var(--accent);
+        border-radius: 10px;
         cursor: pointer;
-        font-weight: 600;
-        padding: 8px 15px;
-        text-transform: none;
-        box-shadow: none;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+        font-size: 12px;
+        padding: 8px 14px;
+        transition: background 0.2s;
+      }
+      button:hover { background: var(--accent-hover); }
+      button.ghost { background: var(--hover); color: var(--text); font-weight: 600; }
+      button.ghost:hover { background: var(--border); }
+      input, select {
+        font: inherit;
         font-size: 14px;
-        display: flex;
-        align-items: center;
-        gap: 5px;
-      }
-
-      .room-info .back-btn:hover {
-        transform: none;
-        box-shadow: none;
-        color: var(--primary-hover, #365ac1);
-      }
-
-      .user-info {
-        padding: 12px 20px;
-        background-color: var(--header-bg);
-        border-bottom: 1px solid var(--border-color);
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        position: relative;
-        align-items: center;
-      }
-
-      .user-info input, .user-info select {
         background: var(--input-bg);
-        border: 1px solid var(--border-color);
-        color: var(--text-main);
-        border-radius: 8px;
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 10px;
         padding: 8px 12px;
+        outline: none;
+        min-width: 0;
       }
+      input:focus, select:focus { border-color: var(--accent); }
 
-      .user-info input {
-        max-width: 150px;
-      }
-
-      .user-info select#userFlag {
-        max-width: 180px;
-      }
-
-      .user-info .error-message {
-        position: absolute;
-        bottom: -20px;
-        left: 20px;
-        color: #dc3545;
-        font-size: 13px;
-        display: none;
-      }
-
-      .user-info .error-message.show {
-        display: block;
-      }
-
-      .chat-messages {
-        flex-grow: 1;
-        padding: 20px;
-        overflow-y: auto;
-        background-color: var(--bg-color);
+      .chat {
+        position: relative;
+        width: 100%;
+        max-width: 1000px;
+        height: 100vh;
+        height: 100dvh;
         display: flex;
         flex-direction: column;
-        gap: 10px;
-      }
-
-      .message {
-        position: relative;
-        margin: 8px;
-        padding: 10px 15px;
-        border-radius: 15px;
-        max-width: 70%;
-        word-wrap: break-word;
-      }
-
-      .msg-header {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        margin-bottom: 4px;
-      }
-
-      .msg-time {
-        margin-left: auto;
-        font-size: 11px;
-        color: var(--text-muted);
-      }
-
-      /* Users online panel */
-      .users-panel {
-        position: absolute;
-        right: 10px;
-        top: 52px;
-        width: 260px;
-        background: var(--container-bg);
-        border: 1px solid var(--border-color);
-        border-radius: 12px;
-        box-shadow: var(--shadow-lg, 0 10px 30px rgba(0, 0, 0, 0.4));
+        background: var(--panel);
         overflow: hidden;
-        z-index: 60;
-        display: none;
       }
-      .users-panel .users-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 10px 15px;
-        background: var(--header-bg);
-        border-bottom: 1px solid var(--border-color);
-        font-weight: 700;
-        color: var(--text-main);
-      }
-      .users-panel .users-list {
-        max-height: 360px;
-        overflow-y: auto;
-        padding: 8px;
-      }
-      .users-panel .user-item {
+      .chat-header {
         display: flex;
         align-items: center;
         gap: 8px;
-        padding: 6px 6px;
-        border-radius: 8px;
+        padding: 10px 14px;
+        background: var(--header-bg);
+        border-bottom: 1px solid var(--border);
       }
-      .users-panel .user-item:hover {
-        background: #f7fafc;
-      }
-      .users-panel .user-name {
-        font-size: 13px;
-        color: var(--text-main);
+      .chat-header h2 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        flex: 1;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
+      .chat-header button { flex: none; white-space: nowrap; }
+      #profileToggle { max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
+      .conn-dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: #f59e0b; flex: none;
+      }
+      .conn-dot.online { background: #22c55e; }
 
-      .status-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #22c55e;
-        box-shadow: 0 0 0 2px #e2e8f0 inset;
+      .profile {
+        display: none;
+        gap: 8px;
+        padding: 10px 14px;
+        background: var(--header-bg);
+        border-bottom: 1px solid var(--border);
       }
+      .profile.open { display: flex; }
+      .profile input { flex: 1; }
+      .profile select { width: 120px; }
 
-      .typing {
-        display: inline-flex;
-        align-items: center;
-        gap: 2px;
-        margin-left: auto;
-      }
-      .typing .dot {
-        width: 4px;
-        height: 4px;
-        border-radius: 50%;
-        background: #718096;
-        opacity: 0.6;
-        animation: blink 1.2s infinite ease-in-out;
-      }
-      .typing .dot:nth-child(2) {
-        animation-delay: 0.2s;
-      }
-      .typing .dot:nth-child(3) {
-        animation-delay: 0.4s;
-      }
-      @keyframes blink {
-        0%,
-        80%,
-        100% {
-          opacity: 0.2;
-        }
-        40% {
-          opacity: 1;
-        }
-      }
-
-      .message .reply-button {
+      .users-panel {
+        display: none;
         position: absolute;
-        right: -30px;
-        top: 50%;
-        transform: translateY(-50%);
-        background: rgba(255, 255, 255, 0.1);
-        border: none;
-        border-radius: 50%;
-        width: 25px;
-        height: 25px;
-        cursor: pointer;
-        opacity: 0;
-        transition: opacity 0.2s;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #fff;
-      }
-
-      .message:hover .reply-button {
-        opacity: 1;
-      }
-
-      .reply-button:hover {
-        background: #cbd5e0;
-      }
-
-      .reply-content {
-        background: rgba(0, 0, 0, 0.05);
-        padding: 5px 10px;
-        border-radius: 8px;
-        margin-bottom: 5px;
-        font-size: 0.85em;
-        border-left: 3px solid var(--accent);
-        color: var(--text-muted);
-      }
-
-      .reply-content .reply-username {
-        color: var(--accent);
-        font-weight: bold;
-        margin-bottom: 2px;
-      }
-
-      .message.sent {
-        background: var(--accent);
-        color: white;
-        margin-left: auto;
-        border-bottom-right-radius: 5px;
-        box-shadow: 0 4px 10px rgba(74, 110, 224, 0.2);
-      }
-
-      .message.received {
-        background-color: var(--received-msg);
-        color: var(--text-main);
-        margin-right: auto;
-        border-bottom-left-radius: 5px;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-      }
-
-      .chat-input {
-        padding: 12px 20px;
-        background-color: var(--header-bg);
-        border-top: 1px solid var(--border-color);
-        display: flex;
-        gap: 10px;
-        opacity: 0.5;
-        pointer-events: none;
-        transition: all 0.3s ease;
-      }
-
-      .chat-input.active {
-        opacity: 1;
-        pointer-events: auto;
-      }
-
-      input[type="text"] {
-        flex-grow: 1;
-        padding: 10px 15px;
-        background: var(--input-bg);
-        border: 1px solid var(--border-color);
+        right: 10px;
+        top: 50px;
+        width: 240px;
+        background: var(--panel);
+        border: 1px solid var(--border);
         border-radius: 12px;
-        outline: none;
-        font-size: 14px;
-        color: var(--text-main);
-        transition: border-color 0.3s;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        z-index: 20;
       }
-
-      input[type="text"]:focus {
-        border-color: var(--accent);
-        background: var(--container-bg);
-      }
-
-      button {
-        padding: 10px 20px;
-        background: var(--accent);
-        color: white;
-        border: none;
-        border-radius: 12px;
-        cursor: pointer;
-        transition: all 0.3s;
+      .users-panel.open { display: block; }
+      .users-panel .head {
+        padding: 10px 14px;
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        font-size: 12px;
+        border-bottom: 1px solid var(--border);
       }
-
-      button:hover {
-        background: #365ac1;
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(74, 110, 224, 0.3);
+      .users-list { max-height: 320px; overflow-y: auto; padding: 6px; }
+      .user-item {
+        display: flex; align-items: center; gap: 8px;
+        padding: 6px; border-radius: 8px; font-size: 13px;
       }
+      .user-item:hover { background: var(--hover); }
+      .user-item .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex: none; }
 
-      button:disabled {
-        background: #ccc;
-        cursor: not-allowed;
-        transform: none;
-        box-shadow: none;
-      }
-
-      .system-message {
-        text-align: center;
-        color: var(--text-muted);
-        margin: 10px 0;
-        font-style: italic;
-        font-size: 12px;
-        background-color: var(--border-color);
-        padding: 6px 12px;
-        border-radius: 12px;
-        display: inline-block;
-        margin-left: 50%;
-        transform: translateX(-50%);
-      }
-
-      .welcome-message {
-        text-align: center;
-        color: var(--text-muted);
-        margin: 20px 0;
-        font-size: 14px;
-        background-color: var(--border-color);
-        padding: 15px;
-        border-radius: 12px;
-        border: 1px dashed var(--border-color);
-      }
-
-      /* Custom scrollbar */
-      .chat-messages::-webkit-scrollbar {
-        width: 6px;
-      }
-
-      .chat-messages::-webkit-scrollbar-track {
-        background: #f1f1f1;
-        border-radius: 3px;
-      }
-
-      .chat-messages::-webkit-scrollbar-thumb {
-        background: #2f333a;
-        border-radius: 3px;
-      }
-
-      .chat-messages::-webkit-scrollbar-thumb:hover {
-        background: #4a6ee0;
-      }
-
-      /* Responsive design */
-      @media (max-width: 600px) {
-        body {
-          padding: 0;
-        }
-
-        .chat-container {
-          height: 100vh;
-          border-radius: 0;
-        }
-
-        .chat-header {
-          border-radius: 0;
-          padding: 12px 15px;
-        }
-
-        .message {
-          max-width: 85%;
-          padding: 8px 12px;
-        }
-
-        .user-info input {
-          max-width: 150px;
-        }
-
-        button {
-          padding: 8px 15px;
-          font-size: 12px;
-        }
-      }
-
-      /* Thêm style cho nút đổi tên */
-      .user-info button:not(:disabled) {
-        background: var(--accent);
-        color: white;
-        cursor: pointer;
-      }
-
-      .user-info button:not(:disabled):hover {
-        background: var(--accent-hover, #365ac1);
-      }
-
-      /* Thêm style cho cancel reply button */
-      .cancel-reply {
-        background: none;
-        border: none;
-        color: var(--text-muted);
-        cursor: pointer;
-        padding: 5px;
-        margin-right: 5px;
-      }
-
-      .cancel-reply:hover {
-        color: #4a5568;
-      }
-
-      .chat-input {
-        display: flex;
-        align-items: center;
-      }
-
-      /* Thêm hàm hiển thị thông báo */
-      .reply-notification {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        background: var(--container-bg);
-        border-radius: 12px;
-        padding: 12px 20px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        z-index: 1000;
-        animation: slideIn 0.3s ease-out;
-        border: 1px solid var(--border-color);
-      }
-
-      .notification-content {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .notification-icon {
-        font-size: 1.2em;
-      }
-
-      .notification-text {
-        color: var(--text-main);
-        font-size: 0.9em;
-      }
-
-      @keyframes slideIn {
-        from {
-          transform: translateX(100%);
-          opacity: 0;
-        }
-        to {
-          transform: translateX(0);
-          opacity: 1;
-        }
-      }
-
-      .reply-notification.fade-out {
-        animation: fadeOut 0.3s ease-out forwards;
-      }
-
-      @keyframes fadeOut {
-        from {
-          transform: translateX(0);
-          opacity: 1;
-        }
-        to {
-          transform: translateX(100%);
-          opacity: 0;
-        }
-      }
-      /* <!-- -------------------------------------------------------------------------------------------------------------------------- --> */
-      /* Thêm CSS cho auth */
-      .auth-container {
-        max-width: 400px;
-        margin: 20px auto;
-        padding: 30px;
-        background: var(--container-bg);
-        border-radius: 16px;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-        border: 1px solid var(--border-color);
-      }
-
-      .auth-form {
+      .messages {
+        flex: 1;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 12px 14px;
+        background: var(--bg);
         display: flex;
         flex-direction: column;
-        gap: 15px;
+        gap: 8px;
       }
+      .messages::-webkit-scrollbar { width: 6px; }
+      .messages::-webkit-scrollbar-track { background: transparent; }
+      .messages::-webkit-scrollbar-thumb { background: var(--received); border-radius: 3px; }
+      .placeholder { margin: auto; color: var(--muted); font-size: 14px; }
 
-      .auth-form input {
-        padding: 12px;
-        background: var(--input-bg);
-        border: 1px solid var(--border-color);
-        border-radius: 8px;
+      .msg {
+        position: relative;
+        max-width: 78%;
+        padding: 8px 12px;
+        border-radius: 14px;
+        overflow-wrap: anywhere;
         font-size: 14px;
-        color: var(--text-main);
+        line-height: 1.4;
+        flex: none;
       }
-
-      .auth-form button {
-        padding: 12px;
-        background: var(--accent);
-        color: white;
-        border: none;
-        border-radius: 8px;
-        cursor: pointer;
-        font-weight: 700;
+      .msg.received { background: var(--received); margin-right: auto; border-bottom-left-radius: 4px; }
+      .msg.sent { background: var(--accent); color: #fff; margin-left: auto; border-bottom-right-radius: 4px; }
+      .msg-head { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; font-size: 13px; }
+      .msg-head img { width: 18px; height: 13px; border-radius: 2px; }
+      .msg-time { margin-left: auto; padding-left: 8px; font-size: 11px; opacity: 0.7; white-space: nowrap; }
+      .msg-gif { display: block; max-width: 220px; width: 100%; min-height: 80px; border-radius: 10px; background: rgba(0, 0, 0, 0.15); }
+      .quote {
+        font-size: 12px;
+        padding: 4px 8px;
+        margin-bottom: 4px;
+        border-left: 3px solid currentColor;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.12);
+        opacity: 0.85;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
+      .quote b { display: block; }
+      .reply-btn {
+        position: absolute;
+        right: -32px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 26px; height: 26px;
+        padding: 0;
+        border-radius: 50%;
+        background: var(--hover);
+        color: var(--text);
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+      .msg:hover .reply-btn, .reply-btn:focus { opacity: 1; }
+      @media (hover: none) { .reply-btn { opacity: 0.6; } }
 
-      .auth-links {
-        margin-top: 15px;
+      .new-msgs {
+        position: absolute;
+        right: 16px;
+        bottom: 70px;
+        display: none;
+        align-items: center;
+        gap: 6px;
+        z-index: 15;
+        min-width: 40px;
+        height: 40px;
+        padding: 0 14px;
+        border-radius: 20px;
+        font-size: 16px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      }
+      .new-msgs.show { display: flex; }
+      .new-msgs .count { font-size: 12px; }
+      .new-msgs .count:empty { display: none; }
+
+      .reply-bar {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        font-size: 12px;
+        color: var(--muted);
+        background: var(--header-bg);
+        border-top: 1px solid var(--border);
+      }
+      .reply-bar.show { display: flex; }
+      .reply-bar span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .reply-bar button { padding: 2px 8px; }
+
+      .composer {
+        display: flex;
+        gap: 6px;
+        padding: 10px 14px;
+        background: var(--header-bg);
+        border-top: 1px solid var(--border);
+      }
+      .composer input { flex: 1; }
+      .composer .icon { padding: 6px 10px; font-size: 14px; }
+
+      .popover {
+        display: none;
+        position: absolute;
+        bottom: 62px;
+        left: 10px;
+        right: 10px;
+        max-width: 420px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        padding: 10px;
+        z-index: 25;
+      }
+      .popover.open { display: block; }
+      .emoji-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; font-size: 22px; }
+      .emoji-grid button { background: none; padding: 4px; font-size: 22px; }
+      .emoji-grid button:hover { background: var(--hover); }
+      .gif-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+        grid-auto-rows: 90px;
+        gap: 6px;
+        max-height: 250px;
+        overflow-y: auto;
+        margin: 8px 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .gif-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; cursor: pointer; background: var(--hover); }
+      .gif-row { display: flex; gap: 6px; }
+      .gif-row input { flex: 1; }
+
+      .toast {
+        position: absolute;
+        left: 50%;
+        top: 60px;
+        transform: translate(-50%, -10px);
+        background: #1f2937;
+        color: #fff;
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-size: 13px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s, transform 0.2s;
+        z-index: 40;
+        max-width: 90%;
         text-align: center;
       }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+      .toast.error { background: #b91c1c; }
 
-      .auth-links a {
-        color: var(--accent);
-        cursor: pointer;
-        text-decoration: underline;
-      }
-
-      .error-message {
-        color: #f44336;
-        font-size: 14px;
-        margin-top: 5px;
-      }
-
-      /* Styles cho Direct Message */
-      .dm-container {
-        position: fixed;
-        right: 20px;
-        bottom: 20px;
-        width: 300px;
-        background: var(--container-bg);
-        border-radius: 12px;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-        display: none;
-        border: 1px solid var(--border-color);
-      }
-
-      .dm-header {
-        padding: 10px 15px;
-        background: var(--header-bg);
-        color: white;
-        border-radius: 12px 12px 0 0;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid var(--border-color);
-      }
-
-      .dm-messages {
-        height: 300px;
-        padding: 15px;
-        overflow-y: auto;
-      }
-
-      .dm-input {
-        padding: 10px;
-        border-top: 1px solid var(--border-color);
-        display: flex;
-        gap: 10px;
-      }
-
-      .message.dm-message {
-        background: var(--received-msg);
-        border-left: 3px solid var(--accent);
-      }
-
-      .dm-badge {
-        position: absolute;
-        top: -5px;
-        right: -5px;
-        background: #ff4757;
-        color: white;
-        border-radius: 50%;
-        width: 20px;
-        height: 20px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 12px;
-      }
-
-      .dm-button {
-        background: none;
-        border: none;
-        padding: 5px;
-        cursor: pointer;
-        color: #666;
-        transition: all 0.3s;
-      }
-
-      .dm-button:hover {
-        color: #667eea;
-        transform: scale(1.1);
+      @media (max-width: 480px) {
+        .msg { max-width: 88%; }
+        .reply-btn { right: -28px; }
       }
     </style>
   </head>
   <body>
-    <div class="auth-container">
-      <div id="loginForm" class="auth-form">
-        <h2>Login</h2>
-        <input type="text" id="loginUsername" placeholder="Username" />
-        <input type="password" id="loginPassword" placeholder="Password" />
-        <button onclick="login()">Login</button>
-        <div class="auth-links">
-          <a onclick="showRegisterForm()">Don't have an account? Register</a>
-        </div>
-        <div id="loginError" class="error-message"></div>
-      </div>
-
-      <div id="registerForm" class="auth-form" style="display: none">
-        <h2>Register</h2>
-        <input type="text" id="registerUsername" placeholder="Username" />
-        <input type="password" id="registerPassword" placeholder="Password" />
-        <button onclick="register()">Register</button>
-        <div class="auth-links">
-          <a onclick="showLoginForm()">Already have an account? Login</a>
-        </div>
-        <div id="registerError" class="error-message"></div>
-      </div>
-    </div>
-    <!-- -------------------------------------------------------------------------------------------------------------------------- -->
-    <div class="chat-container">
+    <div class="chat" id="chat">
       <div class="chat-header">
-        <h2>Haley Global Chat</h2>
-        <button id="toggleUsers" class="users-toggle" style="margin-left: auto">
-          👥 Users <span id="usersCountHeader">0</span>
-        </button>
+        <span class="conn-dot" id="connDot" title="Connecting..."></span>
+        <h2 id="roomTitle">Haley Global Chat</h2>
+        <button class="ghost" id="profileToggle" title="Change name / flag">✏️ <span id="myName">…</span></button>
+        <button class="ghost" id="usersToggle" title="Online users">👥 <span id="usersCount">0</span></button>
       </div>
+
+      <div class="profile" id="profile">
+        <input type="text" id="nameInput" maxlength="24" placeholder="Your name" autocomplete="off" />
+        <select id="flagSelect" title="Your flag"></select>
+        <button id="saveProfile">Save</button>
+      </div>
+
       <div class="users-panel" id="usersPanel">
-        <div class="users-header">
-          <span>Users</span>
-          <span id="usersCount">0</span>
-        </div>
+        <div class="head">Online</div>
         <div class="users-list" id="usersList"></div>
       </div>
-      <div class="users-panel" id="usersPanel">
-        <div class="users-header">
-          <span>Users</span>
-          <span id="usersCount">0</span>
-        </div>
-        <div class="users-list" id="usersList"></div>
+
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="placeholder" id="placeholder">Loading messages…</div>
       </div>
-      <div class="room-info" style="display: none;">
-        <h3 id="roomName">Loading...</h3>
-        <button class="back-btn" onclick="window.location.href='1.html'">
-          ← Back
-        </button>
+      <button class="new-msgs" id="newMsgs" title="Jump to latest message" aria-label="Jump to latest message">↓ <span class="count" id="newMsgsCount"></span></button>
+
+      <div class="reply-bar" id="replyBar">
+        <span id="replyText"></span>
+        <button class="ghost" id="cancelReply" title="Cancel reply">✕</button>
       </div>
-      <div class="user-info">
-        <input
-          type="text"
-          id="username"
-          placeholder="Enter your name"
-          onkeypress="if(event.key === 'Enter') setUsername();"
-        />
-        <select
-          id="userFlag"
-          title="Your flag"
-          style="padding: 8px 10px; border: 2px solid #eee; border-radius: 10px"
-        >
-          <option value="">🌐 Default</option>
-          <option value="us">🇺🇸 United States</option>
-          <option value="gb">🇬🇧 United Kingdom</option>
-          <option value="jp">🇯🇵 Japan</option>
-          <option value="kr">🇰🇷 South Korea</option>
-          <option value="cn">🇨🇳 China</option>
-          <option value="fr">🇫🇷 France</option>
-          <option value="de">🇩🇪 Germany</option>
-          <option value="in">🇮🇳 India</option>
-          <option value="ru">🇷🇺 Russia</option>
-          <option value="th">🇹🇭 Thailand</option>
-          <option value="ph">🇵🇭 Philippines</option>
-          <option value="id">🇮🇩 Indonesia</option>
-          <option value="my">🇲🇾 Malaysia</option>
-          <option value="sg">🇸🇬 Singapore</option>
-          <option value="es">🇪🇸 Spain</option>
-          <option value="it">🇮🇹 Italy</option>
-          <option value="br">🇧🇷 Brazil</option>
-          <option value="ca">🇨🇦 Canada</option>
-          <option value="au">🇦🇺 Australia</option>
-          <option value="ar">🇦🇷 Argentina</option>
-          <option value="mx">🇲🇽 Mexico</option>
-          <option value="cl">🇨🇱 Chile</option>
-          <option value="co">🇨🇴 Colombia</option>
-          <option value="pe">🇵🇪 Peru</option>
-          <option value="ve">🇻🇪 Venezuela</option>
-          <option value="pt">🇵🇹 Portugal</option>
-          <option value="nl">🇳🇱 Netherlands</option>
-          <option value="be">🇧🇪 Belgium</option>
-          <option value="se">🇸🇪 Sweden</option>
-          <option value="no">🇳🇴 Norway</option>
-          <option value="dk">🇩🇰 Denmark</option>
-          <option value="fi">🇫🇮 Finland</option>
-          <option value="pl">🇵🇱 Poland</option>
-          <option value="cz">🇨🇿 Czechia</option>
-          <option value="sk">🇸🇰 Slovakia</option>
-          <option value="hu">🇭🇺 Hungary</option>
-          <option value="gr">🇬🇷 Greece</option>
-          <option value="tr">🇹🇷 Türkiye</option>
-          <option value="ua">🇺🇦 Ukraine</option>
-          <option value="ro">🇷🇴 Romania</option>
-          <option value="bg">🇧🇬 Bulgaria</option>
-          <option value="ie">🇮🇪 Ireland</option>
-          <option value="ch">🇨🇭 Switzerland</option>
-          <option value="at">🇦🇹 Austria</option>
-          <option value="il">🇮🇱 Israel</option>
-          <option value="sa">🇸🇦 Saudi Arabia</option>
-          <option value="ae">🇦🇪 United Arab Emirates</option>
-          <option value="eg">🇪🇬 Egypt</option>
-          <option value="za">🇿🇦 South Africa</option>
-          <option value="ng">🇳🇬 Nigeria</option>
-          <option value="ke">🇰🇪 Kenya</option>
-          <option value="pk">🇵🇰 Pakistan</option>
-          <option value="bd">🇧🇩 Bangladesh</option>
-          <option value="lk">🇱🇰 Sri Lanka</option>
-          <option value="np">🇳🇵 Nepal</option>
-          <option value="mm">🇲🇲 Myanmar</option>
-          <option value="kh">🇰🇭 Cambodia</option>
-          <option value="la">🇱🇦 Laos</option>
-          <option value="bn">🇧🇳 Brunei</option>
-          <option value="tw">🇹🇼 Taiwan</option>
-          <option value="hk">🇭🇰 Hong Kong</option>
-          <option value="nz">🇳🇿 New Zealand</option>
-          <option value="is">🇮🇸 Iceland</option>
-          <option value="ee">🇪🇪 Estonia</option>
-          <option value="lv">🇱🇻 Latvia</option>
-          <option value="lt">🇱🇹 Lithuania</option>
-          <option value="vn">🇻🇳 Vietnam</option>
-        </select>
-        <button onclick="setUsername()" style="background: #4a6ee0; border-radius: 10px; font-weight: 700;">SET YOUR NAME</button>
-        <div class="error-message" id="usernameError">
-          Please enter your name
-        </div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <button type="button" class="ghost icon" id="emojiToggle" title="Emoji">😊</button>
+        <button type="button" class="ghost icon" id="gifToggle" title="Send GIF">GIF</button>
+        <input type="text" id="messageInput" maxlength="500" placeholder="Type a message..." enterkeyhint="send" />
+        <button type="submit">Send</button>
+      </form>
+
+      <div class="popover" id="emojiPanel">
+        <div class="emoji-grid" id="emojiGrid"></div>
       </div>
-      <div class="chat-messages" id="chatMessages">
-        <div class="welcome-message">
-          Welcome to Chat Room! Please enter your name to start chatting.
-        </div>
-      </div>
-      <div class="chat-input" id="chatInput">
-        <button
-          id="emojiToggle"
-          title="Emoji"
-          style="text-transform: none; padding: 6px 10px; border-radius: 12px"
-        >
-          😊
-        </button>
-        <button
-          id="gifToggle"
-          title="Send GIF"
-          style="text-transform: none; padding: 6px 10px; border-radius: 12px"
-        >
-          GIF
-        </button>
-        <input
-          type="text"
-          id="messageInput"
-          placeholder="Type a message..."
-          onkeypress="if(event.key === 'Enter') sendMessage();"
-        />
-        <button onclick="sendMessage()">Send</button>
-      </div>
-      <!-- Emoji Panel -->
-      <div
-        id="emojiPanel"
-        style="
-          display: none;
-          position: absolute;
-          background: var(--container-bg);
-          border: 1px solid var(--border-color);
-          box-shadow: var(--shadow-lg, 0 10px 30px rgba(0, 0, 0, 0.5));
-          border-radius: 12px;
-          padding: 8px;
-          max-width: 260px;
-          z-index: 50;
-        "
-      >
-        <div
-          style="
-            display: grid;
-            grid-template-columns: repeat(8, 1fr);
-            gap: 6px;
-            font-size: 20px;
-          "
-        >
-          <span class="emoji-item">😀</span>
-          <span class="emoji-item">😁</span>
-          <span class="emoji-item">😂</span>
-          <span class="emoji-item">🤣</span>
-          <span class="emoji-item">😊</span>
-          <span class="emoji-item">😍</span>
-          <span class="emoji-item">😘</span>
-          <span class="emoji-item">😎</span>
-          <span class="emoji-item">🤩</span>
-          <span class="emoji-item">😇</span>
-          <span class="emoji-item">😉</span>
-          <span class="emoji-item">🥳</span>
-          <span class="emoji-item">😅</span>
-          <span class="emoji-item">🤔</span>
-          <span class="emoji-item">😴</span>
-          <span class="emoji-item">😭</span>
-          <span class="emoji-item">😡</span>
-          <span class="emoji-item">👍</span>
-          <span class="emoji-item">👎</span>
-          <span class="emoji-item">🙏</span>
-          <span class="emoji-item">👏</span>
-          <span class="emoji-item">🔥</span>
-          <span class="emoji-item">✨</span>
-          <span class="emoji-item">❤️</span>
-          <span class="emoji-item">🥰</span>
-          <span class="emoji-item">🎉</span>
-          <span class="emoji-item">😋</span>
-          <span class="emoji-item">🤗</span>
-          <span class="emoji-item">🙌</span>
-          <span class="emoji-item">🤝</span>
-          <span class="emoji-item">👌</span>
-          <span class="emoji-item">💪</span>
-          <span class="emoji-item">🤤</span>
+
+      <div class="popover" id="gifPanel">
+        <input type="text" id="gifSearch" placeholder="Search GIFs (e.g. happy, cat)..." style="width: 100%" />
+        <div class="gif-grid" id="gifResults"></div>
+        <div class="gif-row">
+          <input type="text" id="gifUrl" placeholder="Or paste a .gif URL" />
+          <button type="button" id="sendGifUrl">Send</button>
         </div>
       </div>
 
-      <!-- GIF Panel (built-in library + URL paste) -->
-      <div
-        id="gifPanel"
-        style="
-          display: none;
-          position: absolute;
-          bottom: 80px;
-          right: 20px;
-          width: 520px;
-          max-width: calc(100% - 40px);
-          background: var(--container-bg);
-          border: 1px solid var(--border-color);
-          box-shadow: var(--shadow-lg, 0 10px 30px rgba(0, 0, 0, 0.5));
-          border-radius: 12px;
-          padding: 15px;
-          z-index: 60;
-        "
-      >
-        <h2 style="margin-top: 0; font-size: 16px; color: var(--text-main)">
-          Send a GIF
-        </h2>
-        <div class="form-group" style="margin-bottom: 10px">
-          <label for="gifSearch">Search GIFs</label>
-          <input
-            type="text"
-            id="gifSearch"
-            placeholder="Type to search (e.g. happy, cat)..."
-          />
-        </div>
-        <div
-          id="gifResults"
-          style="
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
-            gap: 8px;
-            max-height: 260px;
-            overflow-y: auto;
-            margin-bottom: 8px;
-          "
-        ></div>
-        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 10px 0" />
-        <div class="form-group">
-          <label for="gifUrl">Or paste GIF URL (.gif)</label>
-          <input type="text" id="gifUrl" placeholder="https://.../image.gif" />
-        </div>
-        <div id="gifPreview" style="display: none; margin-top: 10px">
-          <img
-            id="gifPreviewImg"
-            src=""
-            alt="GIF preview"
-            style="max-width: 100%; border-radius: 8px"
-          />
-        </div>
-        <div
-          class="modal-buttons"
-          style="
-            display: flex;
-            gap: 8px;
-            justify-content: flex-end;
-            margin-top: 10px;
-          "
-        >
-          <button class="cancel-btn" onclick="hideGifPanel()">Cancel</button>
-          <button class="create-btn" onclick="sendGifFromPanel()">
-            Send GIF
-          </button>
-        </div>
-      </div>
+      <div class="toast" id="toast" role="status"></div>
     </div>
 
-    <!-- Firebase SDK -->
     <script type="module">
-      import { database } from "./firebase-config.js";
+      import { database as db } from "./firebase-config.js";
       import {
         ref,
         push,
+        get,
+        update,
+        increment,
+        query,
+        orderByKey,
+        endBefore,
+        limitToFirst,
+        limitToLast,
         onChildAdded,
+        onChildRemoved,
         onValue,
         onDisconnect,
-        set,
-        increment,
-        get,
-        query,
-        limitToLast,
       } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
 
-      function escapeHtml(str) {
-        return String(str ?? "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
+      // ---------- Cấu hình ----------
+      const MAX_MESSAGES = 200; // số tin giữ lại trong phòng
+      const COOLDOWN_MS = 1000; // tối thiểu giữa 2 tin
+      const BURST_LIMIT = 5; // tối đa 5 tin...
+      const BURST_WINDOW_MS = 5000; // ...trong 5 giây
+      const BLOCK_MS = 30000; // bị chặn 30 giây nếu spam
+      const GIPHY_API_KEY = "TDNroanp8Qz1vrQx5GNQa4A0uKd3YCMG";
+      const GIF_RE = /^https?:\/\/[^\s]+\.gif(\?[^\s]*)?$/i;
+      const FLAG_URL = (c) => `https://minnit.chat/images/flags/${c}.svg`;
+
+      const $ = (id) => document.getElementById(id);
+      const els = {
+        chat: $("chat"),
+        connDot: $("connDot"),
+        roomTitle: $("roomTitle"),
+        myName: $("myName"),
+        profile: $("profile"),
+        nameInput: $("nameInput"),
+        flagSelect: $("flagSelect"),
+        usersPanel: $("usersPanel"),
+        usersList: $("usersList"),
+        usersCount: $("usersCount"),
+        messages: $("messages"),
+        placeholder: $("placeholder"),
+        newMsgs: $("newMsgs"),
+        replyBar: $("replyBar"),
+        replyText: $("replyText"),
+        composer: $("composer"),
+        input: $("messageInput"),
+        emojiPanel: $("emojiPanel"),
+        gifPanel: $("gifPanel"),
+        gifSearch: $("gifSearch"),
+        gifResults: $("gifResults"),
+        gifUrl: $("gifUrl"),
+        toast: $("toast"),
+      };
+
+      if (!db) {
+        els.chat.innerHTML =
+          '<div class="placeholder" style="padding:40px;text-align:center;color:#ff6b6b">⚠️ Chat not available. Please check your connection and refresh.</div>';
+        throw new Error("Database not initialized");
       }
 
-      // Check if database is initialized
-      if (!database) {
-        console.error(
-          "❌ Database not initialized. Please check Firebase configuration."
-        );
-        document.body.innerHTML =
-          '<div style="padding: 40px; text-align: center; color: #ff6b6b;"><h2>⚠️ Error: Chat not available</h2><p>Please check your connection and refresh the page.</p></div>';
+      // ---------- Toast thay cho alert() ----------
+      let toastTimer = null;
+      function toast(text, isError = false) {
+        els.toast.textContent = text;
+        els.toast.classList.toggle("error", isError);
+        els.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2600);
       }
 
-      let username = null;
-      let userIP = null;
-      let currentRoom = null;
-      const chatInput = document.getElementById("chatInput");
-      const usernameError = document.getElementById("usernameError");
-      const welcomeMessage = document.querySelector(".welcome-message");
-      const roomNameElement = document.getElementById("roomName");
-      const usersListEl = document.getElementById("usersList");
-      const usersCountEl = document.getElementById("usersCount");
-      const usersCountHeaderEl = document.getElementById("usersCountHeader");
-      const usersPanelEl = document.getElementById("usersPanel");
-      let replyingTo = null;
-      // Tạo tên ngẫu nhiên cho khách
-      function generateRandomName() {
-        const adjectives = [
-          "Quick",
-          "Brave",
-          "Clever",
-          "Bright",
-          "Calm",
-          "Happy",
-          "Lucky",
-          "Mighty",
-          "Swift",
-          "Witty",
-        ];
-        const animals = [
-          "Fox",
-          "Panda",
-          "Tiger",
-          "Eagle",
-          "Dolphin",
-          "Wolf",
-          "Bear",
-          "Otter",
-          "Lynx",
-          "Falcon",
-        ];
-        const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
-        const ani = animals[Math.floor(Math.random() * animals.length)];
-        const num = Math.floor(100 + Math.random() * 900); // 100-999
-        return `${adj}${ani}-${num}`;
-      }
-
-      // Thêm biến cho auth
-      let currentUser = null;
-      const chatContainer = document.querySelector(".chat-container");
-      const authContainer = document.querySelector(".auth-container");
-
-      // Thêm biến cho DM
-      let currentDMUser = null;
-      let unreadDMs = {};
-
-      // Di chuyển BANNED_WORDS và containsBannedWords ra ngoài window.onload
+      // ---------- Lọc từ cấm (biên dịch regex 1 lần) ----------
       const BANNED_WORDS = [
-        // Profanity & Swear words
-        "fuck",
-        "shit",
-        "damn",
-        "bitch",
-        "asshole",
-        "bastard",
-        "cunt",
-        "dick",
-        "pussy",
-        "whore",
-
-        // Racial slurs
-        "nigger",
-        "nigga",
-        "chink",
-        "gook",
-        "wetback",
-        "kike",
-        "spic",
-        "coon",
-        "zipperhead",
-        "towelhead",
-
-        // Sexual harassment
-        "rape",
-        "molest",
-        "fap",
-        "masturbate",
-
-        // Hate speech
-        "nazi",
-        "faggot",
-        "retard",
-        "autism",
-
-        // Vietnamese profanity
-        "đụ",
-        "địt",
-        "lồn",
-        "cặc",
-        "buồi",
-        "đéo",
-        "đĩ",
-        "cave",
+        "fuck", "shit", "damn", "bitch", "asshole", "bastard", "cunt", "dick", "pussy", "whore",
+        "nigger", "nigga", "chink", "gook", "wetback", "kike", "spic", "coon", "zipperhead", "towelhead",
+        "rape", "molest", "fap", "masturbate",
+        "nazi", "faggot", "retard",
+        "đụ", "địt", "lồn", "cặc", "buồi", "đéo", "đĩ", "cave",
       ];
+      // Từ cấm phải bắt đầu ở đầu một từ (tránh chặn nhầm "grape", "cocoon", "Scunthorpe"),
+      // nhưng vẫn bắt kiểu lách "f.u.c.k", "f u c k".
+      const BANNED_RES = BANNED_WORDS.map(
+        (w) => new RegExp("(?<![\\p{L}\\p{N}])" + Array.from(w).join("[^\\p{L}\\p{N}]*"), "iu")
+      );
+      const containsBannedWords = (t) => !!t && BANNED_RES.some((re) => re.test(t));
 
-      // Hàm kiểm tra nội dung
-      function containsBannedWords(text) {
-        if (!text) return false;
-        text = text.toLowerCase();
-        return BANNED_WORDS.some((word) => {
-          const regex = new RegExp(word.split("").join("[^a-zA-Z0-9]*"), "i");
-          return regex.test(text);
-        });
+      // ---------- Danh sách cờ ----------
+      const FLAGS = "us,gb,jp,kr,cn,fr,de,in,ru,th,ph,id,my,sg,es,it,br,ca,au,ar,mx,cl,co,pe,ve,pt,nl,be,se,no,dk,fi,pl,cz,sk,hu,gr,tr,ua,ro,bg,ie,ch,at,il,sa,ae,eg,za,ng,ke,pk,bd,lk,np,mm,kh,la,bn,tw,hk,nz,is,ee,lv,lt,vn".split(",");
+      const regionNames = (() => {
+        try { return new Intl.DisplayNames(["en"], { type: "region" }); } catch { return null; }
+      })();
+      const flagEmoji = (c) => String.fromCodePoint(...[...c.toUpperCase()].map((ch) => 0x1f1a5 + ch.charCodeAt(0)));
+      els.flagSelect.innerHTML =
+        '<option value="">🌐 None</option>' +
+        FLAGS.map((c) => `<option value="${c}">${flagEmoji(c)} ${regionNames ? regionNames.of(c.toUpperCase()) : c.toUpperCase()}</option>`).join("");
+
+      function normalizeFlag(v) {
+        if (!v) return "";
+        if (/^[a-z]{2}$/i.test(v)) return v.toLowerCase();
+        const cp = Array.from(v).map((ch) => ch.codePointAt(0) - 0x1f1e6);
+        if (cp.length !== 2 || cp.some((n) => n < 0 || n > 25)) return "";
+        return String.fromCharCode(97 + cp[0], 97 + cp[1]);
       }
 
-      // Hàm hiển thị chat UI
-      function showChatUI() {
-        document.querySelector(".chat-container").style.display = "flex";
-        document.querySelector(".auth-container").style.display = "none";
-
-        // Hiển thị displayName nếu có, vẫn cho phép sửa
-        const usernameInput = document.getElementById("username");
-        if (currentUser && currentUser.displayName) {
-          usernameInput.value = currentUser.displayName;
-        }
-        const flagSelect = document.getElementById("userFlag");
-        if (currentUser && currentUser.flag) {
-          flagSelect.value = currentUser.flag;
-        }
-
-        // Đảm bảo chat input hiển thị
-        if (chatInput) {
-          chatInput.style.display = "flex";
-          chatInput.classList.add("active");
-        }
-
-        // Ẩn welcome message
-        if (welcomeMessage) {
-          welcomeMessage.style.display = "none";
-        }
+      // ---------- Người dùng (khách, lưu trong localStorage) ----------
+      function randomName() {
+        const a = ["Quick", "Brave", "Clever", "Bright", "Calm", "Happy", "Lucky", "Mighty", "Swift", "Witty"];
+        const b = ["Fox", "Panda", "Tiger", "Eagle", "Dolphin", "Wolf", "Bear", "Otter", "Lynx", "Falcon"];
+        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        return `${pick(a)}${pick(b)}-${Math.floor(100 + Math.random() * 900)}`;
       }
 
-      // Kiểm tra phiên đăng nhập khi load trang
-      window.addEventListener("DOMContentLoaded", () => {
-        const savedUser = localStorage.getItem("chatUser");
-        if (savedUser) {
-          currentUser = JSON.parse(savedUser);
-          username = currentUser.username;
-          showChatUI();
+      let me;
+      try { me = JSON.parse(localStorage.getItem("chatUser") || "null"); } catch { me = null; }
+      if (!me || !me.id) {
+        const name = randomName();
+        me = { id: `guest_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, username: name, displayName: name, flag: "", createdAt: Date.now() };
+      }
+      // Không giữ mật khẩu/IP từ phiên đăng nhập cũ trong localStorage
+      me = { id: me.id, username: me.username || me.displayName || randomName(), displayName: me.displayName || me.username, flag: normalizeFlag(me.flag), createdAt: me.createdAt || Date.now() };
+      const saveMe = () => localStorage.setItem("chatUser", JSON.stringify(me));
+      saveMe();
+
+      function renderMe() {
+        els.myName.textContent = me.username;
+        els.nameInput.value = me.username;
+        els.flagSelect.value = me.flag || "";
+      }
+      renderMe();
+
+      // ---------- Phòng ----------
+      const roomId = new URLSearchParams(location.search).get("room") || "haley-global-chat";
+      const roomRef = ref(db, `rooms/${roomId}`);
+      const messagesRef = ref(db, `rooms/${roomId}/messages`);
+      if (roomId !== "haley-global-chat") {
+        get(ref(db, `rooms/${roomId}/name`)).then((s) => { if (s.val()) els.roomTitle.textContent = s.val(); });
+      }
+
+      // ---------- Hiển thị tin nhắn ----------
+      const timeFmt = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" });
+      const dateTimeFmt = new Intl.DateTimeFormat(undefined, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      const todayStr = new Date().toDateString();
+      const fmtTime = (ts) => {
+        const d = new Date(ts || Date.now());
+        return d.toDateString() === todayStr ? timeFmt.format(d) : dateTimeFmt.format(d);
+      };
+
+      // Cờ của tin nhắn cũ (không lưu cờ): tra 1 lần mỗi user, không phải mỗi tin
+      const flagCache = new Map();
+      function lookupFlag(userId) {
+        if (!flagCache.has(userId)) {
+          flagCache.set(userId, get(ref(db, `users/${userId}/flag`)).then((s) => normalizeFlag(s.val())).catch(() => ""));
+        }
+        return flagCache.get(userId);
+      }
+
+      function flagImg(code) {
+        const img = document.createElement("img");
+        img.src = FLAG_URL(code);
+        img.alt = code.toUpperCase();
+        img.loading = "lazy";
+        img.decoding = "async";
+        return img;
+      }
+
+      const isMine = (d) => (d.userId ? d.userId === me.id : d.username === me.username);
+
+      function buildMessage(key, d) {
+        const el = document.createElement("div");
+        const mine = isMine(d);
+        el.className = "msg " + (mine ? "sent" : "received");
+        el.dataset.key = key;
+
+        if (d.replyTo) {
+          const q = document.createElement("div");
+          q.className = "quote";
+          const b = document.createElement("b");
+          b.textContent = d.replyTo.username || "Guest";
+          q.append(b, String(d.replyTo.text || ""));
+          el.appendChild(q);
+        }
+
+        const head = document.createElement("div");
+        head.className = "msg-head";
+        const flag = normalizeFlag(d.flag);
+        if (flag) head.appendChild(flagImg(flag));
+        else if (d.userId && !String(d.userId).startsWith("guest_")) {
+          lookupFlag(d.userId).then((c) => { if (c) head.prepend(flagImg(c)); });
+        }
+        const name = document.createElement("strong");
+        name.textContent = d.username || "Guest";
+        const time = document.createElement("span");
+        time.className = "msg-time";
+        time.textContent = fmtTime(d.timestamp);
+        head.append(name, time);
+        el.appendChild(head);
+
+        if (d.gifUrl && GIF_RE.test(d.gifUrl)) {
+          const img = document.createElement("img");
+          img.className = "msg-gif";
+          img.src = d.gifUrl;
+          img.alt = "GIF";
+          img.loading = "lazy";
+          img.decoding = "async";
+          el.appendChild(img);
         } else {
-          // Tự tạo phiên khách với tên ngẫu nhiên và vào thẳng chat
-          const randomName = generateRandomName();
-          currentUser = {
-            id: `guest_${Date.now()}`,
-            username: randomName,
-            displayName: randomName,
-            password: "",
-            ip: "",
-            createdAt: Date.now(),
-          };
-          localStorage.setItem("chatUser", JSON.stringify(currentUser));
-          username = randomName;
-          showChatUI();
+          const body = document.createElement("div");
+          body.textContent = d.text || "";
+          el.appendChild(body);
+        }
+
+        if (!mine) {
+          const rb = document.createElement("button");
+          rb.type = "button";
+          rb.className = "reply-btn";
+          rb.title = "Reply";
+          rb.textContent = "↩";
+          rb.addEventListener("click", () => startReply(d));
+          el.appendChild(rb);
+        }
+        return el;
+      }
+
+      // Gom các tin nhắn đến trong cùng 1 khung hình rồi chèn 1 lần (nhanh hơn rất nhiều khi tải 200 tin)
+      const nodes = new Map(); // key -> element, theo thứ tự cũ -> mới
+      let pending = [];
+      let flushScheduled = false;
+      let firstFlush = true;
+      let stickToBottom = true;
+
+      // ----- Luôn bám tin nhắn cuối -----
+      // stickToBottom = true: mọi khi nội dung dài thêm (tin mới, ảnh GIF/cờ/font tải xong) đều tự kéo xuống đáy.
+      // Chỉ thành false khi người dùng tự cuộn lên đọc tin cũ; lúc đó hiện nút "↓" để nhảy xuống tin mới nhất.
+      let unread = 0;
+      let programmaticScroll = false;
+      const newMsgsCount = $("newMsgsCount");
+      const nearBottom = () => els.messages.scrollHeight - els.messages.scrollTop - els.messages.clientHeight < 80;
+
+      function updateJumpButton() {
+        const show = !stickToBottom && nodes.size > 0;
+        els.newMsgs.classList.toggle("show", show);
+        newMsgsCount.textContent = show && unread ? `${unread > 99 ? "99+" : unread} new` : "";
+      }
+      function scrollToBottom() {
+        stickToBottom = true;
+        unread = 0;
+        programmaticScroll = true;
+        els.messages.scrollTop = els.messages.scrollHeight;
+        // Bỏ qua sự kiện scroll do chính lệnh trên sinh ra
+        requestAnimationFrame(() => { programmaticScroll = false; });
+        updateJumpButton();
+      }
+      els.messages.addEventListener("scroll", () => {
+        if (programmaticScroll) return;
+        stickToBottom = nearBottom();
+        if (stickToBottom) unread = 0;
+        updateJumpButton();
+      }, { passive: true });
+      els.newMsgs.addEventListener("click", scrollToBottom);
+
+      // Nội dung hoặc khung chat đổi kích thước -> nếu đang bám đáy thì kéo xuống lại
+      const keepPinned = () => { if (stickToBottom) scrollToBottom(); };
+      if ("ResizeObserver" in window) {
+        const ro = new ResizeObserver(keepPinned);
+        ro.observe(els.messages);
+      }
+      new MutationObserver(keepPinned).observe(els.messages, { childList: true });
+      window.addEventListener("resize", keepPinned);
+      document.fonts?.ready.then(keepPinned);
+      // Ảnh (cờ, GIF) tải xong làm tin nhắn cao lên
+      els.messages.addEventListener("load", keepPinned, true);
+
+      // Trang chủ báo "vừa mở chat" -> luôn nhảy xuống tin cuối cùng
+      window.addEventListener("message", (e) => {
+        if (e.origin === location.origin && e.data === "haley-chat:opened") {
+          scrollToBottom();
+          setTimeout(keepPinned, 100);
         }
       });
 
-      // Lấy room ID từ URL
-      const urlParams = new URLSearchParams(window.location.search);
-      const roomId = urlParams.get("room") || "haley-global-chat";
-
-      // Room check removed for global chat
-
-      window.onload = async function () {
-        const chatMessages = document.getElementById("chatMessages");
-        const messageInput = document.getElementById("messageInput");
-        const usernameInput = document.getElementById("username");
-        const setNameButton = document.querySelector(".user-info button");
-
-        // Lấy IP người dùng khi load trang
-        userIP = await getUserIP();
-
-        if (userIP) {
-          // Kiểm tra username cũ
-          const oldUsername = await getExistingUsername(userIP);
-          if (oldUsername) {
-            usernameInput.value = oldUsername;
-            username = oldUsername;
-            chatInput.classList.add("active");
-            welcomeMessage.style.display = "none";
-            setNameButton.textContent = "Change Name";
-          }
+      function flush() {
+        flushScheduled = false;
+        if (!pending.length) return;
+        els.placeholder.remove();
+        const frag = document.createDocumentFragment();
+        let hasMine = false;
+        for (const [key, data] of pending) {
+          if (nodes.has(key)) continue;
+          const el = buildMessage(key, data);
+          nodes.set(key, el);
+          frag.appendChild(el);
+          if (isMine(data)) hasMine = true;
         }
-
-        // Lấy thông tin phòng
-        if (!database) {
-          console.error(
-            "❌ Database not initialized. Please check Firebase configuration."
-          );
-          document.querySelector(".chat-container").innerHTML =
-            '<div style="padding: 20px; text-align: center; color: #ff6b6b;"><p>⚠️ Error: Database not initialized. Please refresh the page.</p></div>';
-          return;
+        const added = frag.childNodes.length;
+        pending = [];
+        els.messages.appendChild(frag);
+        if (firstFlush || stickToBottom || hasMine) {
+          scrollToBottom();
+        } else {
+          unread += added;
+          updateJumpButton();
         }
-        onValue(ref(database, `rooms/${roomId}/name`), (snapshot) => {
-          const roomName = snapshot.val();
-          if (roomName) {
-            roomNameElement.textContent = roomName;
-          } else {
-            console.log("Room initialized as global chat or not found yet");
-            roomNameElement.textContent = "Haley Global Chat";
-          }
-        });
+        firstFlush = false;
+      }
 
-        // Hiển thị danh sách online dựa trên paths presence: rooms/{roomId}/presence
-        const presenceRef = ref(database, `rooms/${roomId}/presence`);
-        onValue(presenceRef, (snap) => {
-          const presence = snap.val() || {};
-          const users = Object.values(presence);
-          usersCountEl.textContent = users.length;
-          if (usersCountHeaderEl) usersCountHeaderEl.textContent = users.length;
-          usersListEl.innerHTML = users
-            .map((u) => {
-              const flag = normalizeFlagCode(u.flag || "");
-              const flagImg = flag
-                ? `<img src=\"https://minnit.chat/images/flags/${flag}.svg\" alt=\"flag\" style=\"width:16px; height:12px\"/>`
-                : "";
-              const name = escapeHtml(u.displayName || u.username || "Guest");
-              const typing = u.isTyping
-                ? `<span class=\"typing\"><span class=\"dot\"></span><span class=\"dot\"></span><span class=\"dot\"></span></span>`
-                : "";
-              return `<div class=\"user-item\"><span class=\"status-dot\"></span>${flagImg}<span class=\"user-name\">${name}</span>${typing}</div>`;
-            })
-            .join("");
-        });
-
-        // Toggle panel
-        const toggleBtn = document.getElementById("toggleUsers");
-        if (toggleBtn) {
-          toggleBtn.addEventListener("click", () => {
-            usersPanelEl.style.display =
-              usersPanelEl.style.display === "none" ||
-              usersPanelEl.style.display === ""
-                ? "block"
-                : "none";
-          });
+      const recentQuery = query(messagesRef, limitToLast(MAX_MESSAGES));
+      onChildAdded(recentQuery, (snap) => {
+        const d = snap.val();
+        if (!d || d.type === "system") return;
+        pending.push([snap.key, d]);
+        if (!flushScheduled) {
+          flushScheduled = true;
+          requestAnimationFrame(flush);
         }
+      });
+      // Tin cũ rơi ra khỏi cửa sổ 200 tin -> gỡ khỏi DOM để trang không phình to
+      onChildRemoved(recentQuery, (snap) => {
+        const el = nodes.get(snap.key);
+        if (el) el.remove();
+        nodes.delete(snap.key);
+      });
+      // Phòng trống: thay chữ "Loading"
+      get(query(messagesRef, limitToLast(1))).then((s) => {
+        if (!s.exists() && !nodes.size) els.placeholder.textContent = "No messages yet. Say hi! 👋";
+      }).catch(() => { els.placeholder.textContent = "Could not load messages."; });
 
-        // Thêm biến để theo dõi tin nhắn
-        let lastMessageTime = 0; // Thời gian gửi tin nhắn cuối
-        const MESSAGE_COOLDOWN = 1000; // Thời gian chờ giữa 2 tin nhắn (1 giây)
-        let messageCount = 0; // Số tin nhắn trong khoảng thời gian ngắn
-        const MESSAGE_LIMIT = 5; // Giới hạn số tin nhắn
-        const MESSAGE_WINDOW = 5000; // Thời gian reset số tin nhắn (5 giây)
-        let isBlocked = false; // Trạng thái bị chặn
-        let blockEndTime = 0; // Thời gian hết hạn chặn
-
-        // Cập nhật hàm setUsername để đặt tên không cần đăng nhập
-        window.setUsername = async function () {
-          const input = document.getElementById("username");
-          const setNameButton = document.querySelector(".user-info button");
-          const flagSelect = document.getElementById("userFlag");
-          const newName = input.value.trim();
-          if (!newName) {
-            usernameError.classList.add("show");
-            return;
-          }
-          if (containsBannedWords(newName)) {
-            alert("Username contains inappropriate words");
-            return;
-          }
-          usernameError.classList.remove("show");
-          username = newName;
-          const newFlag = flagSelect.value || "";
-          if (!currentUser) {
-            currentUser = {
-              id: `guest_${Date.now()}`,
-              username: newName,
-              displayName: newName,
-              flag: newFlag,
-              createdAt: Date.now(),
-            };
-          } else {
-            currentUser.username = newName;
-            currentUser.displayName = newName;
-            currentUser.flag = newFlag;
-          }
-          localStorage.setItem("chatUser", JSON.stringify(currentUser));
-          chatInput.classList.add("active");
-          if (welcomeMessage) welcomeMessage.style.display = "none";
-
-          // Hiển thị trạng thái thành công ngắn gọn rồi trả về nút mặc định
-          if (setNameButton) {
-            const originalText = setNameButton.textContent;
-            setNameButton.textContent = "Success";
-            setTimeout(() => {
-              setNameButton.textContent = "SET YOUR NAME";
-            }, 1500);
-          }
+      // ---------- Trả lời ----------
+      let replyingTo = null;
+      function startReply(d) {
+        replyingTo = {
+          username: d.username || "Guest",
+          text: (d.gifUrl ? "[GIF]" : String(d.text || "")).slice(0, 120),
         };
+        els.replyText.textContent = `Replying to ${replyingTo.username}: ${replyingTo.text}`;
+        els.replyBar.classList.add("show");
+        els.input.focus();
+      }
+      function cancelReply() {
+        replyingTo = null;
+        els.replyBar.classList.remove("show");
+      }
+      $("cancelReply").addEventListener("click", cancelReply);
 
-        // Xử lý nút Change Name
-        setNameButton.addEventListener("click", function () {
-          if (usernameInput.disabled) {
-            usernameInput.disabled = false;
-            this.textContent = "Save Name";
-            usernameInput.focus();
-          } else {
-            setUsername();
-          }
-        });
+      // ---------- Gửi tin ----------
+      const sentTimes = [];
+      let blockedUntil = 0;
+      const myRecentTexts = [];
 
-        // Xử lý Enter key trong input username
-        usernameInput.addEventListener("keypress", function (e) {
-          if (e.key === "Enter") {
-            setUsername();
-          }
-        });
-
-        function addMessage(data, messageId) {
-          if (data.type === "system") return;
-
-          const messageDiv = document.createElement("div");
-
-          // Nếu là tin nhắn reply
-          if (data.replyTo) {
-            const replyWrap = document.createElement("div");
-            replyWrap.className = "reply-content";
-            const replyUser = document.createElement("div");
-            replyUser.className = "reply-username";
-            replyUser.textContent = data.replyTo.username || "Guest";
-            replyWrap.appendChild(replyUser);
-            replyWrap.appendChild(document.createTextNode(data.replyTo.text || ""));
-            messageDiv.appendChild(replyWrap);
-          }
-
-          // Thêm nội dung tin nhắn (header có cờ + tên)
-          const isMine = data.username === username;
-          messageDiv.className = isMine ? "message sent" : "message received";
-
-          const headerDiv = document.createElement("div");
-          headerDiv.className = "msg-header";
-
-          const currentFlagCode = normalizeFlagCode(data.flag);
-          if (currentFlagCode) {
-            const img = document.createElement("img");
-            img.src = `https://minnit.chat/images/flags/${currentFlagCode}.svg`;
-            img.alt = "flag";
-            img.style.width = "18px";
-            img.style.height = "14px";
-            img.style.verticalAlign = "middle";
-            headerDiv.appendChild(img);
-          }
-          const nameStrong = document.createElement("strong");
-          nameStrong.textContent = data.username;
-          headerDiv.appendChild(nameStrong);
-          const timeSpan = document.createElement("span");
-          timeSpan.className = "msg-time";
-          try {
-            const dt = new Date(data.timestamp || Date.now());
-            // Hiển thị ngày tháng năm và giờ
-            timeSpan.textContent = dt.toLocaleString([], {
-              year: "numeric",
-              month: "2-digit",
-              day: "2-digit",
-              hour: "2-digit",
-              minute: "2-digit",
-            });
-          } catch (e) {
-            timeSpan.textContent = "";
-          }
-          headerDiv.appendChild(timeSpan);
-          messageDiv.appendChild(headerDiv);
-
-          if (data.gifUrl) {
-            const gif = document.createElement("img");
-            gif.src = data.gifUrl;
-            gif.alt = "gif";
-            gif.style.maxWidth = "260px";
-            gif.style.borderRadius = "10px";
-            messageDiv.appendChild(gif);
-          } else {
-            const textNode = document.createElement("div");
-            textNode.textContent = data.text;
-            messageDiv.appendChild(textNode);
-          }
-
-          // Thêm nút reply cho tin nhắn của người khác
-          if (data.username !== username) {
-            const replyButton = document.createElement("button");
-            replyButton.className = "reply-button";
-            replyButton.innerHTML = "↩️";
-            replyButton.onclick = () =>
-              replyToMessage(messageId, data.username, data.text);
-            messageDiv.appendChild(replyButton);
-          }
-
-          // DM disabled
-
-          chatMessages.appendChild(messageDiv);
-          chatMessages.scrollTop = chatMessages.scrollHeight;
-
-          // Nếu chưa có cờ trong message, thử lấy cờ từ hồ sơ user
-          if (!currentFlagCode && data.userId) {
-            get(ref(database, `users/${data.userId}/flag`)).then((snap) => {
-              const code = normalizeFlagCode(snap.val());
-              if (!code) return;
-              // Chèn ảnh cờ vào đầu header nếu chưa có
-              const firstChild = headerDiv.firstChild;
-              if (!(firstChild && firstChild.tagName === "IMG")) {
-                const img = document.createElement("img");
-                img.src = `https://minnit.chat/images/flags/${code}.svg`;
-                img.alt = "flag";
-                img.style.width = "18px";
-                img.style.height = "14px";
-                img.style.verticalAlign = "middle";
-                headerDiv.insertBefore(img, headerDiv.firstChild);
-              }
-            });
-          }
+      function checkRateLimit() {
+        const now = Date.now();
+        if (now < blockedUntil) {
+          toast(`Too many messages. Wait ${Math.ceil((blockedUntil - now) / 1000)}s.`, true);
+          return false;
         }
-
-        // Thêm hàm reply
-        window.replyToMessage = function (messageId, replyUsername, replyText) {
-          replyingTo = {
-            messageId: messageId,
-            username: replyUsername,
-            text: replyText,
-          };
-
-          // Focus vào input và thêm visual feedback
-          const messageInput = document.getElementById("messageInput");
-          messageInput.placeholder = `Replying to ${replyUsername}...`;
-          messageInput.focus();
-
-          // Thêm cancel reply button
-          const chatInput = document.querySelector(".chat-input");
-          if (!document.querySelector(".cancel-reply")) {
-            const cancelButton = document.createElement("button");
-            cancelButton.className = "cancel-reply";
-            cancelButton.innerHTML = "✕";
-            cancelButton.onclick = cancelReply;
-            chatInput.insertBefore(cancelButton, messageInput);
-          }
-        };
-
-        // Hàm hủy reply
-        window.cancelReply = function () {
-          replyingTo = null;
-          const messageInput = document.getElementById("messageInput");
-          messageInput.placeholder = "Type a message...";
-          const cancelButton = document.querySelector(".cancel-reply");
-          if (cancelButton) {
-            cancelButton.remove();
-          }
-        };
-
-        // Sửa lại hàm sendMessage để sử dụng displayName
-        window.sendMessage = function () {
-          if (!username) {
-            usernameError.classList.add("show");
-            return;
-          }
-
-          const currentTime = Date.now();
-
-          // Kiểm tra nếu đang bị chặn
-          if (isBlocked) {
-            if (currentTime < blockEndTime) {
-              const remainingSeconds = Math.ceil(
-                (blockEndTime - currentTime) / 1000
-              );
-              alert(
-                `You are temporarily blocked from sending messages. Please wait ${remainingSeconds} seconds.`
-              );
-              return;
-            } else {
-              isBlocked = false;
-              messageCount = 0;
-            }
-          }
-
-          // Kiểm tra thời gian giữa 2 tin nhắn
-          if (currentTime - lastMessageTime < MESSAGE_COOLDOWN) {
-            alert("Please wait a moment before sending another message.");
-            return;
-          }
-
-          // Kiểm tra số lượng tin nhắn trong khoảng thời gian
-          if (currentTime - lastMessageTime < MESSAGE_WINDOW) {
-            messageCount++;
-            if (messageCount > MESSAGE_LIMIT) {
-              isBlocked = true;
-              blockEndTime = currentTime + 30000; // Chặn 30 giây
-              alert(
-                "You are sending too many messages. Please wait 30 seconds."
-              );
-              return;
-            }
-          } else {
-            messageCount = 1;
-          }
-
-          const message = messageInput.value.trim();
-
-          // Kiểm tra nội dung tin nhắn
-          if (containsBannedWords(message)) {
-            alert("Your message contains inappropriate words!");
-            return;
-          }
-
-          if (message !== "") {
-            // Kiểm tra tin nhắn lặp lại
-            const messagesRef = ref(database, `rooms/${roomId}/messages`);
-            get(messagesRef).then((snapshot) => {
-              const messages = snapshot.val();
-              const recentMessages = Object.values(messages || {})
-                .slice(-3)
-                .filter((msg) => msg.username === username);
-
-              if (recentMessages.some((msg) => msg.text === message)) {
-                alert("Please don't send the same message repeatedly.");
-                return;
-              }
-
-              // Gửi tin nhắn nếu pass hết các kiểm tra
-              set(ref(database, `rooms/${roomId}/messageCount`), increment(1));
-              const gifUrlMatch = message.match(
-                /https?:\/\/[^\s]+\.gif(\?[^\s]*)?$/i
-              );
-              const messageData = gifUrlMatch
-                ? {
-                    text: "",
-                    gifUrl: gifUrlMatch[0],
-                    username: username,
-                    flag: (currentUser && currentUser.flag) || "",
-                    userId:
-                      currentUser && currentUser.id
-                        ? currentUser.id
-                        : `guest_${Date.now()}`,
-                    timestamp: Date.now(),
-                  }
-                : {
-                    text: message,
-                    username: username,
-                    flag: (currentUser && currentUser.flag) || "",
-                    userId:
-                      currentUser && currentUser.id
-                        ? currentUser.id
-                        : `guest_${Date.now()}`,
-                    timestamp: Date.now(),
-                  };
-
-              if (replyingTo) {
-                messageData.replyTo = {
-                  messageId: replyingTo.messageId,
-                  username: replyingTo.username,
-                  text: replyingTo.text,
-                };
-              }
-
-              const newMsgRef = push(
-                ref(database, `rooms/${roomId}/messages`),
-                messageData
-              );
-              // Sau khi gửi, cắt bớt nếu vượt quá 200
-              trimMessagesIfNeeded();
-              messageInput.value = "";
-              lastMessageTime = currentTime;
-
-              if (replyingTo) {
-                cancelReply();
-              }
-            });
-          }
-        };
-
-        // Emoji and GIF helpers
-        function insertAtCursor(input, textToInsert) {
-          const start = input.selectionStart;
-          const end = input.selectionEnd;
-          const current = input.value;
-          input.value =
-            current.substring(0, start) + textToInsert + current.substring(end);
-          const newPos = start + textToInsert.length;
-          input.selectionStart = input.selectionEnd = newPos;
-          input.focus();
+        if (sentTimes.length && now - sentTimes[sentTimes.length - 1] < COOLDOWN_MS) {
+          toast("Slow down a little 🙂");
+          return false;
         }
-
-        // Chuẩn hóa mã cờ: nhận emoji hoặc mã 2 ký tự -> mã 2 ký tự viết thường
-        function normalizeFlagCode(flagValue) {
-          if (!flagValue) return "";
-          if (/^[a-z]{2}$/i.test(flagValue)) return flagValue.toLowerCase();
-          const chars = Array.from(flagValue);
-          if (chars.length !== 2) return "";
-          const base = 0x1f1e6;
-          try {
-            const a = chars[0].codePointAt(0) - base + 65;
-            const b = chars[1].codePointAt(0) - base + 65;
-            return (
-              String.fromCharCode(a) + String.fromCharCode(b)
-            ).toLowerCase();
-          } catch (e) {
-            return "";
-          }
+        while (sentTimes.length && now - sentTimes[0] > BURST_WINDOW_MS) sentTimes.shift();
+        if (sentTimes.length >= BURST_LIMIT) {
+          blockedUntil = now + BLOCK_MS;
+          toast("You are sending too many messages. Please wait 30 seconds.", true);
+          return false;
         }
+        sentTimes.push(now);
+        return true;
+      }
 
-        const emojiToggle = document.getElementById("emojiToggle");
-        const emojiPanel = document.getElementById("emojiPanel");
-        emojiToggle.addEventListener("click", (e) => {
-          e.preventDefault();
-          emojiPanel.style.display =
-            emojiPanel.style.display === "none" ? "block" : "none";
-        });
-
-        emojiPanel.addEventListener("click", (e) => {
-          const target = e.target;
-          if (target && target.classList.contains("emoji-item")) {
-            const input = document.getElementById("messageInput");
-            insertAtCursor(input, target.textContent);
-          }
-        });
-
-        document.addEventListener("click", (e) => {
-          const within =
-            emojiPanel.contains(e.target) || emojiToggle.contains(e.target);
-          if (!within) emojiPanel.style.display = "none";
-        });
-
-        // GIF panel controls (toggle like emoji)
-        const gifToggle = document.getElementById("gifToggle");
-        const gifPanel = document.getElementById("gifPanel");
-        gifToggle.addEventListener("click", (e) => {
-          e.preventDefault();
-          if (
-            gifPanel.style.display === "none" ||
-            gifPanel.style.display === ""
-          ) {
-            showGifPanel();
-          } else {
-            hideGifPanel();
-          }
-        });
-
-        window.showGifPanel = function () {
-          const urlInput = document.getElementById("gifUrl");
-          const searchInput = document.getElementById("gifSearch");
-          const results = document.getElementById("gifResults");
-          const preview = document.getElementById("gifPreview");
-          const img = document.getElementById("gifPreviewImg");
-          urlInput.value = "";
-          if (searchInput) searchInput.value = "";
-          if (results) results.innerHTML = "";
-          img.src = "";
-          preview.style.display = "none";
-          gifPanel.style.display = "block";
-          // Load trending by default
-          loadGiphyGifs("");
-        };
-
-        window.hideGifPanel = function () {
-          gifPanel.style.display = "none";
-        };
-
-        const gifUrlInputEl = document.createElement("div");
-        document.getElementById("gifUrl") &&
-          document
-            .getElementById("gifUrl")
-            .addEventListener("input", function () {
-              const url = this.value.trim();
-              const isGif = /https?:\/\/[^\s]+\.gif(\?[^\s]*)?$/i.test(url);
-              const preview = document.getElementById("gifPreview");
-              const img = document.getElementById("gifPreviewImg");
-              if (isGif) {
-                img.src = url;
-                preview.style.display = "block";
-              } else {
-                img.src = "";
-                preview.style.display = "none";
-              }
-            });
-
-        window.sendGifFromPanel = function () {
-          const urlInput = document.getElementById("gifUrl");
-          if (!urlInput) return;
-          const url = urlInput.value.trim();
-          if (!/https?:\/\/[^\s]+\.gif(\?[^\s]*)?$/i.test(url)) {
-            alert("Please enter a valid .gif URL");
-            return;
-          }
-          if (!username) {
-            usernameError.classList.add("show");
-            return;
-          }
-
-          set(ref(database, `rooms/${roomId}/messageCount`), increment(1));
-          const messageData = {
-            text: "",
-            gifUrl: url,
-            username: username,
-            flag: (currentUser && currentUser.flag) || "",
-            userId:
-              currentUser && currentUser.id
-                ? currentUser.id
-                : `guest_${Date.now()}`,
-            timestamp: Date.now(),
-          };
-          push(ref(database, `rooms/${roomId}/messages`), messageData);
-          trimMessagesIfNeeded();
-          hideGifPanel();
-        };
-
-        // Xóa bớt tin nhắn cũ, giữ tối đa 200
-        async function trimMessagesIfNeeded() {
-          try {
-            const messagesRef = ref(database, `rooms/${roomId}/messages`);
-            const snapshot = await get(messagesRef);
-            const messages = snapshot.val() || {};
-            const ids = Object.keys(messages);
-            if (ids.length <= 200) return;
-            // Sắp xếp theo timestamp tăng dần và xóa phần thừa ở đầu
-            const sorted = ids
-              .map((id) => ({ id, ts: messages[id].timestamp || 0 }))
-              .sort((a, b) => a.ts - b.ts);
-            const toDelete = sorted.slice(0, sorted.length - 200);
-            for (const item of toDelete) {
-              set(ref(database, `rooms/${roomId}/messages/${item.id}`), null);
-            }
-          } catch (e) {
-            console.error("Failed to trim messages", e);
-          }
-        }
-
-        // Giphy GIF integration
-        const GIPHY_API_KEY = "TDNroanp8Qz1vrQx5GNQa4A0uKd3YCMG";
-        async function loadGiphyGifs(query) {
-          try {
-            const resultsEl = document.getElementById("gifResults");
-            if (!resultsEl) return;
-            resultsEl.innerHTML = "Loading...";
-            const base = "https://api.giphy.com/v1/gifs";
-            const url =
-              query && query.trim().length > 0
-                ? `${base}/search?api_key=${GIPHY_API_KEY}&limit=24&q=${encodeURIComponent(
-                    query
-                  )}`
-                : `${base}/trending?api_key=${GIPHY_API_KEY}&limit=24`;
-            const res = await fetch(url);
-            const data = await res.json();
-            const gifs = data.data || [];
-            if (gifs.length === 0) {
-              resultsEl.innerHTML = "No GIFs found.";
-              return;
-            }
-            resultsEl.innerHTML = "";
-            gifs.forEach((item) => {
-              const images = item.images || {};
-              const gifUrl =
-                (images.fixed_width && images.fixed_width.url) ||
-                (images.downsized && images.downsized.url) ||
-                item.url ||
-                "";
-              if (!gifUrl) return;
-              const thumb =
-                (images.preview_gif && images.preview_gif.url) ||
-                (images.fixed_width_small && images.fixed_width_small.url) ||
-                gifUrl;
-              const tile = document.createElement("div");
-              tile.style.cursor = "pointer";
-              tile.style.borderRadius = "8px";
-              tile.style.overflow = "hidden";
-              tile.style.border = "1px solid #eee";
-              tile.innerHTML = `<img src="${thumb}" style="width:100%; height:100%; object-fit:cover"/>`;
-              tile.onclick = () => {
-                // Send immediately as GIF message
-                if (!username) {
-                  usernameError.classList.add("show");
-                  return;
-                }
-                set(
-                  ref(database, `rooms/${roomId}/messageCount`),
-                  increment(1)
-                );
-                const messageData = {
-                  text: "",
-                  gifUrl: gifUrl,
-                  username: username,
-                  userId:
-                    currentUser && currentUser.id
-                      ? currentUser.id
-                      : `guest_${Date.now()}`,
-                  timestamp: Date.now(),
-                };
-                push(ref(database, `rooms/${roomId}/messages`), messageData);
-                hideGifPanel();
-              };
-              resultsEl.appendChild(tile);
-            });
-          } catch (e) {
-            const resultsEl = document.getElementById("gifResults");
-            if (resultsEl) resultsEl.innerHTML = "Failed to load GIFs.";
-            console.error(e);
-          }
-        }
-
-        const gifSearchInput = document.getElementById("gifSearch");
-        if (gifSearchInput) {
-          let searchTimer = null;
-          gifSearchInput.addEventListener("input", function () {
-            const q = this.value.trim();
-            clearTimeout(searchTimer);
-            searchTimer = setTimeout(() => loadGiphyGifs(q), 400);
-          });
-        }
-
-        // Lắng nghe tin nhắn mới (chỉ lấy 200 tin gần nhất)
-        const recentMessagesQuery = query(
-          ref(database, `rooms/${roomId}/messages`),
-          limitToLast(200)
-        );
-        onChildAdded(recentMessagesQuery, (snapshot) => {
-          const messageId = snapshot.key;
-          const data = snapshot.val();
-          addMessage(data, messageId);
-        });
-
-        // Cập nhật presence khi người dùng online/offline + trạng thái đang gõ
+      let trimming = false;
+      // Chỉ tải những tin CŨ HƠN cửa sổ 200 tin (thường là 0-1 tin), thay vì tải toàn bộ phòng
+      async function trimOldMessages() {
+        if (trimming || nodes.size < MAX_MESSAGES) return;
+        trimming = true;
         try {
-          const myId = (currentUser && currentUser.id) || `guest_${Date.now()}`;
-          const myRef = ref(database, `rooms/${roomId}/presence/${myId}`);
-          let profile = {
-            id: myId,
-            username:
-              currentUser && currentUser.username
-                ? currentUser.username
-                : username || "Guest",
-            displayName:
-              (currentUser && currentUser.displayName) || username || "Guest",
-            flag: (currentUser && currentUser.flag) || "",
-            lastSeen: Date.now(),
-            isTyping: false,
-          };
-          onDisconnect(myRef).remove();
-          set(myRef, profile);
-          const msgInputEl = document.getElementById("messageInput");
-          let typingTimer = null;
-          msgInputEl.addEventListener("input", () => {
-            clearTimeout(typingTimer);
-            if (!profile.isTyping) {
-              profile = { ...profile, isTyping: true, lastSeen: Date.now() };
-              set(myRef, profile);
-            }
-            typingTimer = setTimeout(() => {
-              profile = { ...profile, isTyping: false, lastSeen: Date.now() };
-              set(myRef, profile);
-            }, 1600);
-          });
-          window.addEventListener("beforeunload", () => {
-            set(myRef, null);
-          });
+          const oldestKept = nodes.keys().next().value;
+          const snap = await get(query(messagesRef, orderByKey(), endBefore(oldestKept), limitToFirst(100)));
+          if (!snap.exists()) return;
+          const removals = {};
+          snap.forEach((c) => { removals[c.key] = null; });
+          await update(messagesRef, removals);
         } catch (e) {
-          console.error("presence error", e);
-        }
-
-        // DM disabled
-      };
-
-      // Lấy IP của người dùng
-      async function getUserIP() {
-        try {
-          const response = await fetch("https://api.ipify.org?format=json");
-          const data = await response.json();
-          return data.ip;
-        } catch (error) {
-          console.error("Error getting IP:", error);
-          return null;
+          console.warn("Trim skipped:", e);
+        } finally {
+          trimming = false;
         }
       }
 
-      // Kiểm tra tên đã tồn tại chưa
-      async function isUsernameTaken(newUsername) {
-        const usersRef = ref(database, "users");
-        const snapshot = await get(usersRef);
-        const users = snapshot.val() || {};
+      async function sendPayload(content) {
+        if (!checkRateLimit()) return false;
+        const key = push(messagesRef).key;
+        const data = {
+          text: "",
+          ...content,
+          username: me.username,
+          flag: me.flag || "",
+          userId: me.id,
+          timestamp: Date.now(),
+        };
+        if (replyingTo) data.replyTo = { ...replyingTo };
+        cancelReply();
+        try {
+          // Tin nhắn + bộ đếm trong 1 lần ghi
+          await update(roomRef, { [`messages/${key}`]: data, messageCount: increment(1) });
+          trimOldMessages();
+          return true;
+        } catch (e) {
+          console.error(e);
+          toast("Message failed to send. Check your connection.", true);
+          return false;
+        }
+      }
 
-        return Object.values(users).some(
-          (user) =>
-            user.username.toLowerCase() === newUsername.toLowerCase() &&
-            user.ip !== userIP
+      els.composer.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const text = els.input.value.trim();
+        if (!text) return;
+        if (containsBannedWords(text)) return toast("Your message contains inappropriate words!", true);
+        if (myRecentTexts.includes(text)) return toast("Please don't send the same message repeatedly.");
+
+        els.input.value = "";
+        setTyping(false);
+        const ok = await sendPayload(GIF_RE.test(text) ? { gifUrl: text } : { text });
+        if (ok) {
+          myRecentTexts.push(text);
+          if (myRecentTexts.length > 3) myRecentTexts.shift();
+        } else if (!els.input.value) {
+          els.input.value = text; // trả lại nội dung nếu gửi lỗi
+        }
+      });
+
+      // ---------- Hồ sơ (tên + cờ) ----------
+      $("profileToggle").addEventListener("click", () => {
+        els.profile.classList.toggle("open");
+        if (els.profile.classList.contains("open")) els.nameInput.focus();
+      });
+      function saveProfile() {
+        const name = els.nameInput.value.trim();
+        if (!name) return toast("Please enter your name", true);
+        if (containsBannedWords(name)) return toast("Username contains inappropriate words", true);
+        me.username = me.displayName = name;
+        me.flag = els.flagSelect.value || "";
+        saveMe();
+        renderMe();
+        updatePresence({ username: me.username, displayName: me.displayName, flag: me.flag });
+        els.profile.classList.remove("open");
+        toast("Saved ✓");
+      }
+      $("saveProfile").addEventListener("click", saveProfile);
+      els.nameInput.addEventListener("keydown", (e) => { if (e.key === "Enter") saveProfile(); });
+
+      // ---------- Online / đang gõ ----------
+      const myPresenceRef = ref(db, `rooms/${roomId}/presence/${me.id}`);
+      const presenceProfile = () => ({
+        id: me.id,
+        username: me.username,
+        displayName: me.displayName,
+        flag: me.flag || "",
+        lastSeen: Date.now(),
+        isTyping: false,
+      });
+      let connected = false;
+      function updatePresence(fields) {
+        if (connected) update(myPresenceRef, fields).catch(() => {});
+      }
+      // Tự đăng ký lại khi mất mạng rồi có lại (trước đây người dùng biến khỏi danh sách)
+      onValue(ref(db, ".info/connected"), (s) => {
+        connected = s.val() === true;
+        els.connDot.classList.toggle("online", connected);
+        els.connDot.title = connected ? "Connected" : "Reconnecting...";
+        if (!connected) return;
+        onDisconnect(myPresenceRef).remove().then(() => update(myPresenceRef, presenceProfile()));
+      });
+
+      let typing = false;
+      let typingTimer = null;
+      function setTyping(v) {
+        clearTimeout(typingTimer);
+        if (typing !== v) {
+          typing = v;
+          updatePresence({ isTyping: v });
+        }
+      }
+      els.input.addEventListener("input", () => {
+        if (!els.input.value) return setTyping(false);
+        setTyping(true);
+        typingTimer = setTimeout(() => setTyping(false), 1600);
+      });
+
+      onValue(ref(db, `rooms/${roomId}/presence`), (snap) => {
+        const users = Object.values(snap.val() || {}).sort((a, b) =>
+          String(a.displayName || a.username || "").localeCompare(String(b.displayName || b.username || ""))
         );
-      }
-
-      // Lấy username cũ từ IP
-      async function getExistingUsername(ip) {
-        const usersRef = ref(database, "users");
-        const snapshot = await get(usersRef);
-        const users = snapshot.val() || {};
-
-        const existingUser = Object.values(users).find(
-          (user) => user.ip === ip
-        );
-        return existingUser ? existingUser.username : null;
-      }
-
-      // Thêm hàm hiển thị thông báo
-      function showReplyNotification(username) {
-        const notification = document.createElement("div");
-        notification.className = "reply-notification";
-        notification.innerHTML = `
-            <div class="notification-content">
-                <span class="notification-icon">💬</span>
-                <span class="notification-text">${username} has replied to your message</span>
-            </div>
-        `;
-        document.body.appendChild(notification);
-
-        // Tự động ẩn sau 3 giây
-        setTimeout(() => {
-          notification.classList.add("fade-out");
-          setTimeout(() => notification.remove(), 300);
-        }, 3000);
-      }
-
-      // Thêm các hàm xử lý auth
-      window.login = async function () {
-        const loginUsername = document
-          .getElementById("loginUsername")
-          .value.trim();
-        const password = document.getElementById("loginPassword").value;
-        const errorDiv = document.getElementById("loginError");
-
-        if (!loginUsername || !password) {
-          errorDiv.textContent = "Please fill in all fields";
-          return;
+        els.usersCount.textContent = users.length;
+        const frag = document.createDocumentFragment();
+        for (const u of users) {
+          const row = document.createElement("div");
+          row.className = "user-item";
+          const dot = document.createElement("span");
+          dot.className = "status-dot";
+          row.appendChild(dot);
+          const f = normalizeFlag(u.flag);
+          if (f) row.appendChild(flagImg(f));
+          const n = document.createElement("span");
+          n.className = "name";
+          n.textContent = (u.displayName || u.username || "Guest") + (u.id === me.id ? " (you)" : "") + (u.isTyping ? " · typing…" : "");
+          row.appendChild(n);
+          frag.appendChild(row);
         }
+        els.usersList.replaceChildren(frag);
+      });
+      $("usersToggle").addEventListener("click", () => els.usersPanel.classList.toggle("open"));
 
+      // ---------- Emoji ----------
+      const EMOJIS = "😀 😁 😂 🤣 😊 😍 😘 😎 🤩 😇 😉 🥳 😅 🤔 😴 😭 😡 👍 👎 🙏 👏 🔥 ✨ ❤️ 🥰 🎉 😋 🤗 🙌 🤝 👌 💪".split(" ");
+      $("emojiGrid").innerHTML = EMOJIS.map((e) => `<button type="button">${e}</button>`).join("");
+      $("emojiGrid").addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        const i = els.input;
+        const start = i.selectionStart ?? i.value.length;
+        const end = i.selectionEnd ?? i.value.length;
+        i.setRangeText(b.textContent, start, end, "end");
+        i.focus();
+      });
+
+      // ---------- GIF (Giphy) ----------
+      const gifCache = new Map();
+      let gifAbort = null;
+      async function loadGifs(q) {
+        const cacheKey = q || "__trending__";
+        if (gifCache.has(cacheKey)) return renderGifs(gifCache.get(cacheKey));
+        gifAbort?.abort();
+        gifAbort = new AbortController();
+        els.gifResults.textContent = "Loading…";
+        const base = "https://api.giphy.com/v1/gifs";
+        const url = q
+          ? `${base}/search?api_key=${GIPHY_API_KEY}&limit=24&rating=pg-13&q=${encodeURIComponent(q)}`
+          : `${base}/trending?api_key=${GIPHY_API_KEY}&limit=24&rating=pg-13`;
         try {
-          // Lấy IP hiện tại
-          const userIPResponse = await fetch(
-            "https://api.ipify.org?format=json"
-          );
-          const ipData = await userIPResponse.json();
-          const currentIP = ipData.ip;
-
-          // Kiểm tra IP có bị cấm không
-          const bannedIPsRef = ref(database, "bannedIPs");
-          const bannedIPsSnapshot = await get(bannedIPsRef);
-          const bannedIPs = bannedIPsSnapshot.val() || {};
-
-          if (bannedIPs[currentIP]) {
-            errorDiv.textContent = "This IP address has been banned";
-            return;
-          }
-
-          const usersRef = ref(database, "users");
-          const snapshot = await get(usersRef);
-          const users = snapshot.val() || {};
-
-          const user = Object.entries(users).find(
-            ([_, userData]) =>
-              userData.username === loginUsername &&
-              userData.password === password
-          );
-
-          if (user) {
-            // Cập nhật IP và thời gian đăng nhập cuối
-            await set(ref(database, `users/${user[0]}`), {
-              ...user[1],
-              ip: currentIP,
-              lastLogin: Date.now(),
-            });
-
-            currentUser = {
-              id: user[0],
-              username: user[1].username,
-              displayName: user[1].displayName || user[1].username,
-              password: user[1].password,
-              ip: currentIP,
-              createdAt: user[1].createdAt,
-            };
-            localStorage.setItem("chatUser", JSON.stringify(currentUser));
-            username = currentUser.username;
-            showChatUI();
-          } else {
-            errorDiv.textContent = "Invalid username or password";
-          }
-        } catch (error) {
-          errorDiv.textContent = "Error logging in";
-          console.error(error);
+          const res = await fetch(url, { signal: gifAbort.signal });
+          const json = await res.json();
+          const list = (json.data || [])
+            .map((it) => {
+              const im = it.images || {};
+              return {
+                full: im.fixed_width?.url || im.downsized?.url,
+                thumb: im.fixed_width_small?.url || im.preview_gif?.url || im.fixed_width?.url,
+              };
+            })
+            .filter((g) => g.full && GIF_RE.test(g.full));
+          gifCache.set(cacheKey, list);
+          renderGifs(list);
+        } catch (e) {
+          if (e.name !== "AbortError") els.gifResults.textContent = "Failed to load GIFs.";
         }
-      };
-
-      window.logout = function () {
-        localStorage.removeItem("chatUser");
-        currentUser = null;
-        username = null;
-        if (authContainer) authContainer.style.display = "block";
-        if (chatContainer) {
-          chatContainer.style.display = "none";
-          document.getElementById("username").value = "";
-          document.getElementById("username").disabled = false;
-          chatInput.classList.remove("active");
-          if (welcomeMessage) welcomeMessage.style.display = "block";
-        }
-      };
-
-      window.register = async function () {
-        const username = document
-          .getElementById("registerUsername")
-          .value.trim();
-        const password = document.getElementById("registerPassword").value;
-        const errorDiv = document.getElementById("registerError");
-
-        if (!username || !password) {
-          errorDiv.textContent = "Please fill in all fields";
-          return;
-        }
-
-        // Kiểm tra username có chứa từ cấm không
-        if (containsBannedWords(username)) {
-          errorDiv.textContent = "Username contains inappropriate words";
-          return;
-        }
-
-        try {
-          // Lấy IP người dùng
-          const userIPResponse = await fetch(
-            "https://api.ipify.org?format=json"
-          );
-          const ipData = await userIPResponse.json();
-          const userIP = ipData.ip;
-
-          if (!userIP) {
-            errorDiv.textContent = "Could not get user IP. Please try again.";
-            return;
-          }
-
-          const usersRef = ref(database, "users");
-          const snapshot = await get(usersRef);
-          const users = snapshot.val() || {};
-
-          // Kiểm tra username đã tồn tại chưa
-          if (Object.values(users).some((user) => user.username === username)) {
-            errorDiv.textContent = "Username already exists";
-            return;
-          }
-
-          // Kiểm tra IP đã bị cấm chưa
-          const bannedIPsRef = ref(database, "bannedIPs");
-          const bannedIPsSnapshot = await get(bannedIPsRef);
-          const bannedIPs = bannedIPsSnapshot.val() || {};
-
-          if (bannedIPs[userIP]) {
-            errorDiv.textContent =
-              "This IP address has been banned from registration";
-            return;
-          }
-
-          // Tạo user mới với displayName giống username và lưu IP
-          const userId = Date.now().toString();
-          await set(ref(database, `users/${userId}`), {
-            username: username,
-            displayName: username,
-            password: password,
-            ip: userIP,
-            createdAt: Date.now(),
-            lastLogin: Date.now(),
+      }
+      function renderGifs(list) {
+        if (!list.length) return (els.gifResults.textContent = "No GIFs found.");
+        const frag = document.createDocumentFragment();
+        for (const g of list) {
+          const img = document.createElement("img");
+          img.src = g.thumb;
+          img.alt = "GIF";
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.addEventListener("click", async () => {
+            if (await sendPayload({ gifUrl: g.full })) closePopovers();
           });
-
-          // Chuyển về form login
-          showLoginForm();
-          alert("Registration successful! Please login.");
-        } catch (error) {
-          errorDiv.textContent = "Error creating account";
-          console.error(error);
+          frag.appendChild(img);
         }
-      };
+        els.gifResults.replaceChildren(frag);
+      }
+      let gifSearchTimer = null;
+      els.gifSearch.addEventListener("input", () => {
+        clearTimeout(gifSearchTimer);
+        gifSearchTimer = setTimeout(() => loadGifs(els.gifSearch.value.trim()), 400);
+      });
+      $("sendGifUrl").addEventListener("click", async () => {
+        const url = els.gifUrl.value.trim();
+        if (!GIF_RE.test(url)) return toast("Please enter a valid .gif URL", true);
+        if (await sendPayload({ gifUrl: url })) {
+          els.gifUrl.value = "";
+          closePopovers();
+        }
+      });
 
-      // Thêm hàm chuyển đổi form
-      window.showLoginForm = function () {
-        document.getElementById("loginForm").style.display = "block";
-        document.getElementById("registerForm").style.display = "none";
-      };
-
-      window.showRegisterForm = function () {
-        document.getElementById("loginForm").style.display = "none";
-        document.getElementById("registerForm").style.display = "block";
-      };
+      // ---------- Mở/đóng bảng emoji, GIF, users ----------
+      function closePopovers() {
+        els.emojiPanel.classList.remove("open");
+        els.gifPanel.classList.remove("open");
+      }
+      $("emojiToggle").addEventListener("click", () => {
+        const open = !els.emojiPanel.classList.contains("open");
+        closePopovers();
+        els.emojiPanel.classList.toggle("open", open);
+      });
+      $("gifToggle").addEventListener("click", () => {
+        const open = !els.gifPanel.classList.contains("open");
+        closePopovers();
+        els.gifPanel.classList.toggle("open", open);
+        if (open) {
+          loadGifs(els.gifSearch.value.trim());
+          els.gifSearch.focus();
+        }
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".popover, #emojiToggle, #gifToggle")) closePopovers();
+        if (!e.target.closest("#usersPanel, #usersToggle")) els.usersPanel.classList.remove("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        closePopovers();
+        els.usersPanel.classList.remove("open");
+        if (replyingTo) cancelReply();
+      });
     </script>
   </body>
 </html>

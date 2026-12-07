@@ -1,7 +1,7 @@
 [
     {
         "name": "Sperm Count Masters: Egg Siege",
-        "logo": "trollgames/sperm-count/logo.png",
+        "logo": "trollgames/sperm-count/thumb.webp",
         "iframe": "trollgames/sperm-count/index.html",
         "category": "trollgames",
         "badge": "NEW",
@@ -17,7 +17,7 @@
     },
     {
         "name": "Sperm Fisher: Deep Dive",
-        "logo": "trollgames/sperm-fishing/logo.png",
+        "logo": "trollgames/sperm-fishing/thumb.webp",
         "iframe": "trollgames/sperm-fishing/index.html",
         "category": "trollgames",
         "badge": "NEW",
@@ -33,7 +33,7 @@
     },
     {
         "name": "Egg.io: Sperm Battle Royale",
-        "logo": "trollgames/sperm-hole/logo.png",
+        "logo": "trollgames/sperm-hole/thumb.webp",
         "iframe": "trollgames/sperm-hole/index.html",
         "category": "trollgames",
         "badge": "NEW",
@@ -51,7 +51,7 @@
     },
     {
         "name": "Sperm Penalty: World Cup",
-        "logo": "trollgames/sperm-penalty/logo.png",
+        "logo": "trollgames/sperm-penalty/thumb.webp",
         "iframe": "trollgames/sperm-penalty/index.html",
         "category": "trollgames",
         "badge": "NEW",
@@ -67,7 +67,7 @@
     },
     {
         "name": "Sperm vs Egg: Ultimate War",
-        "logo": "trollgames/sperm-egg-war/logo.png",
+        "logo": "trollgames/sperm-egg-war/thumb.webp",
         "iframe": "trollgames/sperm-egg-war/index.html",
         "category": "trollgames",
         "badge": "NEW",
@@ -83,7 +83,7 @@
     },
     {
         "name": "Sperm Cells: World War",
-        "logo": "trollgames/chibi-world-war/logo.png",
+        "logo": "trollgames/chibi-world-war/thumb.webp",
         "iframe": "trollgames/chibi-world-war/index.html",
         "category": "trollgames",
         "badge": "NEW",
@@ -99,7 +99,7 @@
     },
     {
         "name": "Sperm Dino: Run & Jump 🚩",
-        "logo": "trollgames/sperm-dino/logo.png",
+        "logo": "trollgames/sperm-dino/thumb.webp",
         "iframe": "trollgames/sperm-dino/index.html",
         "category": "trollgames",
         "badge": "NEW",
@@ -116,7 +116,7 @@
     },
     {
         "name": "Sperm Bird: The Great Escape 🚩",
-        "logo": "trollgames/sperm-bird/logo.png",
+        "logo": "trollgames/sperm-bird/thumb.webp",
         "iframe": "trollgames/sperm-bird/index.html",
         "category": "trollgames",
         "badge": "NEW",
@@ -132,7 +132,7 @@
     },
     {
         "name": "Sperm Surfer: Canal Run 🚩",
-        "logo": "trollgames/sperm-surfer/logo.png",
+        "logo": "trollgames/sperm-surfer/thumb.webp",
         "iframe": "trollgames/sperm-surfer/index.html",
         "category": "trollgames",
         "badge": "NEW",
@@ -148,7 +148,7 @@
     },
     {
         "name": "Sperm Ninja: Seed Slicer 🚩",
-        "logo": "trollgames/sperm-ninja/logo.png",
+        "logo": "trollgames/sperm-ninja/thumb.webp",
         "iframe": "trollgames/sperm-ninja/index.html",
         "category": "trollgames",
         "badge": "Troll",
@@ -163,7 +163,7 @@
     },
     {
         "name": "Sperm Survivor: The Mad Seed 🚩",
-        "logo": "trollgames/sperm-survivor/logo.png",
+        "logo": "trollgames/sperm-survivor/thumb.webp",
         "iframe": "trollgames/sperm-survivor/index.html",
         "category": "trollgames",
         "badge": "Troll",
@@ -178,7 +178,7 @@
     },
     {
         "name": "Archers: Sperm vs Durex 🚩",
-        "logo": "trollgames/archers-random/logo.png",
+        "logo": "trollgames/archers-random/thumb.webp",
         "iframe": "trollgames/archers-random/index.html",
         "category": "trollgames",
         "badge": "Troll",
@@ -1337,18 +1337,6 @@
             "stunt",
             "moto",
             "cartoon"
-        ],
-        "section": "dense"
-    },
-    {
-        "name": "Motor Tour",
-        "logo": "https://2.haleyschool.uk/6.moto/motor-tour/logo.png",
-        "iframe": "https://2.haleyschool.uk/6.moto/motor-tour/index.html",
-        "category": "trending",
-        "tags": [
-            "moto",
-            "tour",
-            "motor"
         ],
         "section": "dense"
     },
@@ -3208,18 +3196,6 @@
         "section": "dense"
     },
     {
-        "name": "Basket Random",
-        "logo": "https://4.haleyschool.uk/16.random-series/basket-random/logo.png",
-        "iframe": "https://4.haleyschool.uk/16.random-series/basket-random/index.html",
-        "category": "trending",
-        "tags": [
-            "basket",
-            "random-series",
-            "random"
-        ],
-        "section": "dense"
-    },
-    {
         "name": "Boxing Random",
         "logo": "https://4.haleyschool.uk/16.random-series/boxing-random/logo.png",
         "iframe": "https://4.haleyschool.uk/16.random-series/boxing-random/index.html",
@@ -3239,18 +3215,6 @@
         "tags": [
             "mace",
             "random-series",
-            "random"
-        ],
-        "section": "dense"
-    },
-    {
-        "name": "Soccer Random",
-        "logo": "https://4.haleyschool.uk/16.random-series/soccer-random/logo.png",
-        "iframe": "https://4.haleyschool.uk/16.random-series/soccer-random/index.html",
-        "category": "trending",
-        "tags": [
-            "random-series",
-            "soccer",
             "random"
         ],
         "section": "dense"
@@ -3720,17 +3684,6 @@
         "section": "dense"
     },
     {
-        "name": "Soccerheads",
-        "logo": "https://4.haleyschool.uk/22.soccer/SoccerHeads/logo.png",
-        "iframe": "https://4.haleyschool.uk/22.soccer/SoccerHeads/index.html",
-        "category": "sports",
-        "tags": [
-            "soccerheads",
-            "soccer"
-        ],
-        "section": "dense"
-    },
-    {
         "name": "Soccerheroes",
         "logo": "https://4.haleyschool.uk/22.soccer/SoccerHeroes/logo.png",
         "iframe": "https://4.haleyschool.uk/22.soccer/SoccerHeroes/index.html",
@@ -3762,50 +3715,6 @@
         "category": "sports",
         "tags": [
             "foosball",
-            "soccer"
-        ],
-        "section": "dense"
-    },
-    {
-        "name": "Rocket Soccer",
-        "logo": "https://4.haleyschool.uk/22.soccer/rocket-soccer/logo.png",
-        "iframe": "https://4.haleyschool.uk/22.soccer/rocket-soccer/index.html",
-        "category": "sports",
-        "tags": [
-            "rocket",
-            "soccer"
-        ],
-        "section": "dense"
-    },
-    {
-        "name": "Soccer Legends",
-        "logo": "https://4.haleyschool.uk/22.soccer/soccer-legends/logo.png",
-        "iframe": "https://4.haleyschool.uk/22.soccer/soccer-legends/index.html",
-        "category": "sports",
-        "tags": [
-            "legends",
-            "soccer"
-        ],
-        "section": "dense"
-    },
-    {
-        "name": "Soccer Online",
-        "logo": "https://4.haleyschool.uk/22.soccer/soccer-online/logo.png",
-        "iframe": "https://4.haleyschool.uk/22.soccer/soccer-online/index.html",
-        "category": "sports",
-        "tags": [
-            "online",
-            "soccer"
-        ],
-        "section": "dense"
-    },
-    {
-        "name": "Soccer Skills",
-        "logo": "https://4.haleyschool.uk/22.soccer/soccer-skills/logo.png",
-        "iframe": "https://4.haleyschool.uk/22.soccer/soccer-skills/index.html",
-        "category": "sports",
-        "tags": [
-            "skills",
             "soccer"
         ],
         "section": "dense"

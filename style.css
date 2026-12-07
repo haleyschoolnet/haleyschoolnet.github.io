@@ -251,6 +251,13 @@ a, a:visited, a:hover, a:active {
     position: relative; overflow: hidden; height: 100%;
 }
 .game-card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4); border-color: var(--primary); }
+.game-card .card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.game-card.skeleton { cursor: default; background: linear-gradient(100deg, var(--card-bg) 30%, var(--border-color) 50%, var(--card-bg) 70%) 0 0 / 300% 100%; animation: skeleton-shimmer 1.4s linear infinite; }
+.game-card.skeleton:hover { transform: none; box-shadow: none; border-color: var(--border-color); }
+@keyframes skeleton-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.grid-sentinel { grid-column: 1 / -1; height: 1px; }
+.seo-about { margin: 20px 0 40px; color: var(--text-muted); font-size: 14px; line-height: 1.7; }
+.seo-about h2 { font-size: 18px; color: var(--text-main); margin-bottom: 8px; }
 .title-bar {
     position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px 12px 10px;
     background: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 50%, transparent 100%);

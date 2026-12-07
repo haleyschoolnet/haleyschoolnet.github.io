@@ -1,0 +1,59 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "rooms": {
+      ".read": true,
+      "$room": {
+        ".write": "!data.exists() && newData.child('name').isString() && newData.child('name').val().length <= 60",
+
+        "name": { ".validate": "newData.isString() && newData.val().length <= 60" },
+        "description": { ".validate": "newData.isString() && newData.val().length <= 300" },
+        "isPinned": { ".write": true, ".validate": "newData.isBoolean()" },
+        "messageCount": { ".write": true, ".validate": "newData.isNumber()" },
+
+        "messages": {
+          ".indexOn": ["timestamp"],
+          "$msg": {
+            ".write": "!data.exists() || !newData.exists()",
+            ".validate": "newData.hasChildren(['username', 'userId', 'timestamp'])",
+            "text": { ".validate": "newData.isString() && newData.val().length <= 500" },
+            "gifUrl": { ".validate": "newData.isString() && newData.val().length <= 500 && newData.val().matches(/^https?:\\/\\/.+\\.gif(\\?.*)?$/)" },
+            "username": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+            "userId": { ".validate": "newData.isString() && newData.val().length <= 60" },
+            "flag": { ".validate": "newData.isString() && newData.val().length <= 4" },
+            "timestamp": { ".validate": "newData.isNumber()" },
+            "replyTo": {
+              "username": { ".validate": "newData.isString() && newData.val().length <= 40" },
+              "text": { ".validate": "newData.isString() && newData.val().length <= 500" },
+              "messageId": { ".validate": "newData.isString()" },
+              "$other": { ".validate": false }
+            },
+            "$other": { ".validate": false }
+          }
+        },
+
+        "presence": {
+          "$uid": {
+            ".write": true,
+            ".validate": "!newData.exists() || newData.hasChildren(['id', 'username'])",
+            "id": { ".validate": "newData.val() === $uid" },
+            "username": { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "displayName": { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "flag": { ".validate": "newData.isString() && newData.val().length <= 4" },
+            "lastSeen": { ".validate": "newData.isNumber()" },
+            "isTyping": { ".validate": "newData.isBoolean()" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    },
+
+    "users": {
+      "$uid": {
+        "flag": { ".read": true }
+      }
+    }
+  }
+}

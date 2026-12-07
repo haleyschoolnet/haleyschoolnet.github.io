@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 <p>Please wait a moment, the game is loading...</p>
                 <div class="loader-spinner"></div>
             </div>
-            <iframe class="game-iframe-el" src="${game.iframe}" frameborder="0" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock" style="width:100%; height:100%; opacity:0; transition: opacity 0.5s ease;"></iframe>
+            <iframe class="game-iframe-el" src="${esc(game.iframe)}" title="${esc(game.name)}" frameborder="0" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock" style="width:100%; height:100%; opacity:0; transition: opacity 0.5s ease;"></iframe>
         `;
 
         const iframe = container.querySelector("iframe");
@@ -171,9 +171,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         notifList.innerHTML = displayGames.map(game => `
             <div class="notif-item" data-id="${game.globalId}">
-                <img src="${game.logo}" class="notif-img">
+                <img src="${esc(game.logo)}" class="notif-img" alt="" loading="lazy" decoding="async">
                 <div class="notif-info">
-                    <div class="notif-name">${game.name}</div>
+                    <div class="notif-name">${esc(game.name)}</div>
                     <span class="notif-tag">NEW</span>
                 </div>
             </div>
@@ -235,9 +235,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         item.className = "tray-item";
         item.dataset.id = game.globalId;
         item.innerHTML = `
-            <img src="${game.logo}" class="tray-img">
+            <img src="${esc(game.logo)}" class="tray-img" alt="">
             <div class="tray-info">
-                <div class="tray-name">${game.name}</div>
+                <div class="tray-name">${esc(game.name)}</div>
                 <div class="tray-status">Loading...</div>
             </div>
             <i class="fa-solid fa-xmark tray-close"></i>
@@ -279,34 +279,90 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     // 3. Render Logic
-    function createGameCard(game) {
-        const { name, logo, section, type, badge, globalId } = game;
-        if (section === "hero") {
-            const badgeHTML = badge ? `<span class="badge">${badge}</span>` : "";
-            return `<div class="game-card ${type || 'hero-card'}" style="background-image: url('${logo}');" data-global-id="${globalId}"><div class="overlay"><h3>${name}</h3>${badgeHTML}</div></div>`;
-        }
-        return `<div class="game-card ${type || 'small-square'}" style="background-image: url('${logo}');" data-global-id="${globalId}"><div class="title-bar">${name}</div></div>`;
+    function esc(str) {
+        return String(str ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
-    function renderGames(data, isFilter = false) {
-        // Only clear game containers, DO NOT clear blog or article containers
-        Object.keys(containers).forEach(key => { 
-            if(containers[key] && !["blog", "article"].includes(key)) containers[key].innerHTML = ""; 
+    // Ảnh dùng <img loading="lazy">: chỉ tải khi thẻ sắp lọt vào màn hình
+    function createGameCard(game) {
+        const { name, logo, section, type, badge, globalId } = game;
+        const img = `<img class="card-img" src="${esc(logo)}" alt="" loading="lazy" decoding="async">`;
+        if (section === "hero") {
+            const badgeHTML = badge ? `<span class="badge">${esc(badge)}</span>` : "";
+            return `<div class="game-card ${type || 'hero-card'}" data-global-id="${globalId}">${img}<div class="overlay"><h3>${esc(name)}</h3>${badgeHTML}</div></div>`;
+        }
+        return `<div class="game-card ${type || 'small-square'}" data-global-id="${globalId}" title="${esc(name)}">${img}<div class="title-bar">${esc(name)}</div></div>`;
+    }
+
+    // Mỗi lưới chỉ dựng 60 thẻ đầu; phần còn lại thêm dần khi người dùng cuộn tới cuối lưới
+    // (Kiểm tra theo vị trí cuộn, nên kéo thanh cuộn hay bấm End nhảy thẳng xuống cuối vẫn tải tiếp được.)
+    const CHUNK_SIZE = 60;
+    const LOAD_AHEAD_PX = 800;
+    const pendingGrids = new Map(); // container -> { sentinel, appendChunk }
+
+    function fillGrid(container, games) {
+        let shown = 0;
+        const sentinel = document.createElement("div");
+        sentinel.className = "grid-sentinel";
+
+        function appendChunk() {
+            const next = games.slice(shown, shown + CHUNK_SIZE);
+            shown += next.length;
+            sentinel.remove();
+            container.insertAdjacentHTML("beforeend", next.map(createGameCard).join(""));
+            if (shown < games.length) container.appendChild(sentinel);
+            else pendingGrids.delete(container);
+        }
+
+        container.innerHTML = "";
+        pendingGrids.delete(container);
+        appendChunk();
+        if (shown < games.length) {
+            pendingGrids.set(container, { sentinel, appendChunk });
+            scheduleGridCheck();
+        }
+    }
+
+    let gridCheckQueued = false;
+    function scheduleGridCheck() {
+        if (gridCheckQueued) return;
+        gridCheckQueued = true;
+        requestAnimationFrame(() => {
+            gridCheckQueued = false;
+            let appended = false;
+            pendingGrids.forEach(({ sentinel, appendChunk }) => {
+                // offsetParent === null: lưới đang bị ẩn (ví dụ đang xem blog) -> bỏ qua
+                if (!sentinel.isConnected || sentinel.offsetParent === null) return;
+                if (sentinel.getBoundingClientRect().top < window.innerHeight + LOAD_AHEAD_PX) {
+                    appendChunk();
+                    appended = true;
+                }
+            });
+            if (appended) scheduleGridCheck(); // vẫn còn gần cuối thì tải tiếp
         });
-        
-        const htmlBuffer = { "trollgames": [], "trending": [], "two-player": [], "sports": [] };
-        
+    }
+    window.addEventListener("scroll", scheduleGridCheck, { passive: true });
+    window.addEventListener("resize", scheduleGridCheck, { passive: true });
+
+    function renderGames(data, isFilter = false) {
+        const buckets = { "trollgames": [], "trending": [], "two-player": [], "sports": [] };
+
         data.forEach(game => {
             if (game.__NOTE__) return;
-            let cat = isFilter ? "trending" : (game.category || 'trending');
-            
-            const html = createGameCard(game);
-            if (htmlBuffer[cat]) htmlBuffer[cat].push(html);
-            else htmlBuffer["trending"].push(html);
+            const cat = isFilter ? "trending" : (game.category || 'trending');
+            (buckets[cat] || buckets["trending"]).push(game);
         });
 
-        Object.keys(containers).forEach(key => {
-            if (containers[key] && !["blog", "article"].includes(key)) containers[key].innerHTML = htmlBuffer[key].join('');
+        // Only touch game containers, DO NOT clear blog or article containers
+        Object.keys(buckets).forEach(key => {
+            if (containers[key]) fillGrid(containers[key], buckets[key]);
+        });
+    }
+
+    function showSkeletons() {
+        const skel = '<div class="game-card skeleton"></div>'.repeat(12);
+        ["trollgames", "trending", "two-player", "sports"].forEach(key => {
+            if (containers[key]) containers[key].innerHTML = skel;
         });
     }
 
@@ -361,7 +417,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
             if (block.type === "image") return `
                 <div class="content-image-wrapper">
-                    <img src="${block.value}" class="article-body-img">
+                    <img src="${block.value}" class="article-body-img" alt="" loading="lazy" decoding="async">
                     ${block.caption ? `<div class="image-caption">${block.caption}</div>` : ""}
                 </div>`;
             return "";
@@ -499,6 +555,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     // 5. Init
+    // Bỏ màn hình loading ngay, hiện khung xám trong lúc chờ games.json
+    showSkeletons();
+    hideLoadingScreen();
     try {
         // 1. Fetch Games Database
         try {
@@ -513,7 +572,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             startNotificationSimulation();
         } catch (err) {
             console.error("Game data load failed:", err);
-            // Even if games fail, we still need to hide loading screen
+            if (containers["trending"]) {
+                Object.keys(containers).forEach(k => { if (!["blog", "article"].includes(k) && containers[k]) containers[k].innerHTML = ""; });
+                containers["trending"].innerHTML = '<p style="color:var(--text-muted)">Could not load games. Please refresh the page.</p>';
+            }
         }
 
         // 2. Fetch Blog Database (Decoupled)
@@ -525,18 +587,15 @@ document.addEventListener("DOMContentLoaded", async () => {
             })
             .catch(e => console.warn("Blog posts fetch blocked (CORS). Use a local server to view blog."));
         
-        // Finalize
-        hideLoadingScreen();
-    } catch (err) { 
-        console.error("Master init failure:", err); 
-        hideLoadingScreen(); 
+    } catch (err) {
+        console.error("Master init failure:", err);
     }
 
     function hideLoadingScreen() {
         const ls = document.getElementById("loading-screen");
         if (ls) {
             ls.style.opacity = "0";
-            setTimeout(() => { ls.style.display = "none"; }, 500);
+            setTimeout(() => { ls.style.display = "none"; }, 300);
         }
     }
 
@@ -574,7 +633,14 @@ document.addEventListener("DOMContentLoaded", async () => {
                 if (title) title.innerHTML = `<i class="fa-solid fa-bolt" style="color:#ff5252"></i> Trending Games`;
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             } else if (filter === 'trending') {
-                filterByTag('trending');
+                // Chỉ hiện đúng danh mục Trending (trước đây là tìm chữ "trending" trong tên/tag)
+                renderGames(gameDatabase.filter(g => !g.__NOTE__ && g.category === "trending"), true);
+                document.querySelectorAll(".game-section").forEach(s => s.style.display = "none");
+                const trendingSection = document.getElementById("section-trending");
+                if (trendingSection) trendingSection.style.display = "block";
+                const title = document.getElementById("section-title-trending");
+                if (title) title.innerHTML = `<i class="fa-solid fa-bolt" style="color:#ff5252"></i> Trending Games`;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             } else if (filter === 'blog') {
                 document.querySelectorAll(".game-section").forEach(s => s.style.display = "none");
                 const blogSection = document.getElementById("section-blog");
@@ -611,8 +677,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (filtered.length) {
                 searchSuggestions.innerHTML = `<div class="suggestion-header">Suggestions</div>` + filtered.map(g => `
                     <div class="suggestion-item" data-id="${g.globalId}">
-                        <img src="${g.logo}" style="width:30px; height:30px; border-radius:5px; object-fit:cover;">
-                        <span>${g.name}</span>
+                        <img src="${esc(g.logo)}" alt="" style="width:30px; height:30px; border-radius:5px; object-fit:cover;">
+                        <span>${esc(g.name)}</span>
                     </div>
                 `).join('');
                 searchSuggestions.querySelectorAll(".suggestion-item").forEach(item => item.addEventListener("click", () => {

@@ -21,7 +21,11 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="HaleySchool Galaxy | Premium Community Entertainment Platform">
     <meta property="og:description" content="The ultimate community-driven entertainment platform. Play, chat, and connect in the Galaxy.">
-    <meta property="og:image" content="logo.png">
+    <meta property="og:image" content="https://haleyschool.net/logo.png">
+    <meta property="og:url" content="https://haleyschool.net/">
+    <meta property="og:site_name" content="HaleySchool Galaxy">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://haleyschool.net/">
 
     <!-- Schema.org for Google -->
     <script type="application/ld+json">
@@ -39,10 +43,23 @@
     }
     </script>
 
-    <link rel="shortcut icon" type="image/png" href="logo.png">
+    <!-- Đặt theme trước khi vẽ trang để không bị nháy sáng/tối -->
+    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "dark");</script>
+
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <!-- Bắt đầu tải danh sách game ngay, song song với CSS/JS -->
+    <link rel="preload" href="games.json" as="fetch" crossorigin>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome & font chữ không chặn việc hiển thị trang -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap">
+    </noscript>
 </head>
 <body>
     <!-- Initial Loading Screen -->
@@ -198,12 +215,6 @@
         <!-- Main Content -->
         <main class="main-content">
             
-            <!-- Hidden SEO Section for Search Engines -->
-            <section style="display:none">
-                <h2>Welcome to the HaleySchool Galaxy Entertainment Hub</h2>
-                <p>HaleySchool is more than just a gaming site. We are a social entertainment platform dedicated to providing a safe, fast, and interactive environment for users worldwide. Our platform features hand-picked interactive content across various categories, integrated with a real-time community chat system. Whether you're looking for social interaction or a quick break, HaleySchool Galaxy is your premium destination for online entertainment.</p>
-            </section>
-            
             <div class="tags-wrapper">
                 <div class="tags-header">
                     <div class="scroll-indicator"><i class="fa-solid fa-angles-right"></i> Scroll for more</div>
@@ -262,6 +273,12 @@
                 </div>
             </section>
 
+            <!-- Đoạn giới thiệu hiển thị công khai (trước đây bị ẩn bằng display:none, Google có thể coi là nội dung ẩn) -->
+            <section class="seo-about">
+                <h2>Welcome to the HaleySchool Galaxy Entertainment Hub</h2>
+                <p>HaleySchool is more than just a gaming site. We are a social entertainment platform dedicated to providing a safe, fast, and interactive environment for users worldwide. Our platform features hand-picked interactive content across various categories, integrated with a real-time community chat system. Whether you're looking for social interaction or a quick break, HaleySchool Galaxy is your premium destination for online entertainment.</p>
+            </section>
+
         </main>
     </div>
 
@@ -278,12 +295,6 @@
                     <p class="footer-desc">
                         HaleySchool Galaxy is a premium community platform dedicated to high-quality interactive entertainment. We connect players through shared experiences, safe environments, and real-time social tools.
                     </p>
-                    <div class="social-links">
-                        <a href="#" class="social-icon"><i class="fa-brands fa-facebook"></i></a>
-                        <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
-                        <a href="#" class="social-icon"><i class="fa-brands fa-discord"></i></a>
-                        <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
-                    </div>
                 </div>
 
                 <!-- Column 2 -->
@@ -302,10 +313,10 @@
                 <div class="footer-col">
                     <h4 class="footer-title">Top Categories</h4>
                     <ul class="footer-links">
-                        <li><a href="#" data-tag="combat">Action Games</a></li>
-                        <li><a href="#" data-tag="racing">Racing Games</a></li>
+                        <li><a href="#" data-tag="action-and-combat">Action Games</a></li>
+                        <li><a href="#" data-tag="car-and-racing">Racing Games</a></li>
                         <li><a href="#" data-tag="sports">Sports Arena</a></li>
-                        <li><a href="#" data-tag="puzzle">Puzzle Games</a></li>
+                        <li><a href="#" data-tag="puzzle-and-board">Puzzle Games</a></li>
                         <li><a href="#" data-tag="shooting">Shooting</a></li>
                     </ul>
                 </div>

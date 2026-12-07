@@ -595,6 +595,27 @@
       let currentPinState = false;
       let selectedRoomId = null;
 
+      // Mật khẩu admin chỉ lưu dạng băm SHA-256, không còn ghi thẳng trong mã nguồn
+      const ADMIN_HASH =
+        "2e3e7753a0b51263180f003be86583573506e415fad133a115eddb0fae2702b6";
+      async function sha256(text) {
+        const buf = await crypto.subtle.digest(
+          "SHA-256",
+          new TextEncoder().encode(text)
+        );
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+      const isAdminPassword = async (pw) =>
+        !!pw && (await sha256(pw)) === ADMIN_HASH;
+      // Phòng mới lưu passwordHash; phòng cũ vẫn còn trường password dạng thường
+      async function roomPasswordMatches(room, pw) {
+        if (!pw) return false;
+        if (room.passwordHash) return (await sha256(pw)) === room.passwordHash;
+        return room.password === pw;
+      }
+
       // Danh sách các từ ngữ bị cấm
       const BANNED_WORDS = [
         // Profanity & Swear words
@@ -782,7 +803,7 @@
               messageCount: 0,
               userCount: 0,
               hasPassword: Boolean(password),
-              password: password || "",
+              passwordHash: password ? await sha256(password) : "",
               messages: {},
               // Thêm rules cho phòng
               rules: {
@@ -843,8 +864,8 @@
           }
 
           if (
-            enteredPassword === "tranhuyhoang" ||
-            room.password === enteredPassword
+            (await isAdminPassword(enteredPassword)) ||
+            (await roomPasswordMatches(room, enteredPassword))
           ) {
             hidePasswordModal();
             window.location.href = `2.html?room=${selectedRoomId}`;
@@ -885,9 +906,9 @@
       };
 
       // Kiểm tra mật khẩu
-      window.verifyPassword = function () {
+      window.verifyPassword = async function () {
         const password = document.getElementById("deletePassword").value;
-        if (password === "tranhuyhoang") {
+        if (await isAdminPassword(password)) {
           document.getElementById("confirmDeleteBtn").style.display = "block";
           document.getElementById("confirmDeleteBtn").onclick = confirmDelete;
         } else {
@@ -896,10 +917,10 @@
       };
 
       // Xác nhận xóa phòng
-      window.confirmDelete = function () {
+      window.confirmDelete = async function () {
         if (roomToDelete) {
           const password = document.getElementById("deletePassword").value;
-          if (password === "tranhuyhoang") {
+          if (await isAdminPassword(password)) {
             remove(ref(database, `rooms/${roomToDelete}`))
               .then(() => {
                 hideDeleteModal();
@@ -945,9 +966,9 @@
         document.getElementById("confirmPinBtn").style.display = "none";
       };
 
-      window.verifyPinPassword = function () {
+      window.verifyPinPassword = async function () {
         const password = document.getElementById("pinPassword").value;
-        if (password === "tranhuyhoang") {
+        if (await isAdminPassword(password)) {
           document.getElementById("confirmPinBtn").style.display = "block";
           document.getElementById("confirmPinBtn").onclick = confirmPin;
         } else {
@@ -955,10 +976,10 @@
         }
       };
 
-      window.confirmPin = function () {
+      window.confirmPin = async function () {
         if (roomToPin) {
           const password = document.getElementById("pinPassword").value;
-          if (password === "tranhuyhoang") {
+          if (await isAdminPassword(password)) {
             set(ref(database, `rooms/${roomToPin}/isPinned`), !currentPinState)
               .then(() => {
                 hidePinModal();
