@@ -182,10 +182,25 @@ for g in games:
    <h1>{E(g['title'])}</h1>
    <p>{E(t['desc'])}</p>
    <div class="meta"><span>⏱ Quick rounds</span><span>📱 Works on phones</span><span>🆓 Free</span></div>
+   <p class="desk-only" style="margin-top:20px"><button class="btn" type="button" data-play>▶ Play now</button></p>
   </div>
-  <div class="frame"><iframe src="play.html" title="{E(g['title'])}" allow="autoplay" loading="eager"></iframe></div>
+  <div class="player">
+   <div class="frame" id="frame"><iframe id="game" src="play.html" title="{E(g['title'])}" allow="autoplay; fullscreen" allowfullscreen loading="eager"></iframe>
+    <button class="fs-exit" id="fsExit" type="button">✕ Exit full screen</button></div>
+   <div class="controls"><button class="btn" type="button" data-play>▶ Play</button><button class="btn ghost" type="button" id="fsBtn">⛶ Full screen</button></div>
+  </div>
  </div>
 </section>
+<script>
+{{const fr=document.getElementById("frame"),gm=document.getElementById("game");
+const start=()=>{{try{{const b=gm.contentDocument.getElementById("startBtn");const t=gm.contentDocument.getElementById("title");if(b&&t&&!t.classList.contains("hide"))b.click()}}catch(e){{}}gm.focus()}};
+document.querySelectorAll("[data-play]").forEach(b=>b.addEventListener("click",()=>{{fr.scrollIntoView({{behavior:"smooth",block:"center"}});start()}}));
+const exitFs=()=>{{fr.classList.remove("fs");document.body.classList.remove("fs-on");if(document.fullscreenElement)document.exitFullscreen().catch(()=>{{}})}};
+document.getElementById("fsBtn").addEventListener("click",()=>{{fr.classList.add("fs");document.body.classList.add("fs-on");if(fr.requestFullscreen)fr.requestFullscreen().catch(()=>{{}});gm.focus()}});
+document.getElementById("fsExit").addEventListener("click",exitFs);
+document.addEventListener("fullscreenchange",()=>{{if(!document.fullscreenElement&&fr.classList.contains("fs"))exitFs()}});
+document.addEventListener("keydown",e=>{{if(e.key==="Escape"&&fr.classList.contains("fs"))exitFs()}});}}
+</script>
 <section class="paper band"><div class="wrap prose">{t['body']}
 <h2>Search tags</h2><div class="kw">{kws}</div>
 <p><a class="btn" href="/#trending">More silly games</a></p>
