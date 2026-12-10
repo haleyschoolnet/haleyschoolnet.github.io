@@ -182,9 +182,8 @@ for g in games:
    <h1>{E(g['title'])}</h1>
    <p>{E(t['desc'])}</p>
    <div class="meta"><span>⏱ Quick rounds</span><span>📱 Works on phones</span><span>🆓 Free</span></div>
-   <p style="margin-top:18px"><a class="btn ghost" href="play.html">⛶ Open full screen</a></p>
   </div>
-  <div class="frame"><iframe src="play.html" title="{E(g['title'])}" allow="autoplay; fullscreen" loading="eager"></iframe></div>
+  <div class="frame"><iframe src="play.html" title="{E(g['title'])}" allow="autoplay" loading="eager"></iframe></div>
  </div>
 </section>
 <section class="paper band"><div class="wrap prose">{t['body']}
