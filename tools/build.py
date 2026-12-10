@@ -7,7 +7,7 @@ GA = "G-B13G80S09J"
 games = json.load(open("data/games.json"))
 E = html.escape
 
-def head(title, desc, path, image="/assets/img/haley-happy.svg", extra=""):
+def head(title, desc, path, image="/logo.png", extra="", icon="/assets/img/haley-happy.svg"):
     url = SITE + path
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -24,10 +24,10 @@ def head(title, desc, path, image="/assets/img/haley-happy.svg", extra=""):
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/logo.png">
+<meta property="og:image" content="{SITE}{image}">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#2b2233">
-<link rel="icon" href="/assets/img/haley-happy.svg" type="image/svg+xml">
+<link rel="icon" href="{icon}" type="image/svg+xml">
 <link rel="icon" href="/logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -169,8 +169,8 @@ GAME_TEXT = {
 for g in games:
     t = GAME_TEXT[g["slug"]]
     kws = "".join(f'<a href="/?q={E(k.replace(" ","+"))}">{E(k)}</a>' for k in g["keywords"][:8])
-    p = head(t["title"], t["desc"], g["url"], extra=ld({"@context":"https://schema.org","@type":"VideoGame","name":g["title"],
-        "url":SITE+g["url"],"description":t["desc"],"genre":["Sports","Arcade","Casual"],"gamePlatform":"Web browser",
+    p = head(t["title"], t["desc"], g["url"], image=g.get("share","/logo.png"), icon=g.get("logo","/assets/img/haley-happy.svg"), extra=ld({"@context":"https://schema.org","@type":"VideoGame","name":g["title"],
+        "url":SITE+g["url"],"description":t["desc"],"image":SITE+g.get("share","/logo.png"),"genre":["Sports","Arcade","Casual"],"gamePlatform":"Web browser",
         "applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":True,
         "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Haley School"}}))
     p += f"""
@@ -179,7 +179,7 @@ for g in games:
   <div>
    <p class="crumb" style="color:#e4dcff"><a href="/" style="color:#fff">Home</a> › Games</p>
    <span class="tag"><span class="dot"></span>🔥 {E(g['trend'])}</span>
-   <h1>{E(g['title'])}</h1>
+   <div class="gtitle"><img src="{E(g.get('logo',g['img']))}" alt="" width="96" height="96"><h1>{E(g['title'])}</h1></div>
    <p>{E(t['desc'])}</p>
    <div class="meta"><span>⏱ Quick rounds</span><span>📱 Works on phones</span><span>🆓 Free</span></div>
    <p class="desk-only" style="margin-top:20px"><button class="btn" type="button" data-play>▶ Play now</button></p>

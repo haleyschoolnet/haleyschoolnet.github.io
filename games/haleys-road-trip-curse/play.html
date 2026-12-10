@@ -8,7 +8,12 @@
 <style>
   html,body{margin:0;height:100%;background:#1d1630;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif}
   #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-  #stage{position:relative}
+  #stage{position:relative;container-type:size}
+  #title{gap:2.5cqh;background:rgba(29,22,48,.72)}
+  #title .logo{width:min(70cqw,300px);height:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
+  #title .tagline{margin:0;text-wrap:balance;font-size:clamp(15px,5cqw,22px);font-weight:900}
+  #title .btn{margin:0;font-size:clamp(18px,6.5cqw,28px);padding:.5em 1.6em}
+  #title .hint{margin:0;font-size:clamp(12px,3.8cqw,16px);opacity:.8}
   canvas{display:block;width:100%;height:100%;border-radius:14px;touch-action:none}
   .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;background:rgba(29,22,48,.82);color:#fff;border-radius:14px}
   .hide{display:none!important}
@@ -31,13 +36,10 @@
   <button id="mute" aria-label="Sound on or off">🔊</button>
 
   <div id="title" class="ov">
-    <img class="hero" src="img/bored.svg" alt="Haley">
-    <h1>HALEY'S<br>ROAD TRIP<br>CURSE</h1>
-    <p style="font-size:20px"><b>Gold &amp; blue team: 0-6 on the road.</b> 😬</p>
-    <p>Down by 1, zero seconds left. Haley takes the last shot. Every shot is perfect... but the away curse always finds a way.</p>
-    <p><b>Swipe up to shoot. Win ONE road game.</b></p>
-    <button class="btn" id="startBtn">PLAY</button>
-    <p class="small" style="margin-top:14px">Free at <span class="cta">haleyschool.net</span></p>
+    <img class="logo" src="img/logo.svg" alt="Haley's Road Trip Curse">
+    <p class="tagline">She never misses. The curse does.</p>
+    <button class="btn" id="startBtn">▶ PLAY</button>
+    <p class="hint">Swipe up to shoot</p>
   </div>
 
   <div id="endOv" class="ov hide" style="background:linear-gradient(rgba(29,22,48,0) 0%,rgba(29,22,48,0) 50%,rgba(29,22,48,.9) 60%);justify-content:flex-end;padding-bottom:22px">
