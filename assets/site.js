@@ -5,7 +5,7 @@ const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").re
 let games=[];
 try{games=await (await fetch("/data/games.json")).json()}catch(e){}
 const card=g=>`<a class="card" href="${esc(g.url)}" style="text-decoration:none">
- <div class="thumb${g.logo?" has-logo":""}" style="background:${esc(g.bg)}">${g.logo?`<img class="glogo" src="${esc(g.logo)}" alt="${esc(g.title)}" loading="lazy">`:`<span class="t">${esc(g.title)}</span><img src="${esc(g.img)}" alt="" loading="lazy">`}<span class="stamp live">Play now</span></div>
+ <div class="thumb${g.cover?" has-cover":""}" style="background:${esc(g.bg)}">${g.cover?`<img class="cover" src="${esc(g.cover)}" alt="${esc(g.title)}" loading="lazy">`:`<span class="t">${esc(g.title)}</span><img src="${esc(g.img)}" alt="" loading="lazy">`}<span class="stamp live">Play now</span></div>
  <div class="body"><span class="trend">🔥 ${esc(g.trend)}</span><p>${esc(g.desc)}</p><div class="heat" title="Trend heat ${g.heat}%"><i style="width:${g.heat}%"></i></div></div></a>`;
 const score=(g,q)=>{
  if(!q)return 1;

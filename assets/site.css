@@ -163,3 +163,4 @@ body.fs-on{overflow:hidden}
 .thumb.has-logo{place-items:center}.thumb .glogo{width:62%;margin:0;filter:drop-shadow(0 6px 0 #0004)}
 .gtitle{display:flex;align-items:center;gap:16px;margin:14px 0 12px}.gtitle img{width:96px;height:96px;flex:none;filter:drop-shadow(0 5px 0 #0003)}.gtitle h1{margin:0}
 @media(max-width:600px){.gtitle img{width:72px;height:72px}}
+.thumb.has-cover{display:block}.thumb .cover{width:100%;height:100%;object-fit:cover;margin:0}.thumb.has-cover .stamp{top:10px;bottom:auto}
