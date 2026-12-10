@@ -1,355 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B13G80S09J"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-B13G80S09J');
-    </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=1400">
-    <title>HaleySchool Galaxy | Premium Community Entertainment Platform</title>
-    <meta name="description" content="Welcome to HaleySchool Galaxy - The ultimate community-driven entertainment platform. Discover a hand-curated collection of interactive mini-games, connect with global players via live chat, and experience a safe, high-speed gaming universe.">
-    <meta name="keywords" content="haley galaxy, social gaming, community entertainment, interactive platform, mini games, browser entertainment, safe gaming hub">
-    <meta name="author" content="HaleySchool">
-    
-    <!-- Open Graph / Social Media -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="HaleySchool Galaxy | Premium Community Entertainment Platform">
-    <meta property="og:description" content="The ultimate community-driven entertainment platform. Play, chat, and connect in the Galaxy.">
-    <meta property="og:image" content="https://haleyschool.net/logo.png">
-    <meta property="og:url" content="https://haleyschool.net/">
-    <meta property="og:site_name" content="HaleySchool Galaxy">
-    <meta name="twitter:card" content="summary">
-    <link rel="canonical" href="https://haleyschool.net/">
-
-    <!-- Schema.org for Google -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "HaleySchool Galaxy",
-      "description": "HaleySchool Galaxy is a premium social entertainment platform featuring curated interactive experiences and a global community chat system.",
-      "applicationCategory": "EntertainmentApplication",
-      "operatingSystem": "Web browser",
-      "author": {
-        "@type": "Organization",
-        "name": "HaleySchool"
-      }
-    }
-    </script>
-
-    <!-- Đặt theme trước khi vẽ trang để không bị nháy sáng/tối -->
-    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "dark");</script>
-
-    <link rel="icon" type="image/png" href="logo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <!-- Bắt đầu tải danh sách game ngay, song song với CSS/JS -->
-    <link rel="preload" href="games.json" as="fetch" crossorigin>
-    <link rel="stylesheet" href="style.css">
-    <!-- Font Awesome & font chữ không chặn việc hiển thị trang -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
-    <noscript>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap">
-    </noscript>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B13G80S09J"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-B13G80S09J');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haley School: free silly games about today&#x27;s trends</title>
+<meta name="description" content="Quick, funny, free browser games starring Haley, the laziest gamer at Haley School. A new game every time America&#x27;s news goes wild. Works on phones, no download.">
+<link rel="canonical" href="https://haleyschool.net/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haley School">
+<meta property="og:title" content="Haley School: free silly games about today&#x27;s trends">
+<meta property="og:description" content="Quick, funny, free browser games starring Haley, the laziest gamer at Haley School. A new game every time America&#x27;s news goes wild. Works on phones, no download.">
+<meta property="og:url" content="https://haleyschool.net/">
+<meta property="og:image" content="https://haleyschool.net/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2b2233">
+<link rel="icon" href="/assets/img/haley-happy.svg" type="image/svg+xml">
+<link rel="icon" href="/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Haley School", "url": "https://haleyschool.net/", "potentialAction": {"@type": "SearchAction", "target": "https://haleyschool.net/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
 </head>
 <body>
-    <!-- Initial Loading Screen -->
-    <div id="loading-screen" style="position:fixed; inset:0; background:#0b0e14; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; transition: opacity 0.5s ease;">
-        <img src="logo.png" alt="HaleySchool Galaxy" style="width:100px; height:100px; border-radius:50%; animation: pulse-galaxy 1.5s infinite ease-in-out;">
-        <div style="margin-top:20px; color:#4a6ee0; font-weight:800; font-size:1.2rem; letter-spacing:4px; text-transform:uppercase;">Haley Galaxy</div>
-        <div style="width:150px; height:3px; background:rgba(74, 110, 224, 0.2); border-radius:10px; margin-top:15px; overflow:hidden;">
-            <div style="width:50%; height:100%; background:#4a6ee0; border-radius:10px; animation: loading-bar 1.5s infinite ease-in-out;"></div>
-        </div>
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="/"><img src="/assets/img/haley-happy.svg" alt="">Haley <b>School</b></a>
+  <nav class="nav" aria-label="Main"><a href="/#trending">Games</a><a href="/articles/">Articles</a><a href="/#gang">The gang</a></nav>
+  <form class="search" id="searchForm" action="/" method="get" role="search">
+   <input id="q" name="q" type="search" placeholder="Find a game… try “warriors fail”" aria-label="Find a game" autocomplete="off">
+   <button type="submit" aria-label="Search">🔍</button>
+  </form>
+ </div>
+</header>
+
+<section class="paper band results" id="results" aria-live="polite">
+ <div class="wrap"><div class="head"><div><h2>Results</h2></div></div><div class="grid"></div></div>
+</section>
+<section class="hero band" id="top">
+ <div class="wrap">
+  <div>
+   <span class="tag"><span class="dot"></span>Today's trend game</span>
+   <h1>Haley&#x27;s Road Trip Curse</h1>
+   <p>Everyone's talking about the team that just can't win away from home. Haley joined them. She never misses… until the curse kicks in. Can you break it?</p>
+   <a class="btn" href="/games/haleys-road-trip-curse/">▶ Play now</a>
+   <div class="meta"><span>⏱ Quick rounds</span><span>📱 Works on phones</span><span>🆓 Free, no download</span></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+   <div class="court"></div>
+   <div class="score">AWAY CURSE<span>ACTIVE</span></div>
+   <img class="haley" src="/games/haleys-road-trip-curse/img/shock.svg" alt="">
+   <div class="bubble">Not my fault!</div>
+  </div>
+ </div>
+</section>
+
+
+<section class="paper band" id="trending">
+ <div class="wrap">
+  <div class="head">
+   <div><h2>Trending now</h2><p>Quick, silly games about whatever America is googling today.</p></div>
+   <div class="chips" role="group" aria-label="Filter games" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="gang band" id="gang">
+ <div class="wrap">
+  <div class="meet">
+   <div class="mood">
+    <img id="moodImg" src="/assets/img/haley-happy.svg" alt="Haley, happy, antenna hair standing straight up">
+    <q id="moodQ">Too easy.</q>
+    <div class="moods" role="group" aria-label="Haley's mood" id="moods"></div>
+   </div>
+   <div>
+    <h2>Meet Haley</h2>
+    <p>Haley is the worst student at Haley School and the best gamer in it. She'd rather beat a boss level than do homework, and her antenna hair always tells you how the game is going. When she loses? It's never her fault.</p>
+    <div class="facts">
+     <div><b>Favourite subject</b>Recess</div>
+     <div><b>Superpower</b>Speed-running homework excuses</div>
+     <div><b>Catchphrase</b>"Not my fault!"</div>
     </div>
-    
-    <style>
-    @keyframes pulse-galaxy {
-        0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 20px rgba(74, 110, 224, 0.4); }
-        50% { transform: scale(1.05); opacity: 0.8; box-shadow: 0 0 40px rgba(74, 110, 224, 0.6); }
-    }
-    @keyframes loading-bar {
-        0% { transform: translateX(-100%); }
-        100% { transform: translateX(200%); }
-    }
-    </style>
+   </div>
+  </div>
+  <div class="cast">
+   <div class="who"><img src="/assets/img/cat.svg" alt="" loading="lazy"><h3>Principal the cat</h3><p>Fat, grumpy, wears a tie. Ruins every game on purpose.</p></div>
+   <div class="who"><img src="/assets/img/principal.svg" alt="" loading="lazy"><h3>Mr. Baldwin</h3><p>The strict headmaster. Has never smiled. Confiscates controllers.</p></div>
+   <div class="who"><img src="/assets/img/penny.svg" alt="" loading="lazy"><h3>Penny</h3><p>Haley's best friend. Straight A's. Secretly better at games.</p></div>
+   <div class="who"><img src="/assets/img/chad.svg" alt="" loading="lazy"><h3>Chad</h3><p>Has the newest phone. Brags. Loses to Haley every time.</p></div>
+  </div>
+ </div>
+</section>
+<script>
+{const moods=[["Winning","haley-happy","Too easy.","antenna hair standing straight up"],["Homework","haley-annoyed","Five more minutes…","antenna hair in a grumpy curl"],["Losing","haley-angry","Not my fault!","antenna hair on fire"],["Boss level","haley-focus","Focus mode.","swim goggles pulled down"]];
+const mb=document.getElementById("moods"),mi=document.getElementById("moodImg"),mq=document.getElementById("moodQ");let m=0;
+const draw=()=>{mb.innerHTML=moods.map((x,i)=>`<button class="chip" aria-pressed="${i===m}" data-m="${i}">${x[0]}</button>`).join("")};
+mb.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;m=+b.dataset.m;const x=moods[m];mi.src="/assets/img/"+x[1]+".svg";mi.alt="Haley, "+x[3];mq.textContent=x[2];mi.classList.add("pop");setTimeout(()=>mi.classList.remove("pop"),250);draw()});draw();}
+</script>
 
-    <!-- Game Playing Modal -->
-    <div id="game-modal" class="game-modal">
-        <div class="modal-overlay"></div>
-        <div class="modal-content">
-            <div class="modal-header">
-                <span id="modal-game-title">Game Title</span>
-                <div class="modal-controls">
-                    <button id="minimize-btn" title="Minimize"><i class="fa-solid fa-minus"></i></button>
-                    <button id="fullscreen-btn" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
-                    <button id="close-modal-btn" title="Close"><i class="fa-solid fa-xmark"></i></button>
-                </div>
-            </div>
-            <div class="iframe-container"></div>
-        </div>
-    </div>
-
-    <!-- Header / Navbar -->
-    <header class="navbar">
-        <div class="nav-container">
-            <h1 class="logo">
-                <img src="logo.png" alt="HaleySchool Galaxy Logo" class="logo-img">
-                <span>HaleySchool</span>
-            </h1>
-            
-            <div class="search-wrapper">
-                <div class="search-bar">
-                    <input type="text" placeholder="Search for games...">
-                    <button><i class="fa-solid fa-magnifying-glass"></i></button>
-                    <div class="search-suggestions">
-                        <!-- Dynamic -->
-                    </div>
-                </div>
-            </div>
-
-            <div class="nav-links">
-                <button id="theme-toggle" class="theme-btn" title="Toggle Mode">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-                <a href="#" id="open-chat-btn" title="Chat with everyone"><i class="fa-solid fa-comments"></i></a>
-                <div class="notification-wrapper">
-                    <a href="#" id="notification-btn" title="New Games Update">
-                        <i class="fa-solid fa-bell"></i>
-                        <span id="notification-badge" class="badge-dot"></span>
-                    </a>
-                    <div id="notification-dropdown" class="notification-dropdown">
-                        <div class="notif-header">Latest Updates</div>
-                        <div id="notif-list" class="notif-list">
-                            <!-- New games will appear here -->
-                        </div>
-                    </div>
-                </div>
-                <a href="#" class="profile-nav">
-                    <img id="profile-avatar" src="logo.png" class="avatar-img" alt="Profile">
-                    <span>Profile</span>
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <!-- Layout Container -->
-    <div class="layout-wrapper">
-        
-        <!-- Sidebar Navigation -->
-        <aside class="sidebar">
-            <div class="sidebar-menu">
-                <h4 class="menu-title">Browse</h4>
-                <a href="#" class="menu-item active" data-filter="all"><i class="fa-solid fa-house"></i> Home</a>
-                <a href="#" class="menu-item" data-filter="trending"><i class="fa-solid fa-fire-flame-curved"></i> Trending</a>
-                <a href="#" class="menu-item" data-filter="blog"><i class="fa-solid fa-newspaper"></i> Game News</a>
-                <a href="#" class="menu-item" id="random-game-btn"><i class="fa-solid fa-dice"></i> Random Play</a>
-
-                <h4 class="menu-title mt-4">Top Categories</h4>
-                <div id="dynamic-grid-menu" class="grid-menu">
-                    <a href="#" class="grid-item" data-tag="action-and-combat">
-                        <div class="icon-box" style="background:#ff5252"><i class="fa-solid fa-gun"></i></div>
-                        <span>Action</span>
-                    </a>
-                    <a href="#" class="grid-item" data-tag="sports">
-                        <div class="icon-box" style="background:#448aff"><i class="fa-solid fa-futbol"></i></div>
-                        <span>Sports</span>
-                    </a>
-                    <a href="#" class="grid-item" data-tag="car-and-racing">
-                        <div class="icon-box" style="background:#ffb300"><i class="fa-solid fa-car"></i></div>
-                        <span>Racing</span>
-                    </a>
-                    <a href="#" class="grid-item" data-tag="multiplayer">
-                        <div class="icon-box" style="background:#69f0ae"><i class="fa-solid fa-user-group"></i></div>
-                        <span>2 Player</span>
-                    </a>
-                    <a href="#" class="grid-item" data-tag="platformer-and-adventure">
-                        <div class="icon-box" style="background:#e040fb"><i class="fa-solid fa-map"></i></div>
-                        <span>Adventure</span>
-                    </a>
-                    <a href="#" class="grid-item" data-tag="puzzle-and-board">
-                        <div class="icon-box" style="background:#00bcd4"><i class="fa-solid fa-puzzle-piece"></i></div>
-                        <span>Puzzle</span>
-                    </a>
-                    <a href="#" class="grid-item" data-tag="shooting">
-                        <div class="icon-box" style="background:#f44336"><i class="fa-solid fa-crosshairs"></i></div>
-                        <span>Shooting</span>
-                    </a>
-                    <a href="#" class="grid-item" data-tag="simulation-and-clicker">
-                        <div class="icon-box" style="background:#8bc34a"><i class="fa-solid fa-mouse-pointer"></i></div>
-                        <span>Clicker</span>
-                    </a>
-                    <a href="#" class="grid-item" data-tag="runner-and-arcade">
-                        <div class="icon-box" style="background:#ff6e40"><i class="fa-solid fa-ghost"></i></div>
-                        <span>Arcade</span>
-                    </a>
-                    <a href="#" class="grid-item" data-tag="horror-and-survival">
-                        <div class="icon-box" style="background:#37474f"><i class="fa-solid fa-skull"></i></div>
-                        <span>Horror</span>
-                    </a>
-                </div>
-
-                <h4 class="menu-title mt-4">Game Series</h4>
-                <div class="series-list">
-                    <a href="#" class="menu-item" data-tag="fnaf">FNAF Series</a>
-                    <a href="#" class="menu-item" data-tag="mario">Mario Games</a>
-                    <a href="#" class="menu-item" data-tag="papas">Papa's Series</a>
-                    <a href="#" class="menu-item" data-tag="fireboy">Fireboy & Watergirl</a>
-                    <a href="#" class="menu-item" data-tag="snail">Snail Bob</a>
-                    <a href="#" class="menu-item" data-tag="vex">Vex Games</a>
-                    <a href="#" class="menu-item" data-tag="minecraft">Minecraft Style</a>
-                    <a href="#" class="menu-item" data-tag="bloons">Bloons TD</a>
-                    <a href="#" class="menu-item" data-tag="badicecream">Bad Ice Cream</a>
-                </div>
-            </div>
-        </aside>
-
-        <!-- Main Content -->
-        <main class="main-content">
-            
-            <div class="tags-wrapper">
-                <div class="tags-header">
-                    <div class="scroll-indicator"><i class="fa-solid fa-angles-right"></i> Scroll for more</div>
-                </div>
-                <div id="quick-tags-container" class="quick-tags">
-                    <!-- Dynamic -->
-                </div>
-            </div>
-
-
-            <section class="game-section" id="section-trollgames">
-                <div class="section-header">
-                    <h2><i class="fa-solid fa-face-grin-squint-tears" style="color:#fbbf24"></i> Troll Games</h2>
-                </div>
-                <div id="trollgames-grid-container" class="game-grid dense-grid"></div>
-            </section>
-
-            <section class="game-section" id="section-trending">
-                <div class="section-header">
-                    <h2 id="section-title-trending"><i class="fa-solid fa-bolt" style="color:#ff5252"></i> Trending Games</h2>
-                </div>
-                <div id="dense-grid-container" class="game-grid dense-grid"></div>
-            </section>
-
-            <section class="game-section" id="section-two-player">
-                <div class="section-header">
-                    <h2><i class="fa-solid fa-user-friends" style="color:#00e676"></i> Multiplayer Duel</h2>
-                </div>
-                <div id="two-player-grid-container" class="game-grid duel-grid"></div>
-            </section>
-
-             <section class="game-section" id="section-sports">
-                <div class="section-header">
-                    <h2><i class="fa-solid fa-futbol" style="color:#2196f3"></i> Sports Arena</h2>
-                </div>
-                <div id="sports-grid-container" class="game-grid dense-grid"></div>
-            </section>
-
-            <!-- Blog List Section -->
-            <section class="game-section" id="section-blog" style="display:none">
-                <div class="section-header">
-                    <h2><i class="fa-solid fa-newspaper" style="color:var(--primary)"></i> Game News & Updates</h2>
-                </div>
-                <div id="blog-container" class="blog-grid">
-                    <!-- Dynamic -->
-                </div>
-            </section>
-
-            <!-- Article Reader Section -->
-            <section class="game-section" id="section-article" style="display:none">
-                <div class="article-nav" style="margin-bottom:30px">
-                    <button id="back-to-blog" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to News</button>
-                </div>
-                <div id="article-content" class="article-page">
-                    <!-- Dynamic -->
-                </div>
-            </section>
-
-            <!-- Đoạn giới thiệu hiển thị công khai (trước đây bị ẩn bằng display:none, Google có thể coi là nội dung ẩn) -->
-            <section class="seo-about">
-                <h2>Welcome to the HaleySchool Galaxy Entertainment Hub</h2>
-                <p>HaleySchool is more than just a gaming site. We are a social entertainment platform dedicated to providing a safe, fast, and interactive environment for users worldwide. Our platform features hand-picked interactive content across various categories, integrated with a real-time community chat system. Whether you're looking for social interaction or a quick break, HaleySchool Galaxy is your premium destination for online entertainment.</p>
-            </section>
-
-        </main>
-    </div>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-container">
-            <div class="footer-grid">
-                <!-- Branding Col -->
-                <div class="footer-col branding-col">
-                    <div class="footer-logo">
-                        <i class="fa-solid fa-rocket" style="color:var(--primary); transform: rotate(-45deg);"></i>
-                        <span>HaleySchool</span>
-                    </div>
-                    <p class="footer-desc">
-                        HaleySchool Galaxy is a premium community platform dedicated to high-quality interactive entertainment. We connect players through shared experiences, safe environments, and real-time social tools.
-                    </p>
-                </div>
-
-                <!-- Column 2 -->
-                <div class="footer-col">
-                    <h4 class="footer-title">Explore</h4>
-                    <ul class="footer-links">
-                        <li><a href="#" data-filter="all">Home</a></li>
-                        <li><a href="#" data-filter="trending">Trending Now</a></li>
-                        <li><a href="#" id="random-play-footer">Random Game</a></li>
-                        <li><a href="#" data-tag="trollgames">Galaxy Favorites</a></li>
-                        <li><a href="#" data-filter="blog">New Releases</a></li>
-                    </ul>
-                </div>
-
-                <!-- Column 3 -->
-                <div class="footer-col">
-                    <h4 class="footer-title">Top Categories</h4>
-                    <ul class="footer-links">
-                        <li><a href="#" data-tag="action-and-combat">Action Games</a></li>
-                        <li><a href="#" data-tag="car-and-racing">Racing Games</a></li>
-                        <li><a href="#" data-tag="sports">Sports Arena</a></li>
-                        <li><a href="#" data-tag="puzzle-and-board">Puzzle Games</a></li>
-                        <li><a href="#" data-tag="shooting">Shooting</a></li>
-                    </ul>
-                </div>
-
-                <!-- Column 4 -->
-                <div class="footer-col">
-                    <h4 class="footer-title">Support & Legal</h4>
-                    <ul class="footer-links">
-                        <li><a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact Us</a></li>
-                        <li><a href="privacy.html"><i class="fa-solid fa-shield-halved"></i> Privacy Policy</a></li>
-                        <li><a href="terms.html"><i class="fa-solid fa-file-contract"></i> Terms of Service</a></li>
-                        <li><a href="cookie.html"><i class="fa-solid fa-cookie-bite"></i> Cookie Policy</a></li>
-                        <li><a href="dmca.html"><i class="fa-solid fa-circle-exclamation"></i> DMCA</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-divider"></div>
-
-            <div class="footer-bottom">
-                <div class="copyright">
-                    &copy; 2026 HaleySchool Game Galaxy. All rights reserved.
-                </div>
-                <div class="footer-meta">
-                    Designed for Speed & Fun. Join the Galaxy.
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script src="Chat/notification.js"></script>
-    <script src="app.js"></script>
-    <!-- Game Taskbar (Minimized Tray) -->
-    <div id="game-tray" class="game-tray"></div>
+<footer class="band">
+ <div class="wrap">
+  <a class="logo" href="/"><img src="/assets/img/haley-happy.svg" alt="">Haley <b>School</b></a>
+  <nav aria-label="Footer"><a href="/#gang">About</a><a href="/articles/">Articles</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/cookie.html">Cookies</a><a href="/dmca.html">DMCA</a></nav>
+  <small>© 2026 Haley School. Original games. Cartoon characters only. Not affiliated with any team or league.</small>
+ </div>
+</footer>
+<script src="/assets/site.js"></script>
 </body>
 </html>
