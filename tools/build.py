@@ -51,7 +51,7 @@ FOOT = """
 <footer class="band">
  <div class="wrap">
   <a class="logo" href="/"><img src="/assets/img/haley-happy.svg" alt="">Haley <b>School</b></a>
-  <nav aria-label="Footer"><a href="/#gang">About</a><a href="/articles/">Articles</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/cookie.html">Cookies</a><a href="/dmca.html">DMCA</a></nav>
+  <nav aria-label="Footer"><a href="/about/">About</a><a href="/articles/">Articles</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/cookie.html">Cookies</a><a href="/dmca.html">DMCA</a></nav>
   <small>© 2026 Haley School. Original games. Cartoon characters only. Not affiliated with any team or league.</small>
  </div>
 </footer>
@@ -247,9 +247,112 @@ write("404.html", head("Page not found | Haley School", "This page skipped class
 <a class="btn" href="/">Back to games</a></div><div class="stage" aria-hidden="true"><img class="haley" src="/assets/img/haley-angry.svg" alt=""></div></div></section>
 """ + FOOT)
 
+
+# ---------- about + legal pages (footer) ----------
+EMAIL = "tranhuyhoang1426@gmail.com"
+LEGAL = [
+("about/index.html", "/about/", "About Haley School", "Haley School makes tiny, silly, free browser games about whatever America is talking about today, starring Haley, the laziest gamer at school.", f"""
+<p>Haley School is a small studio that makes <b>quick, silly, free browser games</b> about whatever America is googling today. When a team can't stop losing, a holiday goes sideways or the internet finds a new obsession, we turn it into a game you can play in under a minute, on your phone, with no download.</p>
+<h2>Who is Haley?</h2>
+<p>Haley is the worst student at Haley School and the best gamer in it. Her antenna hair shows how the game is going, and when she loses it is never her fault. She shares the school with Principal the cat, Mr. Baldwin, Penny and Chad.</p>
+<h2>What we promise</h2>
+<ul>
+ <li><b>Original games only.</b> Every game and character on this site is made by us.</li>
+ <li><b>Cartoon parody.</b> Our games joke about trends, but we never use real people's photos, team logos or official names in the games. We are not affiliated with any team, league or brand.</li>
+ <li><b>Family friendly.</b> No sign-up, no chat with strangers, no personal data needed to play.</li>
+ <li><b>Free.</b> The site is paid for by a few ads and by people sharing our short videos.</li>
+</ul>
+<h2>Say hi</h2>
+<p>Ideas for the next trend game, bugs or feedback: <a href="mailto:{EMAIL}">{EMAIL}</a>, or use our <a href="/contact.html">contact page</a>.</p>
+"""),
+("contact.html", "/contact.html", "Contact Haley School", "Questions, bug reports or an idea for the next trend game? Contact the Haley School team.", f"""
+<p>Found a bug, have an idea for the next trend game, or just want to tell Haley it was her fault? We read every message.</p>
+<h2>Email</h2>
+<p><a class="btn" href="mailto:{EMAIL}">✉ {EMAIL}</a></p>
+<p>We usually reply within 1 to 2 business days.</p>
+<h2>Helpful things to include</h2>
+<ul><li>The game name or page link.</li><li>Your phone or browser (for example iPhone Safari, Android Chrome).</li><li>What happened, and what you expected to happen.</li></ul>
+<p>For copyright notices please see our <a href="/dmca.html">DMCA page</a>.</p>
+"""),
+("privacy.html", "/privacy.html", "Privacy Policy | Haley School", "How Haley School handles information, cookies, analytics and ads.", f"""
+<p><i>Last updated: December 10, 2026</i></p>
+<p>Haley School (“we”, “us”) runs haleyschool.net. This policy explains what information is collected when you visit and how it is used.</p>
+<h2>1. No account needed</h2>
+<p>You can play every game without signing up. We do not ask for your name, email or any other personal details to play.</p>
+<h2>2. Information collected automatically</h2>
+<p>Like most websites, we collect general, non-identifying information such as browser type, device type, language, approximate country or city, pages visited and time spent on the site. We use this to see which games people enjoy and to fix problems.</p>
+<h2>3. Analytics</h2>
+<p>We use <b>Google Analytics</b> to understand how visitors use the site. Google Analytics uses cookies and similar technologies. You can learn more at <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow">How Google uses information from sites that use its services</a>, and you can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow">Google Analytics opt-out add-on</a>.</p>
+<h2>4. Advertising</h2>
+<p>We may show ads provided by third-party vendors, including <b>Google</b>. These vendors use cookies to serve ads based on your previous visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to this site and/or other sites on the Internet. You can opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" rel="nofollow">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" rel="nofollow">www.aboutads.info</a>.</p>
+<h2>5. Game data on your device</h2>
+<p>Some games save small settings, such as sound on or off or your best score, in your own browser (local storage). This data stays on your device and is not sent to us.</p>
+<h2>6. Children's privacy</h2>
+<p>Our games are made to be family friendly. We do not knowingly collect personal information from children under 13. If you believe a child has sent us personal information, contact us and we will delete it.</p>
+<h2>7. Changes</h2>
+<p>We may update this policy. The date at the top shows the latest version.</p>
+<h2>8. Contact</h2>
+<p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+"""),
+("terms.html", "/terms.html", "Terms of Use | Haley School", "The rules for using haleyschool.net and its games.", f"""
+<p><i>Last updated: December 10, 2026</i></p>
+<p>By using haleyschool.net you agree to these terms. If you do not agree, please do not use the site.</p>
+<h2>1. Free to play</h2>
+<p>You may play our games for free, for personal and non-commercial use.</p>
+<h2>2. Our content</h2>
+<p>All games, characters (including Haley, Principal the cat, Mr. Baldwin, Penny and Chad), artwork and text on this site are original works of Haley School. Please do not copy or re-host them without permission. Sharing links and making your own reaction videos of our games is welcome.</p>
+<h2>3. Parody and trends</h2>
+<p>Our games are cartoon parodies inspired by news and trends. Mentions of real teams, events or public topics are for commentary and fun only. We are not affiliated with, sponsored by or endorsed by any team, league, company or person mentioned.</p>
+<h2>4. No warranty</h2>
+<p>The site and games are provided “as is”. We do our best to keep them working but cannot promise they will always be available or free of bugs.</p>
+<h2>5. Limitation of liability</h2>
+<p>To the extent allowed by law, Haley School is not liable for any damages arising from the use of, or inability to use, this website.</p>
+<h2>6. Governing law</h2>
+<p>These terms are governed by the laws of Vietnam.</p>
+<h2>7. Contact</h2>
+<p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+"""),
+("cookie.html", "/cookie.html", "Cookie Policy | Haley School", "How haleyschool.net uses cookies and local storage.", """
+<p><i>Last updated: December 10, 2026</i></p>
+<h2>What are cookies?</h2>
+<p>Cookies are small files a website saves in your browser. Local storage is a similar way for a page to remember small settings on your device.</p>
+<h2>How we use them</h2>
+<ul>
+ <li><b>Game settings:</b> games may remember things like sound on or off or your best score, in your own browser.</li>
+ <li><b>Analytics:</b> Google Analytics cookies help us count visits and see which games people like.</li>
+ <li><b>Advertising:</b> if ads are shown, Google and other ad partners may use cookies to show and measure ads. See our <a href="/privacy.html">Privacy Policy</a> for how to opt out.</li>
+</ul>
+<h2>Managing cookies</h2>
+<p>You can block or delete cookies in your browser settings. The games will still work, but some settings may not be remembered.</p>
+"""),
+("dmca.html", "/dmca.html", "DMCA & Copyright | Haley School", "How to report a copyright concern to Haley School.", f"""
+<p>Haley School only publishes original games and artwork. We respect the rights of others and respond to notices under the Digital Millennium Copyright Act (DMCA).</p>
+<h2>Report a concern</h2>
+<p>If you believe something on this site infringes your copyright, email us with:</p>
+<ul>
+ <li>A description of your copyrighted work.</li>
+ <li>The page link (URL) where the material appears.</li>
+ <li>Your name, address, phone number and email.</li>
+ <li>A statement that you believe in good faith the use is not authorized by the owner, and that the information in your notice is accurate.</li>
+ <li>Your physical or electronic signature.</li>
+</ul>
+<p><a class="btn" href="mailto:{EMAIL}">✉ {EMAIL}</a></p>
+<p>We review valid notices within 72 hours.</p>
+"""),
+]
+for path, url, title, desc, body in LEGAL:
+    h1 = title.split(" | ")[0]
+    write(path, head(title, desc, url) + f"""
+<section class="paper band"><article class="wrap prose">
+<p class="crumb"><a href="/">Home</a> › {E(h1)}</p>
+<h1 style="font-size:clamp(34px,5vw,52px)">{E(h1)}</h1>
+{body}
+</article></section>
+""" + FOOT)
+
 # ---------- sitemap + robots ----------
 today = datetime.date.today().isoformat()
-urls = ["/", "/articles/"] + [g["url"] for g in games] + [f"/articles/{a['slug']}/" for a in ARTICLES] + ["/privacy.html", "/terms.html", "/contact.html"]
+urls = ["/", "/articles/", "/about/"] + [g["url"] for g in games] + [f"/articles/{a['slug']}/" for a in ARTICLES] + ["/privacy.html", "/terms.html", "/contact.html"]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
