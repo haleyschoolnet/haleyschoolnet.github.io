@@ -182,12 +182,11 @@ for g in games:
    <div class="gtitle"><img src="{E(g.get('logo',g['img']))}" alt="" width="96" height="96"><h1>{E(g['title'])}</h1></div>
    <p>{E(t['desc'])}</p>
    <div class="meta"><span>⏱ Quick rounds</span><span>📱 Works on phones</span><span>🆓 Free</span></div>
-   <p class="desk-only" style="margin-top:20px"><button class="btn" type="button" data-play>▶ Play now</button></p>
   </div>
   <div class="player">
    <div class="frame" id="frame"><iframe id="game" src="play.html" title="{E(g['title'])}" allow="autoplay; fullscreen" allowfullscreen loading="eager"></iframe>
     <button class="fs-exit" id="fsExit" type="button">✕ Exit full screen</button></div>
-   <div class="controls"><button class="btn" type="button" data-play>▶ Play</button><button class="btn ghost" type="button" id="fsBtn">⛶ Full screen</button></div>
+   <div class="controls"><button class="btn ghost" type="button" id="fsBtn">⛶ Full screen</button></div>
   </div>
  </div>
 </section>
