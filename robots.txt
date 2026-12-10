@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haleyschool.net/sitemap.xml
