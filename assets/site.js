@@ -4,9 +4,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
 let games=[];
 try{games=await (await fetch("/data/games.json")).json()}catch(e){}
-const card=g=>`<a class="card" href="${esc(g.url)}" style="text-decoration:none">
- <div class="thumb${g.logo?" has-logo":""}" style="background:${esc(g.bg)}">${g.logo?`<img class="glogo" src="${esc(g.logo)}" alt="${esc(g.title)}" loading="lazy">`:`<span class="t">${esc(g.title)}</span><img src="${esc(g.img)}" alt="" loading="lazy">`}<span class="stamp live">Play now</span></div>
- <div class="body"><span class="trend">🔥 ${esc(g.trend)}</span><p>${esc(g.desc)}</p><div class="heat" title="Trend heat ${g.heat}%"><i style="width:${g.heat}%"></i></div></div></a>`;
+const card=g=>g.cover?`<a class="card" href="${esc(g.url)}" style="text-decoration:none">
+ <div class="thumb has-cover" style="background:${esc(g.bg)}"><img class="cover" src="${esc(g.cover)}" alt="" loading="lazy"></div>
+ <div class="body"><h3 class="ctitle">${esc(g.title)}</h3><span class="trend">🔥 ${esc(g.trend)}</span><p>${esc(g.desc)}</p><span class="pill">▶ Play</span></div></a>`
+:`<a class="card" href="${esc(g.url)}" style="text-decoration:none">
+ <div class="thumb" style="background:${esc(g.bg)}"><span class="t">${esc(g.title)}</span><img src="${esc(g.img)}" alt="" loading="lazy"><span class="stamp live">Play now</span></div>
+ <div class="body"><span class="trend">🔥 ${esc(g.trend)}</span><p>${esc(g.desc)}</p></div></a>`;
 const score=(g,q)=>{
  if(!q)return 1;
  const hay=norm([g.title,g.trend,g.desc,g.cat,...(g.keywords||[])].join(" | "));
