@@ -40,7 +40,7 @@ def head(title, desc, path, image="/logo.png", extra="", icon="/assets/img/haley
   <a class="logo" href="/"><img src="/assets/img/haley-happy.svg" alt="">Haley <b>School</b></a>
   <nav class="nav" aria-label="Main"><a href="/#trending">Games</a><a href="/articles/">Articles</a><a href="/#gang">The gang</a></nav>
   <form class="search" id="searchForm" action="/" method="get" role="search">
-   <input id="q" name="q" type="search" placeholder="Find a game… try “warriors fail”" aria-label="Find a game" autocomplete="off">
+   <input id="q" name="q" type="search" placeholder="Find a game… try “vikings patriots”" aria-label="Find a game" autocomplete="off">
    <button type="submit" aria-label="Search">🔍</button>
   </form>
  </div>
@@ -70,6 +70,7 @@ def ld(obj):
 
 # ---------- homepage ----------
 hero = games[0]
+hh = hero.get("hero") or {"text":"Everyone's talking about the team that just can't win away from home. Haley joined them. She never misses… until the curse kicks in. Can you break it?","score":"AWAY CURSE","scoreSub":"ACTIVE","bubble":"Not my fault!"}
 home = head("Haley School: free silly games about today's trends",
     "Quick, funny, free browser games starring Haley, the laziest gamer at Haley School. A new game every time America's news goes wild. Works on phones, no download.",
     "/", extra=ld({"@context":"https://schema.org","@type":"WebSite","name":"Haley School","url":SITE+"/",
@@ -83,15 +84,15 @@ home += f"""
   <div>
    <span class="tag"><span class="dot"></span>Today's trend game</span>
    <h1>{E(hero['title'])}</h1>
-   <p>Everyone's talking about the team that just can't win away from home. Haley joined them. She never misses… until the curse kicks in. Can you break it?</p>
+   <p>{E(hh['text'])}</p>
    <a class="btn" href="{hero['url']}">▶ Play now</a>
    <div class="meta"><span>⏱ Quick rounds</span><span>📱 Works on phones</span><span>🆓 Free, no download</span></div>
   </div>
   <div class="stage" aria-hidden="true">
    <div class="court"></div>
-   <div class="score">AWAY CURSE<span>ACTIVE</span></div>
-   <img class="haley" src="/games/haleys-road-trip-curse/img/shock.svg" alt="">
-   <div class="bubble">Not my fault!</div>
+   <div class="score">{E(hh['score'])}<span>{E(hh['scoreSub'])}</span></div>
+   <img class="haley" src="{E(hero['img'])}" alt="">
+   <div class="bubble">{E(hh['bubble'])}</div>
   </div>
  </div>
 </section>
@@ -144,6 +145,27 @@ write("index.html", home)
 
 # ---------- game pages ----------
 GAME_TEXT = {
+"vikings-patriots": {
+ "title": "Vikings vs Patriots: free funny football game (patriots lose edition)",
+ "desc": "Play Vikings vs Patriots free in your browser. Pick a team, run the ball, let your buddy punch defenders, and win every tackle at rock, paper, scissors. 90 seconds. Can you score?",
+ "body": """
+<h2>How to play</h2>
+<ol>
+ <li><b>Pick a team</b>: purple horns or navy stars. You get 2 players, the computer gets 3. Fair? No.</li>
+ <li><b>Drag anywhere</b> to run (a joystick appears under your finger, arrow keys on a computer). Your buddy charges ahead and punches defenders out of the way.</li>
+ <li>Get <b>tackled</b>? Rock, paper, scissors decides it. Win and you break free. Lose and the other team gets the ball.</li>
+ <li>On defense, press <b>DIVE</b> to jump at the ball carrier and steal it back with another round of rock, paper, scissors.</li>
+ <li>Most touchdowns after <b>1:30</b> wins. There are three difficulty modes. Choose wisely. (Or don't. You'll see.)</li>
+</ol>
+<h2>Why is everyone searching “vikings patriots”?</h2>
+<p>Minnesota and New England met on Thursday Night Football, and millions of fans went straight to Google for the score, the highlights and the jokes. We made a tiny cartoon version for everyone who wants to play the game instead of just watching it. It is a parody: there are no real players, team logos or league marks in the game, just Haley School's cartoon gang in purple and navy jerseys.</p>
+<h2>Tips from Haley</h2>
+<ul>
+ <li>Stay behind your buddy and let them do the punching.</li>
+ <li>Rock is always the right answer. (It is not.)</li>
+ <li>Send the link to a friend who likes the other team. Loser buys snacks.</li>
+</ul>
+"""},
 "haleys-road-trip-curse": {
  "title": "Haley's Road Trip Curse: free basketball game (warriors fail edition)",
  "desc": "Play Haley's Road Trip Curse free in your browser. Down by 1, zero seconds left: Haley never misses, but the away curse always finds a way. Can you win one road game?",
