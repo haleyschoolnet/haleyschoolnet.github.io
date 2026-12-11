@@ -1,5 +1,39 @@
 [
   {
+    "slug": "vikings-patriots",
+    "title": "Vikings vs Patriots",
+    "url": "/games/vikings-patriots/",
+    "img": "/games/vikings-patriots/img/hero.svg",
+    "logo": "/games/vikings-patriots/img/logo.svg",
+    "cover": "/games/vikings-patriots/img/cover.svg",
+    "share": "/games/vikings-patriots/img/cover.png",
+    "bg": "linear-gradient(#6b2fb3,#1f3c88)",
+    "trend": "Vikings vs Patriots",
+    "desc": "Run, punch, rock-paper-scissors. Patriots lose. As expected.",
+    "cat": "Sports",
+    "heat": 98,
+    "added": "2026-12-11",
+    "hero": {
+      "text": "Patriots ran into the Vikings. Again. Pick a team, grab the ball and run. Your buddy punches defenders out of the way, and every tackle is decided by rock, paper, scissors.",
+      "score": "4TH QUARTER",
+      "scoreSub": "1:30",
+      "bubble": "Out of my way!"
+    },
+    "keywords": [
+      "vikings patriots",
+      "vikings vs patriots",
+      "patriots lose",
+      "vikings",
+      "patriots",
+      "nfl",
+      "football game",
+      "thursday night football",
+      "rock paper scissors",
+      "touchdown",
+      "haley"
+    ]
+  },
+  {
     "slug": "haleys-road-trip-curse",
     "title": "Haley's Road Trip Curse",
     "url": "/games/haleys-road-trip-curse/",
@@ -13,6 +47,21 @@
     "cat": "Sports",
     "heat": 96,
     "added": "2026-12-10",
-    "keywords": ["warriors fail", "warriors lose", "warriors losing", "golden state", "nba", "basketball", "road trip", "away curse", "curse", "last shot", "buzzer beater", "lose", "fail", "haley"]
+    "keywords": [
+      "warriors fail",
+      "warriors lose",
+      "warriors losing",
+      "golden state",
+      "nba",
+      "basketball",
+      "road trip",
+      "away curse",
+      "curse",
+      "last shot",
+      "buzzer beater",
+      "lose",
+      "fail",
+      "haley"
+    ]
   }
 ]
