@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B13G80S09J"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-B13G80S09J');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Army vs Navy: free funny football game (no trophy edition)</title>
+<meta name="description" content="Play Army vs Navy free in your browser. Pick a side, hold on to the slippery ball, dodge the charging goat and mule, and score in 30 seconds. The trophy? Already gone.">
+<link rel="canonical" href="https://haleyschool.net/games/army-navy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haley School">
+<meta property="og:title" content="Army vs Navy: free funny football game (no trophy edition)">
+<meta property="og:description" content="Play Army vs Navy free in your browser. Pick a side, hold on to the slippery ball, dodge the charging goat and mule, and score in 30 seconds. The trophy? Already gone.">
+<meta property="og:url" content="https://haleyschool.net/games/army-navy/">
+<meta property="og:image" content="https://haleyschool.net/games/army-navy/img/cover.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2b2233">
+<link rel="icon" href="/games/army-navy/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Army vs Navy", "url": "https://haleyschool.net/games/army-navy/", "description": "Play Army vs Navy free in your browser. Pick a side, hold on to the slippery ball, dodge the charging goat and mule, and score in 30 seconds. The trophy? Already gone.", "image": "https://haleyschool.net/games/army-navy/img/cover.png", "genre": ["Sports", "Arcade", "Casual"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Haley School"}}</script>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="/"><img src="/assets/img/haley-happy.svg" alt="">Haley <b>School</b></a>
+  <nav class="nav" aria-label="Main"><a href="/#trending">Games</a><a href="/articles/">Articles</a><a href="/#gang">The gang</a></nav>
+  <form class="search" id="searchForm" action="/" method="get" role="search">
+   <input id="q" name="q" type="search" placeholder="Find a game… try “army navy”" aria-label="Find a game" autocomplete="off">
+   <button type="submit" aria-label="Search">🔍</button>
+  </form>
+ </div>
+</header>
+
+<section class="hero band gamepage">
+ <div class="wrap">
+  <div>
+   <p class="crumb" style="color:#e4dcff"><a href="/" style="color:#fff">Home</a> › Games</p>
+   <span class="tag"><span class="dot"></span>🔥 Army vs Navy</span>
+   <div class="gtitle"><img src="/games/army-navy/img/logo.svg" alt="" width="96" height="96"><h1>Army vs Navy</h1></div>
+   <p>Play Army vs Navy free in your browser. Pick a side, hold on to the slippery ball, dodge the charging goat and mule, and score in 30 seconds. The trophy? Already gone.</p>
+   <div class="meta"><span>⏱ Quick rounds</span><span>📱 Works on phones</span><span>🆓 Free</span></div>
+  </div>
+  <div class="player">
+   <div class="frame" id="frame"><iframe id="game" src="play.html" title="Army vs Navy" allow="autoplay; fullscreen" allowfullscreen loading="eager"></iframe>
+    <button class="fs-exit" id="fsExit" type="button">✕ Exit full screen</button></div>
+   <div class="controls"><button class="btn ghost" type="button" id="fsBtn">⛶ Full screen</button></div>
+  </div>
+ </div>
+</section>
+<script>
+{const fr=document.getElementById("frame"),gm=document.getElementById("game");
+const start=()=>{try{const b=gm.contentDocument.getElementById("startBtn");const t=gm.contentDocument.getElementById("title");if(b&&t&&!t.classList.contains("hide"))b.click()}catch(e){}gm.focus()};
+document.querySelectorAll("[data-play]").forEach(b=>b.addEventListener("click",()=>{fr.scrollIntoView({behavior:"smooth",block:"center"});start()}));
+const exitFs=()=>{fr.classList.remove("fs");document.body.classList.remove("fs-on");if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+document.getElementById("fsBtn").addEventListener("click",()=>{fr.classList.add("fs");document.body.classList.add("fs-on");if(fr.requestFullscreen)fr.requestFullscreen().catch(()=>{});gm.focus()});
+document.getElementById("fsExit").addEventListener("click",exitFs);
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&fr.classList.contains("fs"))exitFs()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&fr.classList.contains("fs"))exitFs()});}
+</script>
+<section class="paper band"><div class="wrap prose">
+<h2>How to play</h2>
+<ol>
+ <li><b>Pick a side</b>: Army in black and gold, or Navy in navy and gold. You get 2 players, the computer gets 3. Welcome to college football.</li>
+ <li><b>Drag anywhere</b> to run (arrow keys on a computer). Your buddy punches defenders out of the way.</li>
+ <li>The ball is <b>slippery</b>. When it pops out, run over it before a defender does. Navy fans know this drill.</li>
+ <li>Watch the <b>red line</b>: the other team's mascot is about to charge across the field. The goat does not brake. Neither does the mule.</li>
+ <li>Score a touchdown and enjoy your trophy for about one second.</li>
+</ol>
+<h2>Why is everyone searching “army navy”?</h2>
+<p>Army and Navy play every December, and it is one of the oldest rivalries in college football. This year there is a twist: the Commander-in-Chief's Trophy, the one the service academies usually fight over, already belongs to Air Force. So Army and Navy are going all out for pride, bragging rights and absolutely nothing else. We thought that deserved a game. It is a cartoon parody: no real players, team logos or league marks, just Haley School's gang in black, gold and navy.</p>
+<h2>Tips from Haley</h2>
+<ul>
+ <li>Hold the ball like it owes you money.</li>
+ <li>See a red line? Move. Now.</li>
+ <li>Team goat or team mule? Send the link to a friend on the other side. Loser buys snacks.</li>
+</ul>
+
+<h2>Search tags</h2><div class="kw"><a href="/?q=army+navy">army navy</a><a href="/?q=army+vs+navy">army vs navy</a><a href="/?q=army+navy+game">army navy game</a><a href="/?q=army+navy+game+2026">army navy game 2026</a><a href="/?q=army+navy+football">army navy football</a><a href="/?q=navy+fumble">navy fumble</a><a href="/?q=goat+vs+mule">goat vs mule</a><a href="/?q=army+mule">army mule</a></div>
+<p><a class="btn" href="/#trending">More silly games</a></p>
+</div></section>
+
+<footer class="band">
+ <div class="wrap">
+  <a class="logo" href="/"><img src="/assets/img/haley-happy.svg" alt="">Haley <b>School</b></a>
+  <nav aria-label="Footer"><a href="/about/">About</a><a href="/articles/">Articles</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a><a href="/cookie.html">Cookies</a><a href="/dmca.html">DMCA</a></nav>
+  <small>© 2026 Haley School. Original games. Cartoon characters only. Not affiliated with any team or league.</small>
+ </div>
+</footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
