@@ -71,9 +71,9 @@ def ld(obj):
 # ---------- homepage ----------
 hero = games[0]
 hh = hero.get("hero") or {"text":"Everyone's talking about the team that just can't win away from home. Haley joined them. She never misses… until the curse kicks in. Can you break it?","score":"AWAY CURSE","scoreSub":"ACTIVE","bubble":"Not my fault!"}
-home = head("Haley School: free silly games about today's trends",
-    "Quick, funny, free browser games starring Haley, the laziest gamer at Haley School. A new game every time America's news goes wild. Works on phones, no download.",
-    "/", extra=ld({"@context":"https://schema.org","@type":"WebSite","name":"Haley School","url":SITE+"/",
+home = head("Haley School Games: free funny browser games about today's trends",
+    "Haley School Games: quick, funny, free browser games starring Haley, the laziest gamer at Haley School. A new game every time America's news goes wild. Works on phones, no download.",
+    "/", extra=ld({"@context":"https://schema.org","@type":"WebSite","name":"Haley School","alternateName":["Haley School Games","HaleySchool"],"url":SITE+"/",
         "potentialAction":{"@type":"SearchAction","target":SITE+"/?q={search_term_string}","query-input":"required name=search_term_string"}}))
 home += f"""
 <section class="paper band results" id="results" aria-live="polite">
