@@ -40,7 +40,7 @@ def head(title, desc, path, image="/logo.png", extra="", icon="/assets/img/haley
   <a class="logo" href="/"><img src="/assets/img/haley-happy.svg" alt="">Haley <b>School</b></a>
   <nav class="nav" aria-label="Main"><a href="/#trending">Games</a><a href="/articles/">Articles</a><a href="/#gang">The gang</a></nav>
   <form class="search" id="searchForm" action="/" method="get" role="search">
-   <input id="q" name="q" type="search" placeholder="Find a game… try “vikings patriots”" aria-label="Find a game" autocomplete="off">
+   <input id="q" name="q" type="search" placeholder="Find a game… try “army navy”" aria-label="Find a game" autocomplete="off">
    <button type="submit" aria-label="Search">🔍</button>
   </form>
  </div>
@@ -145,6 +145,27 @@ write("index.html", home)
 
 # ---------- game pages ----------
 GAME_TEXT = {
+"army-navy": {
+ "title": "Army vs Navy: free funny football game (no trophy edition)",
+ "desc": "Play Army vs Navy free in your browser. Pick a side, hold on to the slippery ball, dodge the charging goat and mule, and score in 30 seconds. The trophy? Already gone.",
+ "body": """
+<h2>How to play</h2>
+<ol>
+ <li><b>Pick a side</b>: Army in black and gold, or Navy in navy and gold. You get 2 players, the computer gets 3. Welcome to college football.</li>
+ <li><b>Drag anywhere</b> to run (arrow keys on a computer). Your buddy punches defenders out of the way.</li>
+ <li>The ball is <b>slippery</b>. When it pops out, run over it before a defender does. Navy fans know this drill.</li>
+ <li>Watch the <b>red line</b>: the other team's mascot is about to charge across the field. The goat does not brake. Neither does the mule.</li>
+ <li>Score a touchdown and enjoy your trophy for about one second.</li>
+</ol>
+<h2>Why is everyone searching “army navy”?</h2>
+<p>Army and Navy play every December, and it is one of the oldest rivalries in college football. This year there is a twist: the Commander-in-Chief's Trophy, the one the service academies usually fight over, already belongs to Air Force. So Army and Navy are going all out for pride, bragging rights and absolutely nothing else. We thought that deserved a game. It is a cartoon parody: no real players, team logos or league marks, just Haley School's gang in black, gold and navy.</p>
+<h2>Tips from Haley</h2>
+<ul>
+ <li>Hold the ball like it owes you money.</li>
+ <li>See a red line? Move. Now.</li>
+ <li>Team goat or team mule? Send the link to a friend on the other side. Loser buys snacks.</li>
+</ul>
+"""},
 "vikings-patriots": {
  "title": "Vikings vs Patriots: free funny football game (patriots lose edition)",
  "desc": "Play Vikings vs Patriots free in your browser. Pick a team, run the ball, let your buddy punch defenders, and win every tackle at rock, paper, scissors. 90 seconds. Can you score?",
@@ -231,7 +252,28 @@ document.addEventListener("keydown",e=>{{if(e.key==="Escape"&&fr.classList.conta
 
 # ---------- articles ----------
 ARTICLES = [{
- "slug": "road-trip-curse",
+ "slug": "army-navy-for-nothing",
+ "title": "Army vs Navy: the biggest game of the year, for absolutely nothing",
+ "desc": "Army and Navy go to war again, but the trophy they always fight for already went to Air Force. A short, slightly mean guide to the most pointless rivalry game of the year.",
+ "date": "2026-12-12",
+ "img": "/games/army-navy/img/hero.svg",
+ "body": """
+<p>Every December, Army and Navy line up and play like the world depends on it. This year there is one tiny problem. <b>The trophy is gone.</b></p>
+<h2>Wait, where did the trophy go?</h2>
+<p>The Commander-in-Chief's Trophy goes to the best of the three service academies: Army, Navy and Air Force. This season Air Force already locked it up. So when Army and Navy kick off, the big prize is already sitting on a shelf somewhere else. They are playing for pride, a goat, a mule and nothing else.</p>
+<h2>A rivalry built on stubborn animals</h2>
+<p>Navy's mascot is a goat. Army's mascot is a mule. If you wanted two animals famous for never backing down, you could not pick better. That might explain why this game never gets less intense, trophy or no trophy.</p>
+<h2>Things to watch (and laugh at)</h2>
+<ul>
+ <li><b>The slippery ball.</b> Navy put the ball on the ground eleven times this season. Every snap is a little adventure.</li>
+ <li><b>Fourth down.</b> Army goes for it on fourth down like punting is illegal, and it usually works.</li>
+ <li><b>The winner's prize.</b> Bragging rights for a year. That's it. That's the prize.</li>
+</ul>
+<h2>Fight for nothing yourself</h2>
+<p>We made a 30-second cartoon version. In <a href="/games/army-navy/">Army vs Navy</a> you pick a side and run the ball, but it keeps slipping out of your hands, the other team's goat or mule charges across the field to knock you flat, and when you finally score… well, you'll see what happens to your trophy.</p>
+<p><a class="btn" href="/games/army-navy/">▶ Play Army vs Navy</a></p>
+<p style="font-size:15px;color:var(--soft)">Haley School games are cartoon parodies. We are not affiliated with any team, school or league.</p>
+"""}, { "slug": "road-trip-curse",
  "title": "The road trip curse: why some teams can't win away from home",
  "desc": "Home-court advantage is real, but some teams take it to a whole new level. Here's why road games are so hard, and the silly game we made about it.",
  "date": "2026-12-10",

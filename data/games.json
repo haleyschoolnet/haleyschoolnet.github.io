@@ -1,5 +1,40 @@
 [
   {
+    "slug": "army-navy",
+    "title": "Army vs Navy",
+    "url": "/games/army-navy/",
+    "img": "/games/army-navy/img/hero.svg",
+    "logo": "/games/army-navy/img/logo.svg",
+    "cover": "/games/army-navy/img/cover.svg",
+    "share": "/games/army-navy/img/cover.png",
+    "bg": "linear-gradient(#1b1b1b,#0a2463)",
+    "trend": "Army vs Navy",
+    "desc": "Slippery ball. Angry goat. No trophy.",
+    "cat": "Sports",
+    "heat": 99,
+    "added": "2026-12-12",
+    "hero": {
+      "text": "Army and Navy are fighting again, and the trophy is already gone. Pick a side, hold on to the slippery ball, dodge the goat and the mule, and score in 30 seconds. Your prize? Nothing.",
+      "score": "NO TROPHY",
+      "scoreSub": "0:30",
+      "bubble": "Where's the trophy?!"
+    },
+    "keywords": [
+      "army navy",
+      "army vs navy",
+      "army navy game",
+      "army navy game 2026",
+      "army navy football",
+      "navy fumble",
+      "goat vs mule",
+      "army mule",
+      "navy goat",
+      "football game",
+      "college football",
+      "haley"
+    ]
+  },
+  {
     "slug": "vikings-patriots",
     "title": "Vikings vs Patriots",
     "url": "/games/vikings-patriots/",
