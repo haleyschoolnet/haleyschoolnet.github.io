@@ -40,7 +40,7 @@ def head(title, desc, path, image="/logo.png", extra="", icon="/assets/img/haley
   <a class="logo" href="/"><img src="/assets/img/haley-happy.svg" alt="">Haley <b>School</b></a>
   <nav class="nav" aria-label="Main"><a href="/#trending">Games</a><a href="/articles/">Articles</a><a href="/#gang">The gang</a></nav>
   <form class="search" id="searchForm" action="/" method="get" role="search">
-   <input id="q" name="q" type="search" placeholder="Find a game… try “army navy”" aria-label="Find a game" autocomplete="off">
+   <input id="q" name="q" type="search" placeholder="Find a game… try “gta 6”" aria-label="Find a game" autocomplete="off">
    <button type="submit" aria-label="Search">🔍</button>
   </form>
  </div>
@@ -145,6 +145,27 @@ write("index.html", home)
 
 # ---------- game pages ----------
 GAME_TEXT = {
+"gta6-trophy": {
+ "title": "Grand Theft Trophy: free GTA 6 awards parody game",
+ "desc": "Play Grand Theft Trophy free in your browser: drive a bulletproof car, catch every Game of the Year trophy, let bullets bounce off, and dodge the 0/10 reviews. 30 seconds. You still get a five.",
+ "body": """
+<h2>How to play</h2>
+<ol>
+ <li><b>Drag left or right</b> to drive (arrow keys on a computer).</li>
+ <li><b>Catch the trophies.</b> All of them. You deserve it. Probably.</li>
+ <li><b>Bullets?</b> Ignore them. The car is bulletproof. <i>Ping.</i></li>
+ <li><b>0/10 reviews?</b> Dodge those. Armor does nothing against people on the internet.</li>
+ <li>Watch out for the <b>review bomb</b> and the hater who shows up halfway through.</li>
+</ol>
+<h2>Why is everyone searching “gta 6”?</h2>
+<p>At The Game Awards 2026, GTA 6 won Game of the Year and a pile of other awards, including the Players' Voice. Critics gave it near-perfect scores. Then players hit Metacritic and the user score opened around 5 out of 10. Winning everything and getting a five in the same week is a very specific feeling, so we turned it into a game. It is a cartoon parody: no real people, no official logos, just Haley in a very shiny car.</p>
+<h2>Tips from Haley</h2>
+<ul>
+ <li>Bullets are fine. Comments are not.</li>
+ <li>When the screen says review bomb, drive like your rating depends on it. (It doesn't.)</li>
+ <li>Ten or five? Send it to a friend and argue about it.</li>
+</ul>
+"""},
 "army-navy": {
  "title": "Army vs Navy: free funny football game (no trophy edition)",
  "desc": "Play Army vs Navy free in your browser. Pick a side, hold on to the slippery ball, dodge the charging goat and mule, and score in 30 seconds. The trophy? Already gone.",
@@ -252,6 +273,31 @@ document.addEventListener("keydown",e=>{{if(e.key==="Escape"&&fr.classList.conta
 
 # ---------- articles ----------
 ARTICLES = [{
+ "slug": "gta6-wins-everything-still-five",
+ "title": "GTA 6 won Game of the Year. Players gave it a 5. Both are somehow true.",
+ "desc": "GTA 6 swept The Game Awards 2026, then got review-bombed to about 5/10 by players. A funny breakdown, plus a free parody game: Grand Theft Trophy.",
+ "date": "2026-12-12",
+ "img": "/games/gta6-trophy/img/hero.svg",
+ "body": """
+<p><b>How many awards did GTA 6 win?</b> Seven at The Game Awards 2026, on December 11: Game of the Year, Best Game Direction, Best Narrative, Best Score & Music, Best Audio Design, Best Action/Adventure, and the Players' Voice award. Its lead actress also took Best Performance. So yes, it won Game of the Year. It won basically the whole building.</p>
+<h2>The plot twist nobody ordered</h2>
+<p>Critics gave GTA 6 near-perfect scores, and it sits at the top of the all-time charts. Then the players arrived on Metacritic and the user score opened at roughly <b>5.2 out of 10</b>. Same game. Same week. One crowd hands it trophies, the other crowd hands it a participation sticker.</p>
+<p>Some of that is classic review bombing, some of it is people who waited twelve years and expected the game to also do their taxes. Either way, "gta 6 losing metacritic record" is now a thing Americans are googling, right next to "gta 6 bulletproof car." Priorities.</p>
+<h2>So we made the obvious game</h2>
+<p><b>Grand Theft Trophy</b> is a 30-second parody game on Haley School. You drive a bulletproof car down the red carpet and catch every falling trophy. Bullets? They bounce right off. <i>Ping.</i> But the 0/10 reviews raining from the sky? Those go straight through the armor. Halfway in, a review bomb hits, and a hater shows up throwing more.</p>
+<p>At the end you win Game of the Year. Every time. And then the players' score stamps down anyway. You can guess the number.</p>
+<p>No real people, no logos, no actual cars harmed. Just a cartoon girl with antenna hair learning that you can win everything and still get a five.</p>
+<p><a class="btn" href="/games/gta6-trophy/">▶ Play Grand Theft Trophy</a></p>
+<h2>Quick answers</h2>
+<ul>
+ <li><b>Did GTA 6 win Game of the Year?</b> Yes, at The Game Awards 2026.</li>
+ <li><b>How many awards did GTA 6 win?</b> Seven, plus Best Performance for its lead.</li>
+ <li><b>What is the GTA 6 Metacritic user score?</b> It opened around 5.2/10 amid review-bombing claims, while critics scored it near-perfect.</li>
+ <li><b>Is Grand Theft Trophy an official GTA game?</b> No. It's a free fan parody with original cartoon characters.</li>
+</ul>
+<p>So, be honest: is GTA 6 a ten or a five?</p>
+<p style="font-size:15px;color:var(--soft)">Haley School games are cartoon parodies. We are not affiliated with Rockstar Games, Take-Two or The Game Awards.</p>
+"""}, {
  "slug": "vikings-patriots-ten-nine",
  "title": "Vikings 10, Patriots 9: a thriller nobody wanted to watch twice",
  "desc": "Minnesota beat New England by one point on Thursday Night Football. Nine points, three field goals, five turnovers and a lot of punting. Here's the short, slightly mean recap.",
