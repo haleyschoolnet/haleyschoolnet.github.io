@@ -252,6 +252,28 @@ document.addEventListener("keydown",e=>{{if(e.key==="Escape"&&fr.classList.conta
 
 # ---------- articles ----------
 ARTICLES = [{
+ "slug": "vikings-patriots-ten-nine",
+ "title": "Vikings 10, Patriots 9: a thriller nobody wanted to watch twice",
+ "desc": "Minnesota beat New England by one point on Thursday Night Football. Nine points, three field goals, five turnovers and a lot of punting. Here's the short, slightly mean recap.",
+ "date": "2026-12-12",
+ "img": "/games/vikings-patriots/img/hero.svg",
+ "body": """
+<p>Thursday Night Football promised Vikings vs Patriots under the lights. What it delivered was <b>10 to 9</b>. Yes, that's the final score. No, nobody forgot a digit.</p>
+<h2>Nine points, zero touchdowns</h2>
+<p>New England's kicker went 3 for 3 on field goals and scored every single Patriots point. That's great for the kicker. It's less great for everybody else on the roster. Minnesota found the end zone once, and in a game like this, once was plenty.</p>
+<h2>The turnover party</h2>
+<p>The two teams combined for five turnovers. Minnesota gave the ball away three times and still won, which tells you how the other side of the field was going. A late interception sealed it, and Patriots fans went to bed doing math on a one-point loss.</p>
+<h2>Fun facts for your group chat</h2>
+<ul>
+ <li><b>Total points:</b> 19. Some basketball players score that in a quarter.</li>
+ <li><b>Margin:</b> 1 point. One extra point. Literally.</li>
+ <li><b>Best player on the Patriots' scoreboard:</b> the kicker. Again.</li>
+</ul>
+<h2>Play the version with more points</h2>
+<p>We made a cartoon version where touchdowns actually happen. In <a href="/games/vikings-patriots/">Vikings vs Patriots</a> you pick a team, drag to run, let your buddy punch defenders out of the way, and settle every tackle with rock, paper, scissors. It's still unfair: you get 2 players, they get 3. Just like real life.</p>
+<p><a class="btn" href="/games/vikings-patriots/">▶ Play Vikings vs Patriots</a></p>
+<p style="font-size:15px;color:var(--soft)">Haley School games are cartoon parodies. We are not affiliated with any team or league.</p>
+"""}, {
  "slug": "army-navy-for-nothing",
  "title": "Army vs Navy: the biggest game of the year, for absolutely nothing",
  "desc": "Army and Navy go to war again, but the trophy they always fight for already went to Air Force. A short, slightly mean guide to the most pointless rivalry game of the year.",
