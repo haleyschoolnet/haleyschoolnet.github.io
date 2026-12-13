@@ -151,6 +151,27 @@ write("index.html", home)
 
 # ---------- game pages ----------
 GAME_TEXT = {
+"58-seconds": {
+ "title": "58 Seconds: a free 3D troll cage-fight game",
+ "desc": "Play 58 Seconds free in your browser. Six months of training, one title fight: mash punch and kick to drain the champ's health before his one very slow punch lands.",
+ "body": """
+<h2>How to play</h2>
+<ol>
+ <li>Tap <b>PUNCH</b> and <b>KICK</b> as fast as you can. On a computer use J and K.</li>
+ <li>Every hit drains the champ's health bar. It drops fast at first. Then it gets stubborn.</li>
+ <li>The champ is winding up ONE punch the whole fight. Take him down before the clock hits <b>0:00</b>.</li>
+</ol>
+<h2>Why is the clock so fast?</h2>
+<p>Because 58 seconds is never as long as you think. Ask anyone who trained for six months and spent less than a minute in the cage. The clock starts at 0:58 and somehow finishes before your popcorn does.</p>
+<h2>Why is everyone searching "ufc results"?</h2>
+<p>At UFC 335 the main event ended with a knockout in 58 seconds and a new BMF champion. Fans who paid for the whole night barely sat down. We made a cartoon version where you are the challenger. It is a parody: there are no real fighters, logos or league marks in the game, just Haley School's cartoon gang, a very large principal and a referee cat.</p>
+<h2>Tips from Haley</h2>
+<ul>
+ <li>Kicks hit harder but take longer. Mix them in.</li>
+ <li>When his health says 2%, keep going. (It won't help. Keep going anyway.)</li>
+ <li>Stay for the replay. Look behind the cage.</li>
+</ul>
+"""},
 "gta6-trophy": {
  "title": "Grand Theft Trophy: free GTA 6 awards parody game",
  "desc": "Play Grand Theft Trophy free in your browser: drive a bulletproof car, catch every Game of the Year trophy, let bullets bounce off, and dodge the 0/10 reviews. 30 seconds. You still get a five.",
@@ -281,6 +302,25 @@ document.addEventListener("touchstart",()=>{{}},{{passive:true}});
 
 # ---------- articles ----------
 ARTICLES = [{
+ "slug": "six-months-for-58-seconds",
+ "title": "Six months of training, 58 seconds of fighting, and the popcorn isn't even done",
+ "desc": "UFC 335's main event ended in a 58-second knockout. Fight camp took half a year. Fans barely sat down. A short, slightly mean recap, plus a free game: 58 Seconds.",
+ "date": "2026-12-13",
+ "img": "/games/58-seconds/img/hero.svg",
+ "body": """
+<p>Last night at UFC 335, Diego Lopes knocked out Charles Oliveira in <b>58 seconds</b> and took the BMF title. That's it. That was the main event.</p>
+<h2>Six months for 58 seconds</h2>
+<p>Think about what fight camp means. Five a.m. runs. No pizza. No sleep. A thousand rounds of sparring. Then the cage door closes, a minute goes by, and it's over. Half a year of work, and the fight was shorter than most TikToks.</p>
+<h2>The fans had it worse</h2>
+<p>People paid for the pay-per-view, ordered the wings and invited the whole group chat over. The fight ended before the microwave popcorn stopped popping. Some fans went to grab a drink and came back to the replay. Somewhere, a guy is still holding an unopened bag of chips.</p>
+<h2>So we made a game about it</h2>
+<p>In <a href="/games/58-seconds/">58 Seconds</a> you are Haley, the challenger. Across the cage is the champ: a very large principal with a shiny gold belt, winding up ONE punch. It is the slowest punch in history, and it is coming straight for your face.</p>
+<p>You get two buttons, PUNCH and KICK, and 58 seconds on the clock. Mash them. His health drops fast at first: 80%, 50%, 20%... you're almost there. Then 5%. Then 3%. Then 2%. The clock is running a lot faster than it should. The fist is getting closer. You can do this.</p>
+<p>You can't do this. Nobody has done this. Full knockout replay included, plus a referee cat and one very large surprise in the crowd.</p>
+<p><a class="btn" href="/games/58-seconds/">▶ Play 58 Seconds</a></p>
+<p>How long did you last? No download, no sign-up, no pay-per-view.</p>
+<p style="font-size:15px;color:var(--soft)">Haley School games are cartoon parodies. We are not affiliated with the UFC or any fighter.</p>
+"""}, {
  "slug": "gta6-wins-everything-still-five",
  "title": "GTA 6 won Game of the Year. Players gave it a 5. Both are somehow true.",
  "desc": "GTA 6 swept The Game Awards 2026, then got review-bombed to about 5/10 by players. A funny breakdown, plus a free parody game: Grand Theft Trophy.",
