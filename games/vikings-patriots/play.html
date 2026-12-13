@@ -48,7 +48,7 @@ a{color:#FFC93C}
  <h1 class="sh" style="font-size:clamp(28px,8vw,40px)">LAST 10 SECONDS</h1>
  <p>Down by 4. Score the winning touchdown. Trust nothing.</p>
  <div class="teams"><button id="tP" style="background:#0B2A5B">PATRIOTS</button><button id="tV" style="background:#4F2683">VIKINGS</button></div>
- <p style="font-size:13px;opacity:.8">Swipe to move, jump, slide. Arrow keys on a computer.</p>
+ <p style="font-size:13px;opacity:.8">Swipe to move, jump, slide (or tap left, right, middle). Arrow keys on a computer.</p>
 </div></div>
 <div id="end" class="ol hide"><div class="card">
  <h2 id="eT" class="sh"></h2><p id="eS"></p>
@@ -200,13 +200,17 @@ function reset(){
 }
 // ---------- input ----------
 function act(a){if(phase!=='play'||!S.alive||S.won)return;input.push(a);}
-let tx=0,ty=0,tOn=false;
-// iOS Safari inside an iframe: the page scroll steals the gesture and fires touchcancel,
-// so detect the swipe during touchmove and block scrolling with a non-passive listener.
+let tx=0,ty=0,tOn=false,tMoved=false;
+// iOS Safari in an iframe: block page scrolling from the very first touch while playing,
+// detect the swipe during touchmove, and accept taps as a fallback
+// (tap left / right side = switch lane, tap middle = jump).
 const swipe=(dx,dy)=>act(Math.abs(dx)>Math.abs(dy)?(dx<0?'L':'R'):(dy<0?'U':'D'));
-addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tOn=true;},{passive:true});
-addEventListener('touchmove',e=>{if(phase==='play'||phase==='tut')e.preventDefault();if(!tOn)return;const t=e.touches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))>=22){tOn=false;swipe(dx,dy);}},{passive:false});
-addEventListener('touchend',e=>{if(!tOn)return;tOn=false;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))>=22)swipe(dx,dy);},{passive:true});
+const playing=()=>phase==='play'||phase==='tut';
+addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tOn=true;tMoved=false;if(playing())e.preventDefault();},{passive:false});
+addEventListener('touchmove',e=>{if(playing())e.preventDefault();if(!tOn)return;const t=e.touches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))>=18){tOn=false;tMoved=true;swipe(dx,dy);}},{passive:false});
+addEventListener('touchend',e=>{if(playing())e.preventDefault();if(!tOn)return;tOn=false;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+  if(Math.max(Math.abs(dx),Math.abs(dy))>=18){swipe(dx,dy);return;}
+  if(!tMoved&&playing()){const w=innerWidth;act(tx<w*.33?'L':tx>w*.67?'R':'U');}},{passive:false});
 addEventListener('touchcancel',()=>{tOn=false;},{passive:true});
 let mx=0,my=0,md=false;
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){md=true;mx=e.clientX;my=e.clientY;}});

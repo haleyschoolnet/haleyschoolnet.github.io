@@ -7,6 +7,12 @@ GA = "G-B13G80S09J"
 games = json.load(open("data/games.json"))
 E = html.escape
 
+def PLAYV(g):
+    import hashlib, os
+    f=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..",g["url"].strip("/"),"play.html")
+    try: return hashlib.md5(open(f,"rb").read()).hexdigest()[:8]
+    except Exception: return "1"
+
 def head(title, desc, path, image="/logo.png", extra="", icon="/assets/img/haley-happy.svg"):
     url = SITE + path
     return f"""<!DOCTYPE html>
@@ -249,7 +255,7 @@ for g in games:
    <div class="meta"><span>⏱ Quick rounds</span><span>📱 Works on phones</span><span>🆓 Free</span></div>
   </div>
   <div class="player">
-   <div class="frame" id="frame"><iframe id="game" src="play.html" title="{E(g['title'])}" allow="autoplay; fullscreen" allowfullscreen loading="eager"></iframe>
+   <div class="frame" id="frame"><iframe id="game" src="play.html?v={PLAYV(g)}" title="{E(g['title'])}" allow="autoplay; fullscreen" allowfullscreen loading="eager"></iframe>
     <button class="fs-exit" id="fsExit" type="button">✕ Exit full screen</button></div>
    <div class="controls"><button class="btn ghost" type="button" id="fsBtn">⛶ Full screen</button></div>
   </div>
