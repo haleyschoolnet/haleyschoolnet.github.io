@@ -270,6 +270,7 @@ document.getElementById("fsBtn").addEventListener("click",()=>{{fr.classList.add
 document.getElementById("fsExit").addEventListener("click",exitFs);
 document.addEventListener("fullscreenchange",()=>{{if(!document.fullscreenElement&&fr.classList.contains("fs"))exitFs()}});
 document.addEventListener("keydown",e=>{{if(e.key==="Escape"&&fr.classList.contains("fs"))exitFs()}});}}
+document.addEventListener("touchstart",()=>{{}},{{passive:true}});
 </script>
 <section class="paper band"><div class="wrap prose">{t['body']}
 <h2>Search tags</h2><div class="kw">{kws}</div>

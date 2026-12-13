@@ -160,7 +160,7 @@ footer a{text-decoration:none;font-weight:700;padding:8px 0}
 .gamepage .frame.fs{position:fixed;inset:0;z-index:1000;width:100vw;height:100vh;height:100dvh;min-height:0;max-width:none;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;margin:0}
 .frame.fs .fs-exit{display:block}
 body.fs-on{overflow:hidden}
-@media(max-width:760px){.desk-only{display:none}.gamepage .frame{height:min(720px,calc(100vh - 140px));height:min(720px,calc(100dvh - 140px))}}
+@media(max-width:760px){.desk-only{display:none}.gamepage .frame{height:min(720px,calc(100vh - 200px));height:min(720px,calc(100dvh - 200px))}}
 .thumb.has-logo{place-items:center}.thumb .glogo{width:62%;margin:0;filter:drop-shadow(0 6px 0 #0004)}
 .gtitle{display:flex;align-items:center;gap:16px;margin:14px 0 12px}.gtitle img{width:96px;height:96px;flex:none;filter:drop-shadow(0 5px 0 #0003)}.gtitle h1{margin:0}
 @media(max-width:600px){.gtitle img{width:72px;height:72px}}
