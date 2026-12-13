@@ -36,11 +36,6 @@ a{color:#FFC93C}
 #vcap{position:fixed;left:0;right:0;top:25%;text-align:center;font-size:62px;line-height:1.08;padding:0 40px;display:none}
 #vcap b{color:#FFC93C}
 #flash{position:fixed;inset:0;background:#FF4D4D;opacity:0;pointer-events:none}
-#pad{position:fixed;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:none;justify-content:space-between;align-items:flex-end;padding:0 14px;pointer-events:none;z-index:5}
-#pad.on{display:flex}
-#pad div{display:flex;gap:10px}
-#pad button{pointer-events:auto;width:64px;height:64px;min-height:0;padding:0;border-radius:50%;border:3px solid #ffffffcc;background:#2B223366;color:#fff;font:900 26px/1 Arial,sans-serif;touch-action:none;-webkit-tap-highlight-color:transparent}
-#pad button:active{background:#FFC93Ccc;color:#2B2233}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){#hand.on{animation:none}}
 </style></head><body>
@@ -48,13 +43,13 @@ a{color:#FFC93C}
 <div id="flash"></div>
 <div id="hand">👆</div><div id="tip" class="sh">SWIPE ← → ↑ ↓</div>
 <div id="vcap" class="sh"></div>
-<div id="pad"><button data-a="L" aria-label="Left">◀</button><div><button data-a="D" aria-label="Slide">▼</button><button data-a="U" aria-label="Jump">▲</button></div><button data-a="R" aria-label="Right">▶</button></div>
+
 <div id="start" class="ol"><div class="card">
  <img src="img/logo.svg" alt="Vikings vs Patriots: Last 10 Seconds" style="width:min(220px,55vw);height:auto;display:block;margin:0 auto">
  <h1 class="sh" style="font-size:clamp(28px,8vw,40px)">LAST 10 SECONDS</h1>
  <p>Down by 4. Score the winning touchdown. Trust nothing.</p>
  <div class="teams"><button id="tP" style="background:#0B2A5B">PATRIOTS</button><button id="tV" style="background:#4F2683">VIKINGS</button></div>
- <p style="font-size:13px;opacity:.8">Swipe or use the buttons. Arrow keys on a computer.</p>
+ <p style="font-size:13px;opacity:.8">Swipe to move, jump, slide. Arrow keys on a computer.</p>
 </div></div>
 <div id="end" class="ol hide"><div class="card">
  <h2 id="eT" class="sh"></h2><p id="eS"></p>
@@ -202,7 +197,7 @@ function reset(){
   addTrap(window.FINALE||['principal','blocker','trapdoor'][(rnd()*3)|0],-54);
   S.retreatOn=tries===1||rnd()<.5;if(window.RETREAT!==undefined)S.retreatOn=window.RETREAT;
   $('score').textContent=`${me.ab} 20 – 24 ${opp.ab}`;$('end').classList.add('hide');$('hud').classList.remove('hide');
-  phase='play';play('whistle');showPad(true);
+  phase='play';play('whistle');
 }
 // ---------- input ----------
 function act(a){if(phase!=='play'||!S.alive||S.won)return;input.push(a);}
@@ -212,21 +207,12 @@ let tx=0,ty=0,tOn=false,tMoved=false;
 // (tap left / right side = switch lane, tap middle = jump).
 const swipe=(dx,dy)=>act(Math.abs(dx)>Math.abs(dy)?(dx<0?'L':'R'):(dy<0?'U':'D'));
 const playing=()=>phase==='play'||phase==='tut';
-document.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('#pad'))return;const t=e.touches[0];tx=t.clientX;ty=t.clientY;tOn=true;tMoved=false;if(playing())e.preventDefault();},{passive:false});
+document.addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tOn=true;tMoved=false;if(playing())e.preventDefault();},{passive:false});
 document.addEventListener('touchmove',e=>{if(playing())e.preventDefault();if(!tOn)return;const t=e.touches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))>=18){tOn=false;tMoved=true;swipe(dx,dy);}},{passive:false});
 document.addEventListener('touchend',e=>{if(playing())e.preventDefault();if(!tOn)return;tOn=false;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
   if(Math.max(Math.abs(dx),Math.abs(dy))>=18){swipe(dx,dy);return;}
   if(!tMoved&&playing()){const w=innerWidth;act(tx<w*.33?'L':tx>w*.67?'R':'U');}},{passive:false});
 document.addEventListener('touchcancel',()=>{tOn=false;},{passive:true});
-// on-screen buttons (touch devices)
-{let lastP=0;const pad=$('pad');
- pad.querySelectorAll('button').forEach(b=>{
-  const go=e=>{e.preventDefault();e.stopPropagation();lastP=performance.now();act(b.dataset.a);};
-  b.addEventListener('pointerdown',go);
-  b.addEventListener('touchstart',e=>{if(performance.now()-lastP<300){e.preventDefault();return;}go(e);},{passive:false});
-  b.addEventListener('click',e=>{if(performance.now()-lastP<500)return;act(b.dataset.a);});
- });
- window.showPad=on=>pad.classList.toggle('on',on&&!VIDEO&&(matchMedia('(pointer:coarse)').matches||'ontouchstart' in window));}
 let mx=0,my=0,md=false;
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){md=true;mx=e.clientX;my=e.clientY;}});
 addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'||!md)return;md=false;const dx=e.clientX-mx,dy=e.clientY-my;if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;act(Math.abs(dx)>Math.abs(dy)?(dx<0?'L':'R'):(dy<0?'U':'D'));});
@@ -288,7 +274,7 @@ function update(dt){
   if(S.z<=goal.position.z&&S.z<=S.goalZ+.3){S.won=true;S.dead=0;play('win');$('score').textContent=`${me.ab} 26 – 24 ${opp.ab}`;}
   else if(S.clock<=0)die('time');
 }
-function showEnd(){showPad(false);if(VIDEO)return;
+function showEnd(){if(VIDEO)return;
   $('hud').classList.add('hide');$('end').classList.remove('hide');
   if(S.won){$('eT').textContent='GAME-WINNING TOUCHDOWN!';$('eS').textContent=`${me.ab} 26 – 24 ${opp.ab}. Took you ${tries} ${tries>1?'tries':'try'}.`;$('again').textContent='PLAY AGAIN';$('eL').classList.remove('hide');}
   else{const c=CAUSE[S.cause]||CAUSE.time;$('eT').textContent=c[0];$('eS').textContent=`${c[1]} Try ${tries} failed.`;$('again').textContent='TRY AGAIN';$('eL').classList.toggle('hide',tries<3);}
