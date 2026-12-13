@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://haleyschool.net/games/vikings-patriots/img/cover.png">
 <style>
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:#123;touch-action:none;user-select:none;-webkit-user-select:none;font-family:"Arial Black",Arial,sans-serif;color:#fff}
+html,body{margin:0;height:100%;overflow:hidden;background:#123;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;font-family:"Arial Black",Arial,sans-serif;color:#fff}
 canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 .ol{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;pointer-events:none}
 .ol>*{pointer-events:auto}
@@ -200,9 +200,14 @@ function reset(){
 }
 // ---------- input ----------
 function act(a){if(phase!=='play'||!S.alive||S.won)return;input.push(a);}
-let tx=0,ty=0;
-addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
-addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;act(Math.abs(dx)>Math.abs(dy)?(dx<0?'L':'R'):(dy<0?'U':'D'));},{passive:true});
+let tx=0,ty=0,tOn=false;
+// iOS Safari inside an iframe: the page scroll steals the gesture and fires touchcancel,
+// so detect the swipe during touchmove and block scrolling with a non-passive listener.
+const swipe=(dx,dy)=>act(Math.abs(dx)>Math.abs(dy)?(dx<0?'L':'R'):(dy<0?'U':'D'));
+addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tOn=true;},{passive:true});
+addEventListener('touchmove',e=>{if(phase==='play'||phase==='tut')e.preventDefault();if(!tOn)return;const t=e.touches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))>=22){tOn=false;swipe(dx,dy);}},{passive:false});
+addEventListener('touchend',e=>{if(!tOn)return;tOn=false;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))>=22)swipe(dx,dy);},{passive:true});
+addEventListener('touchcancel',()=>{tOn=false;},{passive:true});
 let mx=0,my=0,md=false;
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){md=true;mx=e.clientX;my=e.clientY;}});
 addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'||!md)return;md=false;const dx=e.clientX-mx,dy=e.clientY-my;if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;act(Math.abs(dx)>Math.abs(dy)?(dx<0?'L':'R'):(dy<0?'U':'D'));});
