@@ -1,5 +1,43 @@
 [
  {
+  "slug": "58-seconds",
+  "title": "58 Seconds",
+  "url": "/games/58-seconds/",
+  "img": "/games/58-seconds/img/hero.svg",
+  "logo": "/games/58-seconds/img/logo.svg",
+  "cover": "/games/58-seconds/img/cover.svg",
+  "share": "/games/58-seconds/img/cover.png",
+  "bg": "linear-gradient(#3A1F6E,#14101F)",
+  "trend": "UFC 335 results",
+  "desc": "Six months of training. 58 seconds of fighting. Mash punch and kick before ONE slow punch lands.",
+  "cat": "Sports",
+  "heat": 99,
+  "added": "2026-12-13",
+  "hero": {
+   "text": "Title fight. The champ is winding up ONE very slow punch. Mash PUNCH and KICK, drain his health to 2%... and find out what 58 seconds really feels like.",
+   "score": "MAIN EVENT",
+   "scoreSub": "0:58",
+   "bubble": "I trained 6 months!"
+  },
+  "keywords": [
+   "ufc results",
+   "ufc 335",
+   "ufc 335 results",
+   "lopes vs oliveira",
+   "diego lopes vs charles oliveira",
+   "58 second knockout",
+   "58 seconds",
+   "bmf title",
+   "knockout",
+   "ufc game",
+   "mma game",
+   "fighting game",
+   "3d fighting game",
+   "troll game",
+   "haley"
+  ]
+ },
+ {
   "slug": "vikings-patriots",
   "title": "Vikings vs Patriots: Last 10 Seconds",
   "url": "/games/vikings-patriots/",
