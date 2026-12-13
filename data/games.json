@@ -1,5 +1,41 @@
 [
  {
+  "slug": "vikings-patriots",
+  "title": "Vikings vs Patriots: Last 10 Seconds",
+  "url": "/games/vikings-patriots/",
+  "img": "/games/vikings-patriots/img/hero.svg",
+  "logo": "/games/vikings-patriots/img/logo.svg",
+  "cover": "/games/vikings-patriots/img/cover.svg",
+  "share": "/games/vikings-patriots/img/cover.png",
+  "bg": "linear-gradient(#6b2fb3,#1f3c88)",
+  "trend": "Vikings vs Patriots",
+  "desc": "10 seconds left, down by 4. Swipe past troll traps and score. Trust nothing.",
+  "cat": "Sports",
+  "heat": 99,
+  "added": "2026-12-13",
+  "hero": {
+   "text": "10 seconds left, down by 4, and you have the ball. Pick Vikings or Patriots, then swipe to dodge a cat in a cooler, a falling banner and the principal himself. Nothing on this field is safe.",
+   "score": "4TH QUARTER",
+   "scoreSub": "0:10",
+   "bubble": "Trust nothing!"
+  },
+  "keywords": [
+   "vikings patriots",
+   "vikings vs patriots",
+   "last 10 seconds",
+   "game winning touchdown",
+   "touchdown",
+   "3d football game",
+   "troll game",
+   "patriots lose",
+   "vikings",
+   "patriots",
+   "nfl",
+   "football game",
+   "haley"
+  ]
+ },
+ {
   "slug": "gta6-trophy",
   "title": "Grand Theft Trophy",
   "url": "/games/gta6-trophy/",
@@ -66,40 +102,6 @@
    "navy goat",
    "football game",
    "college football",
-   "haley"
-  ]
- },
- {
-  "slug": "vikings-patriots",
-  "title": "Vikings vs Patriots",
-  "url": "/games/vikings-patriots/",
-  "img": "/games/vikings-patriots/img/hero.svg",
-  "logo": "/games/vikings-patriots/img/logo.svg",
-  "cover": "/games/vikings-patriots/img/cover.svg",
-  "share": "/games/vikings-patriots/img/cover.png",
-  "bg": "linear-gradient(#6b2fb3,#1f3c88)",
-  "trend": "Vikings vs Patriots",
-  "desc": "Run, punch, rock-paper-scissors. Patriots lose. As expected.",
-  "cat": "Sports",
-  "heat": 98,
-  "added": "2026-12-11",
-  "hero": {
-   "text": "Patriots ran into the Vikings. Again. Pick a team, grab the ball and run. Your buddy punches defenders out of the way, and every tackle is decided by rock, paper, scissors.",
-   "score": "4TH QUARTER",
-   "scoreSub": "1:30",
-   "bubble": "Out of my way!"
-  },
-  "keywords": [
-   "vikings patriots",
-   "vikings vs patriots",
-   "patriots lose",
-   "vikings",
-   "patriots",
-   "nfl",
-   "football game",
-   "thursday night football",
-   "rock paper scissors",
-   "touchdown",
    "haley"
   ]
  },

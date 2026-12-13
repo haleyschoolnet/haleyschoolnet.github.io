@@ -188,23 +188,24 @@ GAME_TEXT = {
 </ul>
 """},
 "vikings-patriots": {
- "title": "Vikings vs Patriots: free funny football game (patriots lose edition)",
- "desc": "Play Vikings vs Patriots free in your browser. Pick a team, run the ball, let your buddy punch defenders, and win every tackle at rock, paper, scissors. 90 seconds. Can you score?",
+ "title": "Vikings vs Patriots: Last 10 Seconds, a free 3D troll football game",
+ "desc": "Play Vikings vs Patriots: Last 10 Seconds free in your browser. Down by 4 with the ball, swipe past troll traps and score the game-winning touchdown before the clock hits zero.",
  "body": """
 <h2>How to play</h2>
 <ol>
- <li><b>Pick a team</b>: purple horns or navy stars. You get 2 players, the computer gets 3. Fair? No.</li>
- <li><b>Drag anywhere</b> to run (a joystick appears under your finger, arrow keys on a computer). Your buddy charges ahead and punches defenders out of the way.</li>
- <li>Get <b>tackled</b>? Rock, paper, scissors decides it. Win and you break free. Lose and the other team gets the ball.</li>
- <li>On defense, press <b>DIVE</b> to jump at the ball carrier and steal it back with another round of rock, paper, scissors.</li>
- <li>Most touchdowns after <b>1:30</b> wins. There are three difficulty modes. Choose wisely. (Or don't. You'll see.)</li>
+ <li><b>Pick a team</b>: purple or navy. Either way you are down by 4 with 10 seconds left.</li>
+ <li><b>Swipe</b> left or right to switch lanes, up to jump, down to slide. On a computer use the arrow keys.</li>
+ <li>Haley runs on her own. Your only job is to not get wrecked by the field, which is very much trying to wreck you.</li>
+ <li>Reach the end zone before the clock hits <b>0.00</b> for the game-winning touchdown.</li>
 </ol>
+<h2>Trust nothing</h2>
+<p>That orange sled? It moves. That cooler? The cat principal lives in it. The banner up high? It drops. Near the goal line it gets worse: sometimes the principal jumps in to block you, sometimes a defender pops out of the grass, and sometimes nobody is there at all, which is the scariest one. The order changes every run, so read the field and react fast. Most people lose the first try. Almost everyone scores by try five.</p>
 <h2>Why is everyone searching “vikings patriots”?</h2>
-<p>Minnesota and New England met on Thursday Night Football, and millions of fans went straight to Google for the score, the highlights and the jokes. We made a tiny cartoon version for everyone who wants to play the game instead of just watching it. It is a parody: there are no real players, team logos or league marks in the game, just Haley School's cartoon gang in purple and navy jerseys.</p>
+<p>Minnesota and New England met on Thursday Night Football, and millions of fans went straight to Google for the score and the jokes. We made a tiny cartoon version where the last 10 seconds are all that matter. It is a parody: there are no real players, team logos or league marks in the game, just Haley School's cartoon gang in purple and navy jerseys.</p>
 <h2>Tips from Haley</h2>
 <ul>
- <li>Stay behind your buddy and let them do the punching.</li>
- <li>Rock is always the right answer. (It is not.)</li>
+ <li>Do not swipe too early. The traps wait for you.</li>
+ <li>If nobody is standing at the goal line, jump. Trust me.</li>
  <li>Send the link to a friend who likes the other team. Loser buys snacks.</li>
 </ul>
 """},
@@ -316,7 +317,7 @@ ARTICLES = [{
  <li><b>Best player on the Patriots' scoreboard:</b> the kicker. Again.</li>
 </ul>
 <h2>Play the version with more points</h2>
-<p>We made a cartoon version where touchdowns actually happen. In <a href="/games/vikings-patriots/">Vikings vs Patriots</a> you pick a team, drag to run, let your buddy punch defenders out of the way, and settle every tackle with rock, paper, scissors. It's still unfair: you get 2 players, they get 3. Just like real life.</p>
+<p>We made a cartoon version where touchdowns actually happen. In <a href="/games/vikings-patriots/">Vikings vs Patriots: Last 10 Seconds</a> you get the ball, down by 4, with 10 seconds left. Swipe past a cat in a cooler, a falling banner and the principal himself to score the winner. It's still unfair. Just like real life.</p>
 <p><a class="btn" href="/games/vikings-patriots/">▶ Play Vikings vs Patriots</a></p>
 <p style="font-size:15px;color:var(--soft)">Haley School games are cartoon parodies. We are not affiliated with any team or league.</p>
 """}, {
