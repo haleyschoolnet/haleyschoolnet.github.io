@@ -151,6 +151,28 @@ write("index.html", home)
 
 # ---------- game pages ----------
 GAME_TEXT = {
+"snow-day": {
+ "title": "Snow Day Run: outrun the giant snowball, a free 3D troll game",
+ "desc": "Play Snow Day Run free in your browser. First snow of the year, a giant snowball is right behind you, and school is 260 m away. Swipe past sleds, snowmen and black ice. Trust nothing.",
+ "body": """
+<h2>How to play</h2>
+<ol>
+ <li>You are Haley, running to school on the first snowy morning of the year. A giant snowball is rolling right behind you, and it grows with everything it eats.</li>
+ <li><b>Swipe</b> left or right to switch lanes, up to jump, down to look back. On a computer use the arrow keys or WASD.</li>
+ <li>Every sled, snowman or trash can you bump slows you down, and the snowball gets a little closer.</li>
+ <li>Reach the school gate before the snowball reaches you.</li>
+</ol>
+<h2>Trust nothing</h2>
+<p>The sidewalk was salted. Probably. The cat principal is riding on top of the snowball and he looks very calm about all of this. And whoever was in charge of the last 20 meters before the gate clearly forgot something.</p>
+<h2>Why is everyone searching "school closings"?</h2>
+<p>The first big snow of the season hit Michigan and Ohio, and kids refreshed the school closings list all night hoping for a snow day. We made a tiny cartoon version where the snow takes care of it personally.</p>
+<h2>Tips from Haley</h2>
+<ul>
+ <li>Look back once. Then never look back again.</li>
+ <li>Jump the sleds, dodge the snowmen. Do not argue with the parked cars.</li>
+ <li>Send the link to a friend who still has school tomorrow.</li>
+</ul>
+"""},
 "58-seconds": {
  "title": "58 Seconds: a free 3D troll cage-fight game",
  "desc": "Play 58 Seconds free in your browser. Six months of training, one title fight: mash punch and kick to drain the champ's health before his one very slow punch lands.",
@@ -302,6 +324,26 @@ document.addEventListener("touchstart",()=>{{}},{{passive:true}});
 
 # ---------- articles ----------
 ARTICLES = [{
+ "slug": "snow-day-refresh",
+ "title": "Is school closed tomorrow? The snow day refresh, explained",
+ "desc": "The first snow of the season closed schools across Michigan and Ohio. Here's the short, slightly mean guide to the night-before ritual, plus a free game: Snow Day Run.",
+ "date": "2026-12-15",
+ "img": "/games/snow-day/img/hero.svg",
+ "body": """
+<p>The first real snow of the season hit the Midwest on December 15, and school districts across <b>Michigan</b> and <b>Ohio</b> closed or pushed back the start of the day. Which means millions of students spent the night doing the most important homework of the year: refreshing the school closings list.</p>
+<h2>The night-before ritual</h2>
+<p>Every kid knows the routine. Pajamas inside out. Spoon under the pillow. One ice cube flushed down the toilet for luck. Check the forecast. Check the local news site. Check the school district's page. Check it again. It has been four minutes. Check it again.</p>
+<p>Then the phone buzzes at 5:47 a.m. with the robocall. Either it's the best sound you have ever heard, or it's "two-hour delay," which is just school with extra steps.</p>
+<h2>The adults are not okay either</h2>
+<p>Parents get the same call and feel the exact opposite emotion. The kids are home. The roads are a skating rink. Work still starts at nine. Somewhere a dad is shoveling the driveway in slippers, very calmly, the way people stay calm in disaster movies.</p>
+<h2>So we made a game about it</h2>
+<p>In <a href="/games/snow-day/">Snow Day Run</a> you are Haley, running to school on the first snowy morning of the year. Right behind you is a giant snowball, and riding on top of it is the cat principal, looking extremely relaxed about the whole thing. The snowball eats everything you bump into: sleds, snowmen, trash cans. It keeps getting bigger.</p>
+<p>Swipe left and right to switch lanes, swipe up to jump, swipe down to look back (do not look back). School is 260 meters away. You are fast. You can make it.</p>
+<p>You will not make it. But don't worry: neither will the school. That is how a snow day is supposed to work.</p>
+<p><a class="btn" href="/games/snow-day/">▶ Play Snow Day Run</a></p>
+<p>Did your school close today? No download, no sign-up, no shoveling.</p>
+<p style="font-size:15px;color:var(--soft)">Haley School games are cartoon parodies. Stay safe on icy roads, and check your own district's official page for closings.</p>
+"""}, {
  "slug": "six-months-for-58-seconds",
  "title": "Six months of training, 58 seconds of fighting, and the popcorn isn't even done",
  "desc": "UFC 335's main event ended in a 58-second knockout. Fight camp took half a year. Fans barely sat down. A short, slightly mean recap, plus a free game: 58 Seconds.",

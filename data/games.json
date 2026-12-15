@@ -1,5 +1,42 @@
 [
  {
+  "slug": "snow-day",
+  "title": "Snow Day Run",
+  "url": "/games/snow-day/",
+  "img": "/games/snow-day/img/hero.svg",
+  "logo": "/games/snow-day/img/logo.svg",
+  "cover": "/games/snow-day/img/cover.svg",
+  "share": "/games/snow-day/img/cover.png",
+  "bg": "linear-gradient(#4A7BD0,#1F3C88)",
+  "trend": "School closings",
+  "desc": "First snow of the year. A giant snowball is right behind you and school is 260 m away. Swipe, dodge, jump... and pray for a snow day.",
+  "cat": "Funny",
+  "heat": 99,
+  "added": "2026-12-15",
+  "hero": {
+   "text": "First snow of the year. A giant snowball with the cat principal on top is rolling right behind you. Swipe past sleds and snowmen and make it to school... or don't.",
+   "score": "SCHOOL",
+   "scoreSub": "260 m",
+   "bubble": "Is school closed?!"
+  },
+  "keywords": [
+   "school closings",
+   "school closings today",
+   "snow day",
+   "snow day calculator",
+   "is school closed tomorrow",
+   "michigan school closings",
+   "ohio school closings",
+   "first snow",
+   "snowball game",
+   "runner game",
+   "3d runner game",
+   "snow game",
+   "troll game",
+   "haley"
+  ]
+ },
+ {
   "slug": "58-seconds",
   "title": "58 Seconds",
   "url": "/games/58-seconds/",
