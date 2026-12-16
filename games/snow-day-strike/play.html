@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Snow Day Strike: Bowl a Giant Snowball Into School | Funny 3D Game | Haley School</title>
+<meta name="description" content="Free 3D first-person snowball bowling: push a giant snowball off the mountain and hit the school. Aim, read the wind, avoid the trees. School is closed only if you hit it.">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfdcec;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;font-family:"Arial Black",Arial,sans-serif;color:#fff}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
+.ol{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;pointer-events:none}
+.ol>*{pointer-events:auto}
+.sh{text-shadow:0 0 6px #2B2233,3px 3px 0 #2B2233,-3px 3px 0 #2B2233,3px -3px 0 #2B2233,-3px -3px 0 #2B2233,0 4px 0 #2B2233}
+.card{background:#2B2233ee;border:4px solid #fff;border-radius:24px;padding:clamp(14px,4vw,22px) clamp(12px,4vw,20px);max-width:380px;width:100%}
+h1{font-size:clamp(36px,11vw,54px);line-height:1;margin:0;color:#fff}
+h1 b{color:#8FD3FF}
+h2{font-size:clamp(30px,9vw,44px);line-height:1.02;margin:0;color:#8FD3FF}
+p{font:700 16px/1.4 Arial,sans-serif;margin:8px 0 0}
+button{font:900 clamp(16px,5.5vw,22px)/1 "Arial Black",Arial,sans-serif;color:#fff;border:4px solid #fff;border-radius:16px;min-height:64px;padding:12px;cursor:pointer;width:100%;background:#FF4D4D;margin-top:16px}
+button:focus-visible{outline:4px solid #FFC93C;outline-offset:3px}
+a{color:#FFC93C}
+.hero{width:min(150px,38vw);height:auto;display:block;margin:-6px auto 4px}
+#hud{position:fixed;top:0;left:0;right:0;padding:max(12px,env(safe-area-inset-top)) 14px 0;pointer-events:none;font-size:clamp(15px,4.4vw,20px)}
+#row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#balls{letter-spacing:2px}
+#bar{position:relative;height:16px;border-radius:99px;background:#2B2233aa;border:3px solid #fff;margin:10px 4px 0}
+#fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#8FD3FF,#fff 70%,#FFD23F);width:0;transition:width .4s}
+#barL{text-align:center;font-size:13px;margin-top:4px;opacity:.95}
+#wind{text-align:center;margin-top:8px;font-size:clamp(17px,5vw,22px)}
+#tip{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));text-align:center;font-size:clamp(16px,4.6vw,21px);pointer-events:none;line-height:1.3}
+#toast{position:fixed;left:0;right:0;top:28%;text-align:center;font-size:clamp(30px,9vw,46px);pointer-events:none;opacity:0;transition:opacity .2s;line-height:1.05}
+#bub{position:fixed;left:0;top:0;pointer-events:none;font-size:clamp(15px,4.4vw,20px);color:#e02030;background:#fff;border:3px solid #111;border-radius:99px;padding:6px 12px;transform:translate(-50%,-100%);opacity:0;transition:opacity .15s;white-space:nowrap}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+.hide{display:none!important}
+</style></head><body>
+<div id="flash"></div>
+<div id="hud" class="hide"><div id="row" class="sh"><span id="lvl">SCHOOL 1</span><span id="balls">⚪⚪⚪</span></div>
+ <div id="bar"><div id="fill"></div></div><div id="barL" class="sh">SCHOOL DAMAGE</div>
+ <div id="wind" class="sh">WIND →</div></div>
+<div id="tip" class="sh hide">DRAG ← → TO AIM<br>FLICK ↑ TO PUSH</div>
+<div id="toast" class="sh"></div><div id="bub"></div>
+<div id="start" class="ol"><div class="card">
+ <img class="hero" src="img/haley-bored.svg" alt="Haley, unimpressed">
+ <h1 class="sh">SNOW DAY <b>STRIKE</b></h1>
+ <p>You are on top of the mountain. The school is at the bottom. Your friends are screaming “DO IT”. Push the giant snowball and hit the school. Miss, and it’s a normal school day.</p>
+ <button id="playBtn">▶ PLAY</button>
+ <p style="font-size:13px;opacity:.8">Drag to aim, flick up to push. Computer: ← → to aim, hold SPACE and let go.</p>
+</div></div>
+<div id="end" class="ol hide"><div class="card">
+ <h2 id="eT" class="sh">SCHOOL IS OPEN 😐</h2><p id="eS"></p><p id="eB" style="font-size:14px;opacity:.85"></p>
+ <button id="again">PUSH AGAIN</button>
+ <p id="eL">More troll games at <a href="/" target="_top">haleyschool.net</a></p>
+</div></div>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const $=id=>document.getElementById(id);
+const Q=new URLSearchParams(location.search);const REC=Q.has('rec');
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:REC});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.prepend(renderer.domElement);
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(60,1,.05,900);scene.add(cam);
+scene.fog=new THREE.Fog('#d6e2f0',160,520);
+function resize(){const w=REC?+Q.get('w')||540:innerWidth,h=REC?+Q.get('h')||960:innerHeight;renderer.setSize(w,h,!REC);cam.aspect=w/h;cam.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+const cv=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;};
+const std=o=>new THREE.MeshStandardMaterial(Object.assign({roughness:.85,metalness:0},o));
+const M=(g,m,x=0,y=0,z=0,p=scene)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;p.add(o);return o;};
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,k)=>a+(b-a)*k,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+
+// ---------- sky + light ----------
+const skyT=cv(16,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#3d6fb0');g.addColorStop(.45,'#8db4df');g.addColorStop(.62,'#dce7f3');g.addColorStop(1,'#eef3f8');x.fillStyle=g;x.fillRect(0,0,w,h);});
+const sky=new THREE.Mesh(new THREE.SphereGeometry(800,24,16),new THREE.MeshBasicMaterial({map:skyT,side:THREE.BackSide,fog:false,depthWrite:false}));scene.add(sky);
+scene.add(new THREE.HemisphereLight('#eaf2ff','#9aa6bb',1.1));
+const sun=new THREE.DirectionalLight('#fff0dd',2.0);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,near:1,far:260});sun.shadow.bias=-.0005;sun.shadow.normalBias=.05;scene.add(sun,sun.target);
+function sunAt(p){sun.position.set(p.x-50,p.y+90,p.z+30);sun.target.position.copy(p);sun.target.updateMatrixWorld();}
+
+// ---------- terrain ----------
+const SUM=30,SCHOOL_Z=-128,FRONT=SCHOOL_Z+7,SW=26,SH=10,SD=14;
+function base(z){if(z>-2&&z<5)return SUM;if(z<=-2){const k=clamp((-2-z)/98);return SUM*Math.pow(1-k,2.1)*(1-.15*Math.sin(Math.PI*k));}const k=clamp((z-5)/50);return SUM*(.5+.5*Math.cos(Math.PI*k));}
+function Hh(x,z){const b=base(z);const ax=Math.abs(x);const w=9+Math.max(0,-z)*.05;const p=ax<w?1:Math.exp(-Math.pow((ax-w)/(16+Math.max(0,-z)*.12),2));return b*p;}
+const snowTex=cv(512,512,(x,w,h)=>{x.fillStyle='#e4eaf2';x.fillRect(0,0,w,h);for(let i=0;i<30000;i++){const v=205+rnd()*40|0;x.fillStyle=`rgba(${v-12},${v-5},${v},.35)`;x.fillRect(rnd()*w,rnd()*h,2,2);}
+  for(let i=0;i<120;i++){x.fillStyle='rgba(180,195,220,.18)';x.beginPath();x.ellipse(rnd()*w,rnd()*h,10+rnd()*30,4+rnd()*8,rnd()*3,0,7);x.fill();}});
+snowTex.wrapS=snowTex.wrapT=THREE.RepeatWrapping;snowTex.repeat.set(70,70);
+const snowMat=std({map:snowTex,roughness:.8});const snow2=std({color:'#eef2f8',roughness:.8});
+{const g=new THREE.PlaneGeometry(480,480,150,150);g.rotateX(-Math.PI/2);g.translate(0,0,-80);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,Hh(p.getX(i),p.getZ(i)));g.computeVertexNormals();const m=M(g,snowMat);m.castShadow=false;}
+// lane markers (bowling feel): little flags along edges of the plateau
+function tree(x,z,s=1){const g=new THREE.Group();g.position.set(x,Hh(x,z)-.2,z);g.scale.setScalar(s);scene.add(g);M(new THREE.CylinderGeometry(.2,.25,1.2,6),std({color:'#5b3a29'}),0,.6,0,g);
+  for(let i=0;i<3;i++){const r=2-i*.5,y=1.5+i*1.3;M(new THREE.ConeGeometry(r,2,8),std({color:'#244d3a'}),0,y,0,g);M(new THREE.ConeGeometry(r*.85,.8,8),snow2,0,y+.6,0,g);}return g;}
+seed=21;for(let i=0;i<130;i++){const z=10-rnd()*200;const s=rnd()<.5?-1:1;const x=s*(24+rnd()*70);if(z<-100&&Math.abs(x)<45&&z>-160)continue;tree(x,z,1.1+rnd()*1.2);}
+function house(x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);const w=7,h=4.5,d=7;
+  M(new THREE.BoxGeometry(w,h,d),std({color:['#e9d8c4','#b9cfe0','#d9b8a5','#c9d7c0'][(rnd()*4)|0]}),0,h/2,0,g);const sh=new THREE.Shape();sh.moveTo(-w/2-.4,0);sh.lineTo(0,2.6);sh.lineTo(w/2+.4,0);sh.lineTo(-w/2-.4,0);
+  M(new THREE.ExtrudeGeometry(sh,{depth:d+.8,bevelEnabled:false}),snow2,0,h,-d/2-.4,g);}
+for(let i=0;i<12;i++){const s=i%2?1:-1;house(s*(40+rnd()*35),-110-rnd()*60,rnd()*3);}
+
+// ---------- school (two halves so a side hit can knock one wing down) ----------
+const brick=(x,w,h)=>{x.fillStyle='#a8452f';x.fillRect(0,0,w,h);for(let r=0;r<h;r+=16)for(let c=(r/16%2)*20;c<w;c+=40){x.fillStyle=`rgba(0,0,0,${.05+rnd()*.08})`;x.fillRect(c,r,38,14);}};
+function facade(label){return cv(1024,1024,(x,w,h)=>{seed=99;brick(x,w,h);for(let row=0;row<2;row++)for(let i=0;i<6;i++){const X=40+i*164,Y=260+row*360;x.fillStyle='#f1ead8';x.fillRect(X-8,Y-8,116,196);const g=x.createLinearGradient(X,Y,X,Y+180);g.addColorStop(0,'#bcd7ee');g.addColorStop(1,'#46698c');x.fillStyle=g;x.fillRect(X,Y,100,180);x.fillStyle='#f1ead8';x.fillRect(X+46,Y,8,180);x.fillRect(X,Y+86,100,8);}
+  x.fillStyle='#1d3557';x.fillRect(0,60,w,130);x.fillStyle='#ffd23f';x.font='900 96px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillText(label,w/2,128);});}
+const school=new THREE.Group();scene.add(school);const halves=[];
+for(const s of[-1,1]){const g=new THREE.Group();g.position.x=s*SW/4;school.add(g);const sm=std({color:'#a8452f'});
+  M(new THREE.BoxGeometry(SW/2,SH,SD),[sm,sm,sm,sm,std({map:facade(s<0?'KENTUCKY':'HIGH')}),sm],0,SH/2,0,g);M(new THREE.BoxGeometry(SW/2+.5,.6,SD+1),snow2,0,SH+.3,0,g);halves.push(g);}
+const tower=new THREE.Group();school.add(tower);tower.position.y=SH;
+M(new THREE.BoxGeometry(5,5,5),std({color:'#f1ead8'}),0,2.5,0,tower);M(new THREE.ConeGeometry(3.8,3.4,4),std({color:'#3e5a75'}),0,6.7,0,tower).rotation.y=Math.PI/4;
+M(new THREE.CircleGeometry(1.5,24),std({color:'#fffbe8'}),0,3,2.52,tower);
+const porch=new THREE.Group();school.add(porch);M(new THREE.BoxGeometry(6,.5,3),std({color:'#f1ead8'}),0,4.6,SD/2+1.5,porch);for(const x of[-2.6,-.9,.9,2.6])M(new THREE.CylinderGeometry(.22,.25,4.4,10),std({color:'#f1ead8'}),x,2.2,SD/2+2.8,porch);
+// target ring on the ground in front (bowling pin spot)
+const ring=new THREE.Mesh(new THREE.RingGeometry(SW*.32,SW*.36,48),new THREE.MeshBasicMaterial({color:'#ff4d4d',transparent:true,opacity:.0,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.set(0,.06,SD/2+6);school.add(ring);
+const debris=[];seed=44;for(let i=0;i<50;i++){const s=.6+rnd()*1.3;const m=M(new THREE.BoxGeometry(s,s*.6,s*.8),i%4==0?std({color:'#f1ead8'}):std({color:'#9a3f2b'}),0,0,0);m.visible=false;debris.push({m,p:V((rnd()-.5)*SW,2+rnd()*SH,SD/2-rnd()*SD),v:V((rnd()-.5)*20,6+rnd()*12,-rnd()*14-2),r:V(rnd()*8,rnd()*8,rnd()*8)});}
+const mound=M(new THREE.SphereGeometry(1,32,16,0,Math.PI*2,0,Math.PI/2),std({color:'#eef3fa',roughness:.9}),0,0,2,school);mound.visible=false;
+
+// ---------- crew (billboard sprites) ----------
+function svgTex(url){return new Promise(r=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=512;c.getContext('2d').drawImage(img,0,0,512,512);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;r(t);};img.onerror=()=>r(null);img.src=url;});}
+function sprite(h){const g=new THREE.Group();const m=new THREE.MeshStandardMaterial({transparent:true,alphaTest:.5,roughness:.9,side:THREE.DoubleSide});const p=new THREE.Mesh(new THREE.PlaneGeometry(h,h),m);p.position.y=h/2-h*.04;g.add(p);g.userData.p=p;scene.add(g);return g;}
+const CREW={N:[-2.0,-1.5,1.7,'nerd'],P:[2.0,-1.5,1.95,'principal'],S:[-3.3,-2.4,1.8,'showoff'],C:[3.2,-2.3,1.25,'cat']};
+const SP={},TX={};
+async function chars(){const names=[];for(const k in CREW)for(const v of['a','b'])names.push(CREW[k][3]+'-yell-'+v);const t=await Promise.all(names.map(n=>svgTex('img/'+n+'.svg')));names.forEach((n,i)=>TX[n]=t[i]);
+  for(const k in CREW){SP[k]=sprite(CREW[k][2]);}}
+
+// ---------- ball ----------
+const ballTex=cv(512,256,(x,w,h)=>{x.fillStyle='#e2e9f2';x.fillRect(0,0,w,h);for(let i=0;i<20000;i++){const v=185+rnd()*55|0;x.fillStyle=`rgba(${v-15},${v-6},${v},.4)`;x.fillRect(rnd()*w,rnd()*h,3,3);}for(let i=0;i<60;i++){x.fillStyle=['#6b4f3a','#3d5a3c','#555'][i%3];x.fillRect(rnd()*w,rnd()*h,3+rnd()*6,2+rnd()*4);}});
+const ball=new THREE.Group();scene.add(ball);const ballRot=new THREE.Group();ball.add(ballRot);
+const ballMesh=M(new THREE.SphereGeometry(1,48,32),std({map:ballTex,bumpMap:ballTex,bumpScale:2,roughness:.9}),0,0,0,ballRot);
+{const p=ballMesh.geometry.attributes.position;for(let i=0;i<p.count;i++){const v=new THREE.Vector3().fromBufferAttribute(p,i);v.multiplyScalar(1+.05*Math.sin(v.x*7+v.y*3)*Math.cos(v.z*5));p.setXYZ(i,v.x,v.y,v.z);}ballMesh.geometry.computeVertexNormals();}
+// aim guide
+const dotM=new THREE.MeshBasicMaterial({color:'#ff4d4d',transparent:true,opacity:.9,depthWrite:false,depthTest:false});const dots=[];for(let i=0;i<9;i++){const d=new THREE.Mesh(new THREE.CircleGeometry(.28,12),dotM);d.rotation.x=-Math.PI/2;scene.add(d);dots.push(d);}
+// first-person mittens
+const arms=new THREE.Group();cam.add(arms);
+const knit=cv(64,64,x=>{x.fillStyle='#d62839';x.fillRect(0,0,64,64);for(let y=0;y<64;y+=8)for(let i=0;i<64;i+=8){x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.ellipse(i+4,y+4,3,4,.5,0,7);x.fill();}});
+function arm(s){const g=new THREE.Group();arms.add(g);const sl=M(new THREE.CylinderGeometry(.06,.075,.5,10),std({color:'#7B5CF0'}),0,0,.28,g);sl.rotation.x=Math.PI/2;const h=M(new THREE.SphereGeometry(.075,12,10),std({map:knit,roughness:1}),0,0,0,g);h.scale.set(1,.8,1.15);g.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=false;}});g.rotation.set(.6,-s*.3,0);return g;}
+const armL=arm(-1),armR=arm(1);
+
+// ---------- particles ----------
+const flakeT=cv(32,32,x=>{const g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32);});
+const SN=500,snowG=new THREE.BufferGeometry(),sp=new Float32Array(SN*3),sseed=[];for(let i=0;i<SN;i++)sseed.push([rnd()*40-20,rnd()*25,rnd()*40-20,rnd()]);snowG.setAttribute('position',new THREE.BufferAttribute(sp,3));
+scene.add(new THREE.Points(snowG,new THREE.PointsMaterial({size:.08,map:flakeT,transparent:true,depthWrite:false})));
+const PN=500,puffG=new THREE.BufferGeometry(),pp=new Float32Array(PN*3),pv=[];for(let i=0;i<PN;i++)pv.push([rnd()*2-1,rnd(),rnd()*2-1,rnd()]);puffG.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const puffs=new THREE.Points(puffG,new THREE.PointsMaterial({size:1,map:flakeT,transparent:true,depthWrite:false,color:'#eef3fa',opacity:.85}));scene.add(puffs);
+
+// ---------- obstacles ----------
+const obs=[];
+function rock(){const g=new THREE.Group();const m=M(new THREE.DodecahedronGeometry(1.2,0),std({color:'#7d8794',roughness:1}),0,.6,0,g);m.scale.set(1.2,.8,1);M(new THREE.SphereGeometry(1,10,6,0,6.3,0,1.2),snow2,0,1.05,0,g).scale.set(1.1,.45,.9);return g;}
+function clearObs(){for(const o of obs)scene.remove(o.g);obs.length=0;}
+function buildObs(L,rng){clearObs();const n=Math.min(2+L*2,14);for(let i=0;i<n;i++){const z=-14-rng()*80;const x=(rng()-.5)*(14+Math.min(L,6)*2);const isTree=rng()<.6;const g=isTree?tree(x,z,1.2):rock();if(!isTree){g.position.set(x,Hh(x,z),z);scene.add(g);}obs.push({g,x,z,R:isTree?1.3:1.5,tree:isTree,hit:false});}}
+
+// ---------- audio ----------
+let AC=null,master=null;const BUF={};let rollSrc=null,music=null;
+function initAudio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}master=AC.createGain();master.gain.value=.9;master.connect(AC.destination);
+  for(const n of['music','push','roll','boom','cheer','yell','miss','bonk','ding','meow'])fetch(`sfx/${n}.mp3`).then(r=>r.arrayBuffer()).then(a=>AC.decodeAudioData(a)).then(b=>{BUF[n]=b;if(n==='music'&&!music&&phase!=='menu')music=playBuf('music',.35,true);}).catch(()=>{});}
+function playBuf(n,v=1,loop=false){if(!AC||!BUF[n])return null;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=BUF[n];s.loop=loop;g.gain.value=v;s.connect(g).connect(master);s.start();s.g=g;return s;}
+
+// ---------- game state ----------
+let phase='menu',T=0,L=1,balls=3,dmg=0,closed=0,best=0,aim=0,wind=0,pushT=-9,resT=0,shotN=0,totalHits=0;
+try{best=+localStorage.getItem('snowstrike-best')||0}catch(e){}
+const B={x:0,z:-2.3,vx:0,v:0,dist:0,r:.45,on:false};
+let schoolX=0,levelRng=null;
+function mkRng(s){let q=s*9301+49297;return()=>{q=(q*16807)%2147483647;return(q-1)/2147483646;};}
+function setupLevel(){levelRng=mkRng(L*7+3);for(let tries=0;tries<20;tries++){schoolX=L===1?0:(levelRng()-.5)*Math.min(8+L*6,36);wind=L===1?0:(levelRng()<.5?-1:1)*(.6+levelRng()*Math.min(.4+L*.35,2.6));buildObs(L,levelRng);if(solve())break;}
+  school.position.set(schoolX,0,SCHOOL_Z);resetSchool();dmg=0;balls=3;hud();}
+function resetSchool(){halves.forEach(h=>{h.scale.set(1,1,1);h.rotation.set(0,0,0);h.position.y=0;});tower.rotation.set(0,0,0);tower.position.set(0,SH,0);porch.scale.set(1,1,1);porch.visible=true;mound.visible=false;debris.forEach(d=>d.m.visible=false);fallT=-1;halfT=[-1,-1];}
+function resetBall(){lookT=T;B.x=0;B.z=-2.3;B.vx=0;B.v=0;B.dist=0;B.r=.45;B.on=false;B.done=false;for(const o of obs){o.hit=false;o.g.visible=true;}}
+// physics, shared with the solver
+function step(s,dt){const gx=(Hh(s.x+.5,s.z)-Hh(s.x-.5,s.z));const gz=(Hh(s.x,s.z+.5)-Hh(s.x,s.z-.5));
+  s.v+=gz*9.8*1.4*dt-.3*dt;if(s.v<0)s.v=0;s.vx+=(-gx*9.8*.6+wind)*dt;s.vx*=1-.15*dt;
+  s.x+=s.vx*dt;s.z-=s.v*dt;s.dist+=Math.hypot(s.v,s.vx)*dt;s.r=.45+Math.min(7.5,s.dist*.07);}
+function simulate(a,pw){const s={x:0,z:-2.3,vx:0,v:0,dist:0,r:.45};s.v=8+pw*8;s.vx=Math.sin(a)*s.v;const hitObs=obs.map(()=>false);
+  for(let i=0;i<2000;i++){step(s,1/60);obs.forEach((o,j)=>{if(!hitObs[j]&&Math.hypot(s.x-o.x,s.z-o.z)<s.r+o.R){hitObs[j]=true;if(s.r<o.R*3.2){s.vx+=(s.x>=o.x?1:-1)*4;s.v*=.7;}}});
+    if(s.z-s.r*.8<=FRONT)return Math.abs(s.x-schoolX)/(SW/2+s.r*.5);if(s.v<.3)return 9;}return 9;}
+function solve(){let bestA=null;for(let a=-.5;a<=.5;a+=.02)for(const pw of[.5,1]){const off=simulate(a,pw);if(off<.3)return true;}return false;}
+window.BOTAIM=()=>{let b=[9,0,1];for(let a=-.5;a<=.5;a+=.01)for(const pw of[.6,.9]){const off=simulate(a,pw);if(off<b[0])b=[off,a,pw];}return b;};
+
+function hud(){$('lvl').textContent='SCHOOL '+L;$('balls').textContent='⚪'.repeat(balls)+'▫️'.repeat(3-balls);$('fill').style.width=Math.min(100,dmg)+'%';
+  const w=Math.abs(wind);$('wind').textContent=w<.05?'NO WIND':(wind<0?'← ':'')+'WIND '+w.toFixed(1)+(wind>0?' →':'');}
+let toastT=0;function toast(t,d=1.6){$('toast').innerHTML=t;$('toast').style.opacity=1;toastT=d;}
+let bubT=0;function bubble(k,t){const o=SP[k];if(!o)return;bubK=k;$('bub').textContent=t;$('bub').style.opacity=1;bubT=1.1;}let bubK=null;
+const YELLS=['DO IT!!','PUSH IT!!','SEND IT!!','DO IT DO IT!!','NO SCHOOL!!'];
+function push(pw){if(phase!=='aim'||T-lookT<LOOKD-.3)return;phase='roll';pushT=T;B.on=true;B.v=8+pw*8;B.vx=Math.sin(aim)*B.v;balls--;shotN++;hud();$('tip').classList.add('hide');playBuf('push',.9);rollSrc=playBuf('roll',.0,true);
+  bubble(['N','P','S'][shotN%3],'GOOOO!!');}
+function finish(hit,off){if(phase!=='roll')return;phase='result';resT=T;if(rollSrc){try{rollSrc.stop()}catch(e){}rollSrc=null;}
+  if(hit){totalHits++;const strike=off<.33;dmg+=strike?100:55;playBuf('boom',1);flash(.7);
+    if(dmg>=100){fallT=T;lookT=T+1.3;closed++;playBuf('cheer',.9);setTimeout(()=>playBuf('ding',.7),900);toast(strike?'STRIKE!!<br>SCHOOL CLOSED ❄️':'SCHOOL CLOSED ❄️');}
+    else{halfT[B.x<schoolX?0:1]=T;toast('HALF A SCHOOL…<br><span style="font-size:.6em">still open 😐</span>');playBuf('cheer',.4);}}
+  else{toast('MISSED 😐<br><span style="font-size:.6em">school is still open</span>');playBuf('miss',.8);}
+  hud();}
+let fallT=-1,halfT=[-1,-1],lookT=-9;
+const LOOKD=1.8;function lookYaw(t){const k=t-lookT;if(k<0||k>LOOKD)return null;const K=[[0,0],[.3,.95],[.6,.95],[1.05,-.95],[1.4,-.95],[1.8,0]];for(let i=0;i<K.length-1;i++)if(k<=K[i+1][0])return lerp(K[i][1],K[i+1][1],ease((k-K[i][0])/(K[i+1][0]-K[i][0])));return 0;}
+function next(){if(dmg>=100){L++;setupLevel();resetBall();phase='aim';aim=0;toast('SCHOOL '+L+'<br><span style="font-size:.6em">'+(Math.abs(wind)>.05?'watch the wind':'')+'</span>',1.4);return;}
+  if(balls<=0){end();return;}resetBall();phase='aim';aim=0;}
+function end(){phase='end';if(closed>best){best=closed;try{localStorage.setItem('snowstrike-best',best)}catch(e){}}
+  $('eT').textContent=closed?`${closed} SCHOOL${closed>1?'S':''} CLOSED ❄️`:'SCHOOL IS OPEN 😐';
+  $('eS').textContent=closed?`Kentucky thanks you. School ${L} is still standing, see you there at 8:00.`:`Your friends screamed DO IT. You did it. You just did it wrong.`;
+  $('eB').textContent=`Snowballs that hit: ${totalHits} · Best: ${best} school${best===1?'':'s'}`;$('end').classList.remove('hide');$('hud').classList.add('hide');$('again').focus({preventScroll:true});}
+function flash(a){$('flash').style.transition='none';$('flash').style.opacity=a;requestAnimationFrame(()=>{$('flash').style.transition='opacity .5s';$('flash').style.opacity=0;});}
+
+// ---------- input ----------
+let drag=null;const keys={};let charge=-1;
+renderer.domElement.addEventListener('pointerdown',e=>{if(phase!=='aim')return;drag={x:e.clientX,y:e.clientY,a0:aim,hist:[[e.clientY,performance.now()]]};});
+addEventListener('pointermove',e=>{if(!drag)return;aim=clamp(drag.a0+(e.clientX-drag.x)/innerWidth*1.2,-.5,.5);drag.hist.push([e.clientY,performance.now()]);if(drag.hist.length>6)drag.hist.shift();});
+addEventListener('pointerup',e=>{if(!drag)return;const h=drag.hist,a=h[0],b=[e.clientY,performance.now()];const dy=a[0]-b[0],dt=Math.max(16,b[1]-a[1]);const sp=dy/dt;drag=null;
+  if(dy>innerHeight*.06&&sp>.35)push(clamp((sp-.35)/1.6,0,1));});
+addEventListener('keydown',e=>{if(e.repeat)return;keys[e.key]=1;if((e.key===' '||e.key==='ArrowUp'||e.key==='w')&&phase==='aim')charge=T;if(['ArrowLeft','ArrowRight',' ','ArrowUp'].includes(e.key))e.preventDefault();});
+addEventListener('keyup',e=>{keys[e.key]=0;if((e.key===' '||e.key==='ArrowUp'||e.key==='w')&&charge>=0&&phase==='aim'){push(.5+.5*Math.sin((T-charge)*4-Math.PI/2));charge=-1;}});
+
+// ---------- loop ----------
+let botT=0;
+function update(dt){T+=dt;
+  if(phase==='aim'){if(keys.ArrowLeft||keys.a)aim=clamp(aim-dt*.6,-.5,.5);if(keys.ArrowRight||keys.d)aim=clamp(aim+dt*.6,-.5,.5);
+    if(window.BOT){botT+=dt;if(!window._bt){window._bt=window.BOTAIM();}const [o,a,pw]=window._bt;if(T-lookT>LOOKD)aim=lerp(aim,a,clamp(dt*3));if(botT>LOOKD+1.2){window._bt=null;botT=0;push(pw);}}
+    const lk=T-lookT;if(lk>.3&&lk-dt<=.3){bubble('N',YELLS[(shotN+L)%YELLS.length]);playBuf('yell',.6);}if(lk>1.05&&lk-dt<=1.05){bubble('P','DO IT!!!');playBuf('yell',.6);}
+    if(lk>LOOKD&&Math.floor(T*.7)!==Math.floor((T-dt)*.7)){const k=['N','P','S','C'][Math.floor(T)%4];bubble(k,k==='C'?'MEOOOW!!':YELLS[Math.floor(T*3)%YELLS.length]);if(Math.floor(T)%3===0)playBuf(k==='C'?'meow':'yell',.5);}}
+  if(phase==='roll'){const sub=4;for(let i=0;i<sub;i++){step(B,dt/sub);for(const o of obs){if(!o.hit&&Math.hypot(B.x-o.x,B.z-o.z)<B.r+o.R){o.hit=true;if(B.r<o.R*3.2){B.vx+=(B.x>=o.x?1:-1)*4;B.v*=.7;playBuf('bonk',.8);toast('BONK',.6);}else{o.g.visible=false;}}}
+      if(B.z-B.r*.8<=FRONT){const off=Math.abs(B.x-schoolX)/(SW/2+B.r*.5);if(off<1){finish(true,off);break;}}
+      if(B.z<FRONT-25||B.v<.3||Math.abs(B.x)>70){finish(false);break;}}
+    if(rollSrc&&rollSrc.g)rollSrc.g.gain.value=clamp(.3+B.r/10,0,1)*clamp(1-(T-pushT)*0,0,1);}
+  if(phase==='result'&&dmg>=100){const lk=T-lookT;if(lk>.3&&lk-dt<=.3)bubble('N','SNOW DAY!!');if(lk>1.05&&lk-dt<=1.05)bubble('P','NO SCHOOL!!');}
+  if(phase==='result'&&T-resT>(dmg>=100?3.2:2.2)){next();}
+  if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').style.opacity=0;}
+  if(bubT>0){bubT-=dt;if(bubT<=0)$('bub').style.opacity=0;}
+}
+const camQ=new THREE.Vector3(0,10,-60),tmp=new THREE.Vector3();
+function render(dt){
+  // camera: Haley's eyes on the summit, head follows the ball
+  const eye=V(0,SUM+1.6,.3);cam.position.copy(eye);
+  let target,fov=62;const ly=(phase==='aim'||(phase==='result'&&dmg>=100))?lookYaw(T):null;
+  if(ly!==null&&ly!==undefined&&(phase==='aim'||phase==='result')){target=eye.clone().add(V(-Math.sin(ly)*5,-.55,-Math.cos(ly)*5));fov=62;if(phase==='result')target.y-=0;}
+  else if(phase==='aim'||phase==='menu'){target=V(Math.sin(aim)*18,SUM-4,-28);fov=62;}
+  else if(phase==='roll'||phase==='result'){const bp=V(B.x,Hh(B.x,B.z)+B.r,B.z);const d=eye.distanceTo(bp);target=bp.clone().lerp(V(schoolX,4,SCHOOL_Z),phase==='result'?.6:.25);fov=clamp(62-d*.33,24,62);}
+  camQ.lerp(target,ly!=null?1:clamp(dt*4));cam.lookAt(camQ);cam.fov=lerp(cam.fov,fov,clamp(dt*3));cam.updateProjectionMatrix();
+  sunAt(phase==='aim'||phase==='menu'?V(0,SUM,-8):V(B.x,Hh(B.x,B.z),B.z));
+  // arms: on the ball while aiming, shove on push
+  const k=clamp((T-pushT)/.25);const shove=Math.sin(k*Math.PI);arms.visible=phase==='aim'||phase==='menu'||T-pushT<.6;
+  for(const [a,s] of [[armL,-1],[armR,1]]){a.position.set(s*.2,-.36+(phase==='aim'?Math.sin(T*3)*.01:0),-.5-shove*.3);}
+  // ball
+  if(phase==='aim'||phase==='menu'){B.x=Math.sin(aim)*.4;}
+  const by=Hh(B.x,B.z)+B.r*.96;ball.position.set(B.x,by,B.z);ballMesh.scale.setScalar(B.r);ballRot.rotation.x=-B.dist/1.6;ballRot.rotation.z=-B.x*.05;
+  ball.visible=!(phase==='result'&&T-resT>.25&&dmg>0);
+  // aim dots
+  dots.forEach((d,i)=>{d.visible=phase==='aim';const dd=62+i*7;const x=B.x-Math.sin(aim)*dd*-1;const dz=B.z-B.r-dd;d.position.set(B.x+Math.sin(aim)*dd,Hh(B.x+Math.sin(aim)*dd,dz)+.1,dz);d.scale.setScalar(3+i*.4);d.renderOrder=5;});
+  // crew
+  const yell=phase!=='result'||dmg>=100;
+  for(const k in SP){const g=SP[k],c=CREW[k];const nm=c[3]+'-yell-'+(Math.floor(T*8+c[0])%2?'a':'b');if(TX[nm])g.userData.p.material.map=TX[nm],g.userData.p.material.needsUpdate=true;
+    const hop=Math.abs(Math.sin(T*7+c[0]))*(yell?.25:.05);g.position.set(c[0],SUM+hop,c[1]);g.userData.p.rotation.z=Math.sin(T*7+c[0])*.06;g.rotation.y=Math.atan2(cam.position.x-c[0],cam.position.z-c[1]);}
+  if(bubK&&SP[bubK]){const p=SP[bubK].position.clone().add(V(0,CREW[bubK][2]*1.05,0)).project(cam);const r=renderer.domElement.getBoundingClientRect();$('bub').style.left=clamp((p.x*.5+.5)*r.width,60,r.width-60)+'px';$('bub').style.top=clamp((-p.y*.5+.5)*r.height,90,r.height-80)+'px';if(p.z>1||Math.abs(p.x)>1.05)$('bub').style.visibility='hidden';else $('bub').style.visibility='visible';}
+  // school damage animation
+  for(let i=0;i<2;i++){const t0=halfT[i];if(t0>0){const q=ease(clamp((T-t0)/.7));halves[i].scale.y=1-.8*q;halves[i].rotation.z=(i?-1:1)*q*.08;}}
+  if(fallT>0){const q=clamp((T-fallT-.05)/.75),qq=q*q;halves.forEach((h,i)=>{h.scale.y=Math.min(h.scale.y,1-.88*qq);});tower.rotation.x=-ease(clamp((T-fallT)/.9))*1.5;tower.position.z=-ease(clamp((T-fallT)/.9))*9;tower.position.y=SH-ease(clamp((T-fallT)/.9))*6;porch.scale.y=1-.8*qq;
+    const kk=ease(clamp((T-fallT-.1)/.6));mound.visible=true;mound.scale.set(SW*.6*kk+.01,6*kk+.01,SD*.7*kk+.01);
+    for(const d of debris){const t=T-fallT;d.m.visible=t>0;if(d.m.visible){const p=d.p.clone().addScaledVector(d.v,t);p.y-=4.9*t*t;if(p.y<.3)p.y=.3;d.m.position.copy(p).add(school.position);const q2=Math.min(t,1.8);d.m.rotation.set(d.r.x*q2,d.r.y*q2,d.r.z*q2);}}}
+  else if(halfT[0]>0||halfT[1]>0){const t0=Math.max(halfT[0],halfT[1]);mound.visible=true;const kk=ease(clamp((T-t0)/.5));mound.position.x=(halfT[0]>0?-1:1)*SW/4;mound.scale.set(SW*.3*kk+.01,4*kk+.01,SD*.5*kk+.01);}
+  if(fallT>0)mound.position.x=0;
+  // puffs: trail + impact
+  for(let i=0;i<PN;i++){const v=pv[i];let x=0,y=-80,z=0;if(phase==='roll'){const life=(T*2.2+v[3])%1;x=B.x+v[0]*B.r;z=B.z+B.r*.4+life*B.r*1.2;y=Hh(B.x,z)+life*(1+B.r*.25)*v[1]+.2;}
+    else if(phase==='result'&&T-resT<2.5){const t=T-resT;const g=1-Math.pow(1-Math.min(1,t/1),2);x=B.x+v[0]*B.r*3*g;z=FRONT+v[2]*B.r*2*g;y=v[1]*B.r*2.6*Math.sin(Math.min(1,t)*Math.PI*.9)+.4;}pp[i*3]=x;pp[i*3+1]=y;pp[i*3+2]=z;}
+  puffG.attributes.position.needsUpdate=true;puffs.material.size=phase==='result'?3:1;
+  for(let i=0;i<SN;i++){const q=sseed[i];const y=(((q[1]-T*(1+q[3]))%25)+25)%25;sp[i*3]=cam.position.x+q[0]+Math.sin(T+q[3]*6)*.4;sp[i*3+1]=cam.position.y-10+y;sp[i*3+2]=cam.position.z+q[2]-10;}snowG.attributes.position.needsUpdate=true;
+  renderer.render(scene,cam);}
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(phase!=='menu'&&phase!=='end')update(dt);else T+=dt;render(dt);requestAnimationFrame(loop);}
+function startGame(){initAudio();if(AC&&AC.state==='suspended')AC.resume();if(!music)music=playBuf('music',.35,true);
+  L=1;closed=0;totalHits=0;shotN=0;setupLevel();resetBall();phase='aim';aim=0;$('start').classList.add('hide');$('end').classList.add('hide');$('hud').classList.remove('hide');$('tip').classList.remove('hide');
+  toast('PUSH IT INTO<br>THE SCHOOL',1.2);}
+$('playBtn').onclick=startGame;$('again').onclick=startGame;
+await chars();setupLevel();
+if(REC){window.tick=(dt)=>{if(phase!=='menu'&&phase!=='end')update(dt);render(dt);};window.startGame=startGame;window.READY=true;}
+else requestAnimationFrame(loop);
+</script></body></html>

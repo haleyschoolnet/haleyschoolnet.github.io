@@ -1,5 +1,40 @@
 [
  {
+  "slug": "snow-day-strike",
+  "title": "Snow Day Strike",
+  "url": "/games/snow-day-strike/",
+  "img": "/games/snow-day-strike/img/hero.svg",
+  "logo": "/games/snow-day-strike/img/logo.svg",
+  "cover": "/games/snow-day-strike/img/card.jpg",
+  "share": "/games/snow-day-strike/img/cover.png",
+  "bg": "linear-gradient(#8FB8E8,#3E6FB8)",
+  "trend": "Kentucky school closings",
+  "desc": "Kentucky got snow, but school is still open. Stand on the mountain, aim a giant snowball, read the wind and push. Your friends are screaming DO IT.",
+  "cat": "Funny",
+  "heat": 99,
+  "added": "2026-12-16",
+  "hero": {
+   "text": "Kentucky got snow and school is STILL open. Haley is on top of the mountain with a giant snowball. Everyone is screaming DO IT. Aim, read the wind, push.",
+   "score": "STRIKE",
+   "scoreSub": "3 snowballs",
+   "bubble": "Do I have to?"
+  },
+  "keywords": [
+   "kentucky school closings",
+   "school closings kentucky",
+   "snow day",
+   "ky school closings",
+   "nti day",
+   "school closings today",
+   "is school closed tomorrow",
+   "snowball game",
+   "bowling game",
+   "3d snowball game",
+   "troll game",
+   "haley"
+  ]
+ },
+ {
   "slug": "snow-day",
   "title": "Snow Day Run",
   "url": "/games/snow-day/",

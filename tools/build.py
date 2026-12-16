@@ -151,6 +151,27 @@ write("index.html", home)
 
 # ---------- game pages ----------
 GAME_TEXT = {
+"snow-day-strike": {
+ "title": "Snow Day Strike: bowl a giant snowball into school, a free 3D troll game",
+ "desc": "Play Snow Day Strike free in your browser. Kentucky got snow, school is still open, and you are on top of a mountain with a giant snowball. Aim, read the wind, push. Hit the school and it is a snow day.",
+ "body": """
+<h2>How to play</h2>
+<ol>
+ <li>You are Haley, standing on top of a snowy mountain next to a giant snowball. Your friends, the principal and his cat are all screaming “DO IT”. Haley does not look impressed.</li>
+ <li><b>Drag</b> left or right to aim. <b>Flick up</b> to push. A faster flick means a faster snowball. On a computer, aim with the arrow keys, hold SPACE and let go.</li>
+ <li>The snowball grows as it rolls. Trees and rocks knock it off course, and the wind pushes it sideways, so aim for where the school will be, not where it is.</li>
+ <li>Hit the middle of the school for a STRIKE. Hit the side and only half the school falls down. You get 3 snowballs per school.</li>
+</ol>
+<h2>Why is everyone searching "Kentucky school closings"?</h2>
+<p>The first widespread snow of the season hit Kentucky on December 16. Some districts called a two-hour delay, others called an NTI day, which is Kentucky for "snow day, but you still do homework." We made a tiny cartoon version where you decide whether school is really closed.</p>
+<p><a href="/articles/kentucky-nti-snow-day/">Read: Kentucky's snow day where you still have school</a></p>
+<h2>Tips from Haley</h2>
+<ul>
+ <li>Check the wind before you push. The wind does not care about your plans.</li>
+ <li>A small snowball bounces off trees. A big one eats them.</li>
+ <li>Send the link to a friend who still has school tomorrow.</li>
+</ul>
+"""},
 "snow-day": {
  "title": "Snow Day Run: outrun the giant snowball, a free 3D troll game",
  "desc": "Play Snow Day Run free in your browser. First snow of the year, a giant snowball is right behind you, and school is 260 m away. Swipe past sleds, snowmen and black ice. Trust nothing.",
@@ -324,6 +345,27 @@ document.addEventListener("touchstart",()=>{{}},{{passive:true}});
 
 # ---------- articles ----------
 ARTICLES = [{
+ "slug": "kentucky-nti-snow-day",
+ "title": "Kentucky finally got a snow day. School is still on.",
+ "desc": "Snow and ice closed Kentucky school buildings on December 16, but not school: hello, NTI day. A short, slightly mean explainer, plus a free game: Snow Day Strike.",
+ "date": "2026-12-16",
+ "img": "/games/snow-day-strike/img/hero.svg",
+ "body": """
+<p>On Wednesday, December 16, the first widespread snow of the season rolled into Northern Kentucky. Roads turned into ice rinks, the school closings lists lit up, and kids across the state woke up, checked their phones and screamed with joy.</p>
+<p>Then they read the small print.</p>
+<h2>Two-hour delay: school, but later</h2>
+<p>Districts like <b>Bracken County</b> and <b>Pendleton County</b> went with a two-hour delay. That is not a snow day. That is the same school day, starting at the exact moment you finally fell back asleep.</p>
+<h2>NTI day: snow day, but with homework</h2>
+<p><b>Carroll County</b> and <b>Grant County</b> called an NTI day. NTI stands for Non-Traditional Instruction, which is a fancy way of saying "the building is closed, the school is not." No bus. No hallway. Still a math worksheet. You get all the snow and none of the freedom.</p>
+<p>Somewhere in Kentucky right now, a kid is sitting in pajamas, looking out the window at perfect sledding snow, uploading a reading log. The snow is RIGHT THERE.</p>
+<h2>What a real snow day looks like</h2>
+<p>A real snow day needs commitment. Not a delay. Not a laptop. The school has to be actually, physically, unavailable. So we made a game about it.</p>
+<p>In <a href="/games/snow-day-strike/">Snow Day Strike</a> you are Haley, standing on top of a snowy mountain next to a giant snowball. At the bottom of the hill: Kentucky High. Behind you: your friends, the principal and his cat, all screaming "DO IT." Haley looks like she would rather be asleep. Fair.</p>
+<p>Drag to aim, flick up to push. The snowball gets bigger as it rolls, trees bump it off course, and the wind does whatever it wants. Hit the middle of the school for a STRIKE. Hit the side and only half the school falls down, which, honestly, is still a two-hour delay.</p>
+<p><a class="btn" href="/games/snow-day-strike/">▶ Play Snow Day Strike</a></p>
+<p>Is your school on NTI today? Then you have time for one round. Or three. No download, no sign-up, no worksheet.</p>
+<p style="font-size:15px;color:var(--soft)">Haley School games are cartoon parodies; no real school is harmed. Stay safe on icy roads, and check your own district's official page for closings and NTI days.</p>
+"""}, {
  "slug": "snow-day-refresh",
  "title": "Is school closed tomorrow? The snow day refresh, explained",
  "desc": "The first snow of the season closed schools across Michigan and Ohio. Here's the short, slightly mean guide to the night-before ritual, plus a free game: Snow Day Run.",
